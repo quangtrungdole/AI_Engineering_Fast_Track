@@ -106,7 +106,7 @@ evaluator command completed successfully and wrote
 None
 
 **PR link:**
-None
+https://github.com/quangtrungdole/AI_Engineering_Fast_Track/pull/2
 
 **Next action:**
 Review the failed cases to identify their causes, then prepare for the Week 3
