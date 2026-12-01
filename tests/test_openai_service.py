@@ -5,6 +5,7 @@ from unittest.mock import Mock, patch
 import pytest
 
 from app.services import openai_service
+from app.services import llm
 
 
 def fake_client(output_text: str = "generated answer") -> Mock:
@@ -84,3 +85,42 @@ def test_generate_requires_api_key(monkeypatch: pytest.MonkeyPatch):
 
     with pytest.raises(RuntimeError, match="OPENAI_API_KEY is not set"):
         openai_service._client()
+
+
+def test_default_model_is_gpt_6_luna():
+    assert openai_service.DEFAULT_MODEL == "gpt-6-luna"
+
+
+@pytest.mark.parametrize(
+    ("model", "input_rate", "output_rate"),
+    [
+        ("gpt-5.6-luna", 0.20, 1.20),
+        ("gpt-6-luna", 0.10, 0.50),
+        ("gpt-6-sol", 2.00, 10.00),
+        ("gpt-6-astra", 10.00, 50.00),
+    ],
+)
+def test_usage_calculates_price_for_supported_models(model, input_rate, output_rate):
+    response = SimpleNamespace(
+        usage=SimpleNamespace(input_tokens=1_000_000, output_tokens=1_000_000)
+    )
+
+    result = openai_service._usage(response, model)
+
+    assert result.input_tokens == 1_000_000
+    assert result.output_tokens == 1_000_000
+    assert result.price == pytest.approx(input_rate + output_rate)
+
+
+def test_usage_rejects_models_without_configured_pricing():
+    response = SimpleNamespace(usage=SimpleNamespace(input_tokens=1, output_tokens=1))
+
+    with pytest.raises(openai_service.ModelResponseError, match="pricing"):
+        openai_service._usage(response, "unsupported-model")
+
+
+def test_get_llm_service_raises_when_provider_is_unavailable(monkeypatch):
+    monkeypatch.setattr(openai_service, "OpenAIService", lambda: None, raising=False)
+
+    with pytest.raises(llm.LLMServiceUnavailableError, match="No language-model service"):
+        llm.get_llm_service()

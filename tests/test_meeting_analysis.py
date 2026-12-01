@@ -9,6 +9,7 @@ from openai import APITimeoutError, InternalServerError, RateLimitError
 from app.main import app
 from app.schemas import MeetingAnalysis
 from app.services import openai_service
+from app.services.llm import ModelResult, ModelUsage
 from app.services.openai_service import ModelResponseError, ModelServiceError
 
 client = TestClient(app)
@@ -16,11 +17,33 @@ client = TestClient(app)
 
 def test_analyze_meeting_returns_structured_response():
     analysis = MeetingAnalysis(summary="Brief summary", decisions=["Proceed"], actions=[])
-    with patch("app.analyze_meeting.analyze_meeting", return_value=analysis):
+    with patch("app.analyze_meeting.get_llm_service") as get_service:
+        get_service.return_value.analyze_meeting.return_value = ModelResult(
+            analysis, ModelUsage(12, 8, 0.000006)
+        )
         response = client.post("/analyze-meeting", json={"meeting_text": "Meeting notes"})
 
     assert response.status_code == 200
-    assert response.json() == {"summary": "Brief summary", "decisions": ["Proceed"], "actions": []}
+    assert response.json() == {
+        "summary": "Brief summary",
+        "decisions": ["Proceed"],
+        "actions": [],
+        "input_tokens": 12,
+        "output_tokens": 8,
+        "price": 0.000006,
+    }
+
+
+def test_analyze_meeting_returns_503_when_no_service_is_available():
+    from app.services.llm import LLMServiceUnavailableError
+
+    with patch(
+        "app.analyze_meeting.get_llm_service",
+        side_effect=LLMServiceUnavailableError("No language-model service is available"),
+    ):
+        response = client.post("/analyze-meeting", json={"meeting_text": "Meeting notes"})
+
+    assert response.status_code == 503
 
 
 def test_analyze_meeting_rejects_invalid_payload():
@@ -38,7 +61,8 @@ def test_analyze_meeting_rejects_invalid_payload():
     ],
 )
 def test_analyze_meeting_maps_model_failures(error: Exception, status: int):
-    with patch("app.analyze_meeting.analyze_meeting", side_effect=error):
+    with patch("app.analyze_meeting.get_llm_service") as get_service:
+        get_service.return_value.analyze_meeting.side_effect = error
         response = client.post("/analyze-meeting", json={"meeting_text": "Meeting notes"})
     assert response.status_code == status
 
@@ -46,12 +70,19 @@ def test_analyze_meeting_maps_model_failures(error: Exception, status: int):
 def test_service_uses_pydantic_structured_output():
     parsed = MeetingAnalysis(summary="Summary", decisions=[], actions=[])
     upstream = Mock()
-    upstream.responses.parse.return_value = SimpleNamespace(output_parsed=parsed)
+    upstream.responses.parse.return_value = SimpleNamespace(
+        output_parsed=parsed,
+        usage=SimpleNamespace(input_tokens=10, output_tokens=4),
+    )
     with patch.object(openai_service, "_client", return_value=upstream), patch.object(
         openai_service, "_meeting_prompt", return_value="instructions"
     ):
-        assert openai_service.analyze_meeting("Notes") == parsed
+        result = openai_service._analyze_meeting("Notes")
 
+    assert result.output == parsed
+    assert result.usage.input_tokens == 10
+    assert result.usage.output_tokens == 4
+    assert result.usage.price == pytest.approx((10 * 0.10 + 4 * 0.50) / 1_000_000)
     assert upstream.responses.parse.call_args.kwargs["text_format"] is MeetingAnalysis
     assert upstream.responses.parse.call_args.kwargs["reasoning"] == {"effort": "none"}
 
@@ -59,12 +90,17 @@ def test_service_uses_pydantic_structured_output():
 def test_service_passes_custom_reasoning_effort():
     parsed = MeetingAnalysis(summary="Summary", decisions=[], actions=[])
     upstream = Mock()
-    upstream.responses.parse.return_value = SimpleNamespace(output_parsed=parsed)
+    upstream.responses.parse.return_value = SimpleNamespace(
+        output_parsed=parsed,
+        usage=SimpleNamespace(input_tokens=10, output_tokens=4),
+    )
     reasoning = "low"
     with patch.object(openai_service, "_client", return_value=upstream), patch.object(
         openai_service, "_meeting_prompt", return_value="instructions"
     ):
-        assert openai_service.analyze_meeting("Notes", reasoning=reasoning) == parsed
+        result = openai_service._analyze_meeting("Notes", reasoning=reasoning)
+
+    assert result.output == parsed
 
     assert upstream.responses.parse.call_args.kwargs["reasoning"] == {"effort": reasoning}
 
@@ -75,12 +111,19 @@ def test_service_retries_rate_limit_using_retry_after():
     rate_limited = RateLimitError("rate limited", response=response, body=None)
     parsed = MeetingAnalysis(summary="Summary", decisions=[], actions=[])
     upstream = Mock()
-    upstream.responses.parse.side_effect = [rate_limited, SimpleNamespace(output_parsed=parsed)]
+    upstream.responses.parse.side_effect = [
+        rate_limited,
+        SimpleNamespace(
+            output_parsed=parsed,
+            usage=SimpleNamespace(input_tokens=10, output_tokens=4),
+        ),
+    ]
     sleeps: list[float] = []
     with patch.object(openai_service, "_client", return_value=upstream), patch.object(
         openai_service, "_meeting_prompt", return_value="instructions"
     ):
-        assert openai_service.analyze_meeting("Notes", sleep=sleeps.append) == parsed
+        result = openai_service._analyze_meeting("Notes", sleep=sleeps.append)
+        assert result.output == parsed
     assert sleeps == [0.25]
 
 
@@ -92,7 +135,7 @@ def test_service_timeout_after_retries_is_504():
         openai_service, "_meeting_prompt", return_value="instructions"), pytest.raises(
         ModelServiceError, match="timed out"
     ) as raised:
-        openai_service.analyze_meeting("Notes", sleep=lambda _: None)
+        openai_service._analyze_meeting("Notes", sleep=lambda _: None)
     assert raised.value.status_code == 504
 
 
@@ -104,7 +147,7 @@ def test_service_upstream_500_after_retries_is_502():
     with patch.object(openai_service, "_client", return_value=upstream), patch.object(
         openai_service, "_meeting_prompt", return_value="instructions"
     ), pytest.raises(ModelServiceError, match="unavailable") as raised:
-        openai_service.analyze_meeting("Notes", sleep=lambda _: None)
+        openai_service._analyze_meeting("Notes", sleep=lambda _: None)
     assert raised.value.status_code == 502
 
 
@@ -115,4 +158,4 @@ def test_service_rejects_missing_or_invalid_model_output():
         openai_service, "_meeting_prompt", return_value="instructions"), pytest.raises(
         ModelResponseError
     ):
-        openai_service.analyze_meeting("Notes")
+        openai_service._analyze_meeting("Notes")

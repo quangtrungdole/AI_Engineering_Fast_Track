@@ -15,10 +15,17 @@ from dotenv import load_dotenv
 from openai import APIConnectionError, APITimeoutError, APIStatusError, OpenAI, RateLimitError
 
 from app.schemas import MeetingAnalysis
+from app.services.llm import LLMService, ModelResult, ModelUsage
 
 load_dotenv()
 
-DEFAULT_MODEL = "gpt-5.6-luna"
+DEFAULT_MODEL = "gpt-6-luna"
+MODEL_PRICING_PER_MILLION_TOKENS = {
+    "gpt-5.6-luna": (0.20, 1.20),
+    "gpt-6-luna": (0.10, 0.50),
+    "gpt-6-sol": (2.00, 10.00),
+    "gpt-6-astra": (10.00, 50.00),
+}
 SUPPORTED_FILE_EXTENSIONS = {".md", ".txt"}
 MEETING_PROMPT_PATH = Path(__file__).parents[1] / "prompts" / "meeting_analysis.md"
 MAX_ATTEMPTS = 3
@@ -40,6 +47,47 @@ class ModelServiceError(RuntimeError):
 
 class ModelResponseError(RuntimeError):
     """The upstream request succeeded but did not satisfy the output schema."""
+
+
+def _usage(response: object, model: str) -> ModelUsage:
+    usage = getattr(response, "usage", None)
+    if usage is None:
+        raise ModelResponseError("Model response did not include token usage")
+    try:
+        input_tokens = int(usage.input_tokens)
+        output_tokens = int(usage.output_tokens)
+        input_rate, output_rate = MODEL_PRICING_PER_MILLION_TOKENS[model]
+    except (AttributeError, KeyError, TypeError, ValueError) as exc:
+        raise ModelResponseError("Model usage or pricing information is unavailable") from exc
+    price = (input_tokens * input_rate + output_tokens * output_rate) / 1_000_000
+    return ModelUsage(input_tokens, output_tokens, price)
+
+
+class OpenAIService(LLMService):
+    """OpenAI implementation of the shared LLM contract."""
+
+    def generate_structured(
+        self,
+        messages: list[dict[str, str]],
+        output_schema: type,
+        *,
+        model: str | None = None,
+    ) -> ModelResult:
+        if not messages:
+            raise ValueError("messages must contain at least one message")
+        selected_model = _selected_model(model)
+        response = _client().responses.parse(
+            model=selected_model,
+            input=messages,
+            text_format=output_schema,
+        )
+        parsed = response.output_parsed
+        if not isinstance(parsed, output_schema):
+            raise ModelResponseError("Structured output was missing or invalid")
+        return ModelResult(parsed, _usage(response, selected_model))
+
+    def analyze_meeting(self, meeting_text: str) -> ModelResult[MeetingAnalysis]:
+        return _analyze_meeting(meeting_text)
 
 
 def _client() -> OpenAI:
@@ -120,22 +168,23 @@ def _retry_after_seconds(error: BaseException, attempt: int) -> float:
     return float(2 ** (attempt - 1))
 
 
-def analyze_meeting(
+def _analyze_meeting(
     meeting_text: str,
     *,
     model: str | None = None,
     reasoning: str = "none",
     sleep: Callable[[float], None] = time.sleep,
-) -> MeetingAnalysis:
+) -> ModelResult[MeetingAnalysis]:
     """Extract structured meeting facts, retrying transient upstream failures."""
     if not meeting_text.strip():
         raise ValueError("meeting_text must not be empty")
 
     client = _client()
+    selected_model = _selected_model(model)
     for attempt in range(1, MAX_ATTEMPTS + 1):
         try:
             response = client.responses.parse(
-                model=_selected_model(model),
+                model=selected_model,
                 input=[
                     {"role": "developer", "content": _meeting_prompt()},
                     {"role": "user", "content": meeting_text},
@@ -146,7 +195,7 @@ def analyze_meeting(
             parsed = response.output_parsed
             if not isinstance(parsed, MeetingAnalysis):
                 raise ModelResponseError("Structured output was missing or invalid")
-            return parsed
+            return ModelResult(parsed, _usage(response, selected_model))
         except (APITimeoutError, APIConnectionError, RateLimitError) as exc:
             if attempt == MAX_ATTEMPTS:
                 if isinstance(exc, RateLimitError):
