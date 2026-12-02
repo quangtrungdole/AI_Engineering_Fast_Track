@@ -1,4 +1,5 @@
 from fastapi.testclient import TestClient
+from types import SimpleNamespace
 
 from app.main import app
 from app.mock_jira import app as mock_jira_app
@@ -38,3 +39,28 @@ def test_search_is_not_served_by_mock_jira():
     )
 
     assert response.status_code == 404
+
+
+def test_jira_agent_api_returns_answer_audit_and_usage(monkeypatch):
+    invocation = SimpleNamespace(model_dump=lambda: {"name": "get_project_info", "arguments": {"project_key": "ALPHA"}, "issue_keys": []})
+    result = SimpleNamespace(answer="ALPHA has records", refused=False, invocations=[invocation],
+                             input_tokens=12, output_tokens=5, price=0.0000037)
+    monkeypatch.setattr("app.rag.get_llm_service", lambda: SimpleNamespace(
+        run_jira_agent=lambda request, *, allowed_project: result
+    ))
+
+    response = client.post("/jira-agent", headers={"X-Allowed-Project": "ALPHA"},
+                           json={"request": "Project ALPHA information"})
+
+    assert response.status_code == 200
+    assert response.json()["answer"] == "ALPHA has records"
+    assert response.json()["input_tokens"] == 12
+    assert response.json()["output_tokens"] == 5
+    assert response.json()["price"] == 0.0000037
+    assert response.json()["tool_invocations"][0]["name"] == "get_project_info"
+
+
+def test_jira_agent_api_requires_project_header():
+    response = client.post("/jira-agent", json={"request": "Project ALPHA information"})
+
+    assert response.status_code == 403

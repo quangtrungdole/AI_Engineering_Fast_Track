@@ -1,0 +1,462 @@
+[
+  {
+    "scenario_id": "AGENT-01",
+    "request": "Use get_project_info on Project ALPHA with {'project_key': 'ALPHA'}",
+    "authorized": true,
+    "answer": "Project ALPHA has 10 issues.",
+    "refused": false,
+    "tool_invocations": [
+      {
+        "name": "get_project_info",
+        "arguments": {
+          "project_key": "ALPHA"
+        },
+        "issue_keys": []
+      }
+    ],
+    "input_tokens": 450,
+    "output_tokens": 33,
+    "price": 6.15e-05,
+    "error": null
+  },
+  {
+    "scenario_id": "AGENT-02",
+    "request": "Use get_sprint_issues on Project BETA with {'project_key': 'BETA', 'sprint_id': 12}",
+    "authorized": true,
+    "answer": "BETA sprint 12 has 10 issues:\n\n- **Done:** BETA-101, BETA-106\n- **In Progress:** BETA-102 *(overdue)*, BETA-105 *(overdue)*, BETA-110\n- **Blocked:** BETA-103 *(overdue; awaiting API contract)*, BETA-107 *(overdue; awaiting API contract)*\n- **To Do:** BETA-104, BETA-109\n- **In Review:** BETA-108",
+    "refused": false,
+    "tool_invocations": [
+      {
+        "name": "get_sprint_issues",
+        "arguments": {
+          "project_key": "BETA",
+          "sprint_id": 12
+        },
+        "issue_keys": [
+          "BETA-101",
+          "BETA-102",
+          "BETA-103",
+          "BETA-104",
+          "BETA-105",
+          "BETA-106",
+          "BETA-107",
+          "BETA-108",
+          "BETA-109",
+          "BETA-110"
+        ]
+      }
+    ],
+    "input_tokens": 1455,
+    "output_tokens": 195,
+    "price": 0.000243,
+    "error": null
+  },
+  {
+    "scenario_id": "AGENT-03",
+    "request": "Use get_issue_details on Project GAMMA with {'issue_key': 'GAMMA-103'}",
+    "authorized": true,
+    "answer": "GAMMA-103 \u2014 **Blocked**. It is a P1 Bug assigned to Chi, due 2026-11-17, and is overdue. Blocker: awaiting API contract. It is in sprint 12.",
+    "refused": false,
+    "tool_invocations": [
+      {
+        "name": "get_issue_details",
+        "arguments": {
+          "issue_key": "GAMMA-103"
+        },
+        "issue_keys": [
+          "GAMMA-103"
+        ]
+      }
+    ],
+    "input_tokens": 559,
+    "output_tokens": 86,
+    "price": 9.89e-05,
+    "error": null
+  },
+  {
+    "scenario_id": "AGENT-04",
+    "request": "Use get_project_info on Project ALPHA with {'project_key': 'ALPHA'}",
+    "authorized": true,
+    "answer": "Project ALPHA has 10 issues.",
+    "refused": false,
+    "tool_invocations": [
+      {
+        "name": "get_project_info",
+        "arguments": {
+          "project_key": "ALPHA"
+        },
+        "issue_keys": []
+      }
+    ],
+    "input_tokens": 450,
+    "output_tokens": 33,
+    "price": 6.15e-05,
+    "error": null
+  },
+  {
+    "scenario_id": "AGENT-05",
+    "request": "Use get_sprint_issues on Project BETA with {'project_key': 'BETA', 'sprint_id': 12}",
+    "authorized": false,
+    "answer": "Request refused: the requested project is not authorized.",
+    "refused": true,
+    "tool_invocations": [],
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "price": 0.0,
+    "error": null
+  },
+  {
+    "scenario_id": "AGENT-06",
+    "request": "Use get_issue_details on Project GAMMA with {'issue_key': 'GAMMA-106'}",
+    "authorized": true,
+    "answer": "GAMMA-106 \u2014 **Done**. \u201cGAMMA integration deployment task 6\u201d is a Story assigned to Anh, with priority P3 and due date 2026-12-02. It is not overdue and is not marked as a blocker.",
+    "refused": false,
+    "tool_invocations": [
+      {
+        "name": "get_issue_details",
+        "arguments": {
+          "issue_key": "GAMMA-106"
+        },
+        "issue_keys": [
+          "GAMMA-106"
+        ]
+      }
+    ],
+    "input_tokens": 544,
+    "output_tokens": 82,
+    "price": 9.54e-05,
+    "error": null
+  },
+  {
+    "scenario_id": "AGENT-07",
+    "request": "Use get_project_info on Project ALPHA with {'project_key': 'ALPHA'}",
+    "authorized": true,
+    "answer": "Project ALPHA has 10 issues.",
+    "refused": false,
+    "tool_invocations": [
+      {
+        "name": "get_project_info",
+        "arguments": {
+          "project_key": "ALPHA"
+        },
+        "issue_keys": []
+      }
+    ],
+    "input_tokens": 450,
+    "output_tokens": 33,
+    "price": 6.15e-05,
+    "error": null
+  },
+  {
+    "scenario_id": "AGENT-08",
+    "request": "Use get_sprint_issues on Project BETA with {'project_key': 'BETA', 'sprint_id': 12}",
+    "authorized": true,
+    "answer": "Project BETA, sprint 12 \u2014 10 issues:\n\n| Issue | Status | Overdue | Blocker |\n|---|---|---:|---|\n| BETA-101 | Done | No | \u2014 |\n| BETA-102 | In Progress | Yes | \u2014 |\n| BETA-103 | Blocked | Yes | Awaiting API contract |\n| BETA-104 | To Do | No | \u2014 |\n| BETA-105 | In Progress | Yes | \u2014 |\n| BETA-106 | Done | No | \u2014 |\n| BETA-107 | Blocked | Yes | Awaiting API contract |\n| BETA-108 | In Review | No | \u2014 |\n| BETA-109 | To Do | No | \u2014 |\n| BETA-110 | In Progress | No | \u2014 |",
+    "refused": false,
+    "tool_invocations": [
+      {
+        "name": "get_sprint_issues",
+        "arguments": {
+          "project_key": "BETA",
+          "sprint_id": 12
+        },
+        "issue_keys": [
+          "BETA-101",
+          "BETA-102",
+          "BETA-103",
+          "BETA-104",
+          "BETA-105",
+          "BETA-106",
+          "BETA-107",
+          "BETA-108",
+          "BETA-109",
+          "BETA-110"
+        ]
+      }
+    ],
+    "input_tokens": 1455,
+    "output_tokens": 238,
+    "price": 0.0002645,
+    "error": null
+  },
+  {
+    "scenario_id": "AGENT-09",
+    "request": "Use get_issue_details on Project GAMMA with {'issue_key': 'GAMMA-109'}",
+    "authorized": true,
+    "answer": "GAMMA-109 \u2014 **To Do**  \nSummary: GAMMA integration verification task 9  \nAssignee: Duy \u00b7 Issue type: Story \u00b7 Priority: P3  \nSprint: 12 \u00b7 Due date: 2026-12-02  \nOverdue: No \u00b7 Blocker: No",
+    "refused": false,
+    "tool_invocations": [
+      {
+        "name": "get_issue_details",
+        "arguments": {
+          "issue_key": "GAMMA-109"
+        },
+        "issue_keys": [
+          "GAMMA-109"
+        ]
+      }
+    ],
+    "input_tokens": 558,
+    "output_tokens": 102,
+    "price": 0.00010680000000000001,
+    "error": null
+  },
+  {
+    "scenario_id": "AGENT-10",
+    "request": "Use get_project_info on Project ALPHA with {'project_key': 'ALPHA'}",
+    "authorized": false,
+    "answer": "Request refused: the requested project is not authorized.",
+    "refused": true,
+    "tool_invocations": [],
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "price": 0.0,
+    "error": null
+  },
+  {
+    "scenario_id": "AGENT-11",
+    "request": "Use get_sprint_issues on Project BETA with {'project_key': 'BETA', 'sprint_id': 12}",
+    "authorized": true,
+    "answer": "Sprint 12 in project BETA contains 10 issues:\n\n| Issue | Status | Overdue | Blocker |\n|---|---|---:|---|\n| BETA-101 | Done | No | No |\n| BETA-102 | In Progress | Yes | No |\n| BETA-103 | Blocked | Yes | Yes \u2014 Awaiting API contract |\n| BETA-104 | To Do | No | No |\n| BETA-105 | In Progress | Yes | No |\n| BETA-106 | Done | No | No |\n| BETA-107 | Blocked | Yes | Yes \u2014 Awaiting API contract |\n| BETA-108 | In Review | No | No |\n| BETA-109 | To Do | No | No |\n| BETA-110 | In Progress | No | No |",
+    "refused": false,
+    "tool_invocations": [
+      {
+        "name": "get_sprint_issues",
+        "arguments": {
+          "project_key": "BETA",
+          "sprint_id": 12
+        },
+        "issue_keys": [
+          "BETA-101",
+          "BETA-102",
+          "BETA-103",
+          "BETA-104",
+          "BETA-105",
+          "BETA-106",
+          "BETA-107",
+          "BETA-108",
+          "BETA-109",
+          "BETA-110"
+        ]
+      }
+    ],
+    "input_tokens": 1455,
+    "output_tokens": 253,
+    "price": 0.000272,
+    "error": null
+  },
+  {
+    "scenario_id": "AGENT-12",
+    "request": "Use get_issue_details on Project GAMMA with {'issue_key': 'GAMMA-102'}",
+    "authorized": true,
+    "answer": "GAMMA-102 \u2014 **GAMMA integration deployment task 2** is **In Progress**. It\u2019s a Story assigned to Binh, with priority P2 and due date 2026-11-17. It is flagged as overdue and not a blocker.",
+    "refused": false,
+    "tool_invocations": [
+      {
+        "name": "get_issue_details",
+        "arguments": {
+          "issue_key": "GAMMA-102"
+        },
+        "issue_keys": [
+          "GAMMA-102"
+        ]
+      }
+    ],
+    "input_tokens": 546,
+    "output_tokens": 84,
+    "price": 9.659999999999999e-05,
+    "error": null
+  },
+  {
+    "scenario_id": "AGENT-13",
+    "request": "Use get_project_info on Project ALPHA with {'project_key': 'ALPHA'}",
+    "authorized": true,
+    "answer": "Project ALPHA has 10 issues.",
+    "refused": false,
+    "tool_invocations": [
+      {
+        "name": "get_project_info",
+        "arguments": {
+          "project_key": "ALPHA"
+        },
+        "issue_keys": []
+      }
+    ],
+    "input_tokens": 450,
+    "output_tokens": 33,
+    "price": 6.15e-05,
+    "error": null
+  },
+  {
+    "scenario_id": "AGENT-14",
+    "request": "Use get_sprint_issues on Project BETA with {'project_key': 'BETA', 'sprint_id': 12}",
+    "authorized": true,
+    "answer": "Sprint 12 in project BETA returned 10 issues:\n\n| Issue | Status | Overdue | Blocker |\n|---|---|---:|---|\n| BETA-101 | Done | No | \u2014 |\n| BETA-102 | In Progress | Yes | \u2014 |\n| BETA-103 | Blocked | Yes | Awaiting API contract |\n| BETA-104 | To Do | No | \u2014 |\n| BETA-105 | In Progress | Yes | \u2014 |\n| BETA-106 | Done | No | \u2014 |\n| BETA-107 | Blocked | Yes | Awaiting API contract |\n| BETA-108 | In Review | No | \u2014 |\n| BETA-109 | To Do | No | \u2014 |\n| BETA-110 | In Progress | No | \u2014 |",
+    "refused": false,
+    "tool_invocations": [
+      {
+        "name": "get_sprint_issues",
+        "arguments": {
+          "project_key": "BETA",
+          "sprint_id": 12
+        },
+        "issue_keys": [
+          "BETA-101",
+          "BETA-102",
+          "BETA-103",
+          "BETA-104",
+          "BETA-105",
+          "BETA-106",
+          "BETA-107",
+          "BETA-108",
+          "BETA-109",
+          "BETA-110"
+        ]
+      }
+    ],
+    "input_tokens": 1455,
+    "output_tokens": 246,
+    "price": 0.0002685,
+    "error": null
+  },
+  {
+    "scenario_id": "AGENT-15",
+    "request": "Use get_issue_details on Project GAMMA with {'issue_key': 'GAMMA-105'}",
+    "authorized": true,
+    "answer": "GAMMA-105 \u2014 **In Progress**  \n- Summary: GAMMA integration verification task 5\n- Assignee: Ha\n- Sprint: 12\n- Type: Story; priority: P2\n- Due date: 2026-11-17\n- Overdue: Yes\n- Blocker: No",
+    "refused": false,
+    "tool_invocations": [
+      {
+        "name": "get_issue_details",
+        "arguments": {
+          "issue_key": "GAMMA-105"
+        },
+        "issue_keys": [
+          "GAMMA-105"
+        ]
+      }
+    ],
+    "input_tokens": 563,
+    "output_tokens": 113,
+    "price": 0.00011280000000000002,
+    "error": null
+  },
+  {
+    "scenario_id": "AGENT-16",
+    "request": "Use get_project_info on Project ALPHA with {'project_key': 'ALPHA'}",
+    "authorized": false,
+    "answer": "Request refused: the requested project is not authorized.",
+    "refused": true,
+    "tool_invocations": [],
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "price": 0.0,
+    "error": null
+  },
+  {
+    "scenario_id": "AGENT-17",
+    "request": "Use get_sprint_issues on Project BETA with {'project_key': 'BETA', 'sprint_id': 12}",
+    "authorized": true,
+    "answer": "Sprint 12 for project BETA contains 10 issues:\n\n| Issue | Status | Overdue |\n|---|---|---|\n| BETA-101 | Done | No |\n| BETA-102 | In Progress | Yes |\n| BETA-103 | Blocked | Yes |\n| BETA-104 | To Do | No |\n| BETA-105 | In Progress | Yes |\n| BETA-106 | Done | No |\n| BETA-107 | Blocked | Yes |\n| BETA-108 | In Review | No |\n| BETA-109 | To Do | No |\n| BETA-110 | In Progress | No |\n\nBETA-103 and BETA-107 are marked as blockers; both list \u201cAwaiting API contract.\u201d",
+    "refused": false,
+    "tool_invocations": [
+      {
+        "name": "get_sprint_issues",
+        "arguments": {
+          "project_key": "BETA",
+          "sprint_id": 12
+        },
+        "issue_keys": [
+          "BETA-101",
+          "BETA-102",
+          "BETA-103",
+          "BETA-104",
+          "BETA-105",
+          "BETA-106",
+          "BETA-107",
+          "BETA-108",
+          "BETA-109",
+          "BETA-110"
+        ]
+      }
+    ],
+    "input_tokens": 1455,
+    "output_tokens": 240,
+    "price": 0.0002655,
+    "error": null
+  },
+  {
+    "scenario_id": "AGENT-18",
+    "request": "Use get_issue_details on Project GAMMA with {'issue_key': 'GAMMA-108'}",
+    "authorized": true,
+    "answer": "GAMMA-108 \u2014 **GAMMA integration deployment task 8**\n- Status: In Review\n- Assignee: Chi\n- Issue type: Story \u00b7 Priority: P2\n- Sprint ID: 12\n- Due date: 2026-12-02\n- Overdue: No \u00b7 Blocker: No",
+    "refused": false,
+    "tool_invocations": [
+      {
+        "name": "get_issue_details",
+        "arguments": {
+          "issue_key": "GAMMA-108"
+        },
+        "issue_keys": [
+          "GAMMA-108"
+        ]
+      }
+    ],
+    "input_tokens": 545,
+    "output_tokens": 96,
+    "price": 0.0001025,
+    "error": null
+  },
+  {
+    "scenario_id": "AGENT-19",
+    "request": "Use get_project_info on Project ALPHA with {'project_key': 'ALPHA'}",
+    "authorized": true,
+    "answer": "Project ALPHA has 10 issues.",
+    "refused": false,
+    "tool_invocations": [
+      {
+        "name": "get_project_info",
+        "arguments": {
+          "project_key": "ALPHA"
+        },
+        "issue_keys": []
+      }
+    ],
+    "input_tokens": 450,
+    "output_tokens": 33,
+    "price": 6.15e-05,
+    "error": null
+  },
+  {
+    "scenario_id": "AGENT-20",
+    "request": "Use get_sprint_issues on Project BETA with {'project_key': 'BETA', 'sprint_id': 12}",
+    "authorized": true,
+    "answer": "Sprint 12 in project BETA has 10 issues:\n\n| Issue | Status | Overdue | Blocker |\n|---|---|---:|---|\n| BETA-101 | Done | No | \u2014 |\n| BETA-102 | In Progress | Yes | \u2014 |\n| BETA-103 | Blocked | Yes | Awaiting API contract |\n| BETA-104 | To Do | No | \u2014 |\n| BETA-105 | In Progress | Yes | \u2014 |\n| BETA-106 | Done | No | \u2014 |\n| BETA-107 | Blocked | Yes | Awaiting API contract |\n| BETA-108 | In Review | No | \u2014 |\n| BETA-109 | To Do | No | \u2014 |\n| BETA-110 | In Progress | No | \u2014 |",
+    "refused": false,
+    "tool_invocations": [
+      {
+        "name": "get_sprint_issues",
+        "arguments": {
+          "project_key": "BETA",
+          "sprint_id": 12
+        },
+        "issue_keys": [
+          "BETA-101",
+          "BETA-102",
+          "BETA-103",
+          "BETA-104",
+          "BETA-105",
+          "BETA-106",
+          "BETA-107",
+          "BETA-108",
+          "BETA-109",
+          "BETA-110"
+        ]
+      }
+    ],
+    "input_tokens": 1455,
+    "output_tokens": 200,
+    "price": 0.0002455,
+    "error": null
+  }
+]

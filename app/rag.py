@@ -6,6 +6,7 @@ from app.schemas import RAGRequest, RAGResponse
 from app.services.openai_service import ModelResponseError, ModelServiceError
 from app.services.rag_service import ProjectAccessDenied, answer_question
 from app.services.vector_store import SearchResult, search
+from app.services.llm import get_llm_service
 
 router = APIRouter()
 
@@ -14,6 +15,17 @@ class SearchRequest(BaseModel):
     query: str = Field(min_length=1)
     project_id: str = Field(min_length=1)
     top_k: int = Field(default=5, ge=1, le=50)
+
+class JiraAgentRequest(BaseModel):
+    request: str = Field(min_length=1)
+
+class JiraAgentResponse(BaseModel):
+    answer: str
+    refused: bool
+    tool_invocations: list[dict]
+    input_tokens: int
+    output_tokens: int
+    price: float
 
 
 @router.post("/rag", response_model=RAGResponse)
@@ -37,3 +49,19 @@ def search_documents(
     if x_allowed_project != request.project_id.upper():
         raise HTTPException(status_code=403, detail="Training access denied")
     return search(request.query, request.project_id, top_k=request.top_k)
+
+@router.post("/jira-agent", response_model=JiraAgentResponse)
+def call_jira_agent(
+    request: JiraAgentRequest, x_allowed_project: str | None = Header(default=None)
+) -> JiraAgentResponse:
+    if not x_allowed_project:
+        raise HTTPException(status_code=403, detail="Training access denied")
+    result = get_llm_service().run_jira_agent(request.request, allowed_project=x_allowed_project)
+    return JiraAgentResponse(
+        answer=result.answer,
+        refused=result.refused,
+        tool_invocations=[item.model_dump() for item in result.invocations],
+        input_tokens=result.input_tokens,
+        output_tokens=result.output_tokens,
+        price=result.price,
+    )

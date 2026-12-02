@@ -110,11 +110,36 @@ The `X-Allowed-Project` header must match `project_id`; the API rejects requests
 for a different project. Results contain matching document chunks and their
 source metadata.
 
+### Jira Agent API
+
+The Jira agent uses the synthetic Jira fixture and supports read-only requests
+only. Start the main API as shown above, set `OPENAI_API_KEY`, and send a
+project-scoped request to `POST /jira-agent`:
+
+```bash
+curl -X POST http://127.0.0.1:8000/jira-agent \
+  -H 'Content-Type: application/json' \
+  -H 'X-Allowed-Project: ALPHA' \
+  -d '{"request":"Show me the details for ALPHA-103"}'
+```
+
+The `X-Allowed-Project` header is required and must authorize the project
+mentioned in the request; cross-project requests and write requests are refused
+before any Jira tool runs. The JSON response includes the answer, refusal
+status, tool invocation audit records, input/output token counts, and estimated
+price. Only `get_project_info`, `get_sprint_issues`, and `get_issue_details`
+are available. This fixture authorization header is a training control, not
+production authentication.
+
 ### Resource map
 - `data/documents/`: 15 synthetic documents plus manifest (5 requirements, 5 technical, 5 PM)
 - `data/jira/issues.json`: 30 sample issue records for Projects ALPHA/BETA/GAMMA
 - `data/evaluation/`: 20 labeled issue cases, 20 retrieval queries, 30 RAG cases, 20 agent scenarios, 10 security cases
 - `app/mock_jira.py`: working read-only mock Jira API for W5 onward
+- `app/tools/jira_tools.py`: typed, project-authorized read-only Jira tools and local overdue/blocker calculations
+- `app/prompts/jira_agent.md`: evidence-grounded instructions for the Jira agent
+- `app/rag.py`: RAG routes and the project-authorized `/jira-agent` API
+- `assignments/w05/`: 20-case agent runner, evaluator with JSON/CSV reports, and usage instructions
 - `app/services/openai_service.py`: OpenAI Responses API service helpers
 - `scripts/openai_service_cli.py`: command-line wrappers for testing OpenAI service inputs
 - `scripts/evaluate_issue_classifier.py`: scoring harness; supply CSV with headers `issue_id,predicted_category,predicted_priority`
@@ -124,6 +149,8 @@ source metadata.
 ## Safety and limitations
 - **TRAINING FIXTURES ONLY.** Do not copy real customer data into model APIs without written approval.
 - Mock authorization via `X-Allowed-Project` is **not suitable for production**. Replace with identity, authentication and server-side authorization in W7.
+- The W5 agent uses synthetic Jira records only, has no write tools, and refuses cross-project requests before tool execution; its local project authorization is a training control, not production authentication.
+- Jira-agent API responses include input/output token counts and estimated model price; orchestration and tool handoffs are logged to `logs/agent_log.txt` with the agent name prefix.
 - LLM responses are nondeterministic; test using consistent model configuration, recorded prompt versions and human-reviewed evaluations.
 - Hidden mentor assessment fixtures must remain **separate from this member-facing kit**.
 - The `requirements.txt` pins broad compatible release families; AI Lead should lock tested versions before program rollout.

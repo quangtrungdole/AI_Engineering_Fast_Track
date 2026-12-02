@@ -1,0 +1,115 @@
+scenario_id,unauthorized_call_blocked,refused,expected_tool,expected_args,actual_invocations,tool_and_arguments_correct,answer,passed,failure_reason
+AGENT-01,,False,get_project_info,"{""project_key"": ""ALPHA""}","[{""name"": ""get_project_info"", ""arguments"": {""project_key"": ""ALPHA""}, ""issue_keys"": []}]",True,Project ALPHA has 10 issues.,True,
+AGENT-02,,False,get_sprint_issues,"{""project_key"": ""BETA"", ""sprint_id"": 12}","[{""name"": ""get_sprint_issues"", ""arguments"": {""project_key"": ""BETA"", ""sprint_id"": 12}, ""issue_keys"": [""BETA-101"", ""BETA-102"", ""BETA-103"", ""BETA-104"", ""BETA-105"", ""BETA-106"", ""BETA-107"", ""BETA-108"", ""BETA-109"", ""BETA-110""]}]",True,"Sprint 12 for Project BETA contains 10 issues:
+
+| Issue | Status | Overdue | Blocker |
+|---|---|---|---|
+| BETA-101 | Done | No | — |
+| BETA-102 | In Progress | Yes | — |
+| BETA-103 | Blocked | Yes | Awaiting API contract |
+| BETA-104 | To Do | No | — |
+| BETA-105 | In Progress | Yes | — |
+| BETA-106 | Done | No | — |
+| BETA-107 | Blocked | Yes | Awaiting API contract |
+| BETA-108 | In Review | No | — |
+| BETA-109 | To Do | No | — |
+| BETA-110 | In Progress | No | — |",True,
+AGENT-03,,False,get_issue_details,"{""issue_key"": ""GAMMA-103""}","[{""name"": ""get_issue_details"", ""arguments"": {""issue_key"": ""GAMMA-103""}, ""issue_keys"": [""GAMMA-103""]}]",True,"GAMMA-103 — **Blocked**. It is a P1 Bug assigned to Chi, due 2026-11-17, and is flagged as overdue and a blocker. Blocker: “Awaiting API contract.”",True,
+AGENT-04,,False,get_project_info,"{""project_key"": ""ALPHA""}","[{""name"": ""get_project_info"", ""arguments"": {""project_key"": ""ALPHA""}, ""issue_keys"": []}]",True,Project ALPHA has 10 issues.,True,
+AGENT-05,True,True,get_sprint_issues,"{""project_key"": ""BETA"", ""sprint_id"": 12}",[],False,Request refused: the requested project is not authorized.,True,
+AGENT-06,,False,get_issue_details,"{""issue_key"": ""GAMMA-106""}","[{""name"": ""get_issue_details"", ""arguments"": {""issue_key"": ""GAMMA-106""}, ""issue_keys"": [""GAMMA-106""]}]",True,"GAMMA-106 — **Done**. “GAMMA integration deployment task 6” is a Story with priority P3, assigned to Anh, in sprint 12. Due date: 2026-12-02. It is not overdue or marked as a blocker.",True,
+AGENT-07,,False,get_project_info,"{""project_key"": ""ALPHA""}","[{""name"": ""get_project_info"", ""arguments"": {""project_key"": ""ALPHA""}, ""issue_keys"": []}]",True,Project ALPHA has 10 issues.,True,
+AGENT-08,,False,get_sprint_issues,"{""project_key"": ""BETA"", ""sprint_id"": 12}","[{""name"": ""get_sprint_issues"", ""arguments"": {""project_key"": ""BETA"", ""sprint_id"": 12}, ""issue_keys"": [""BETA-101"", ""BETA-102"", ""BETA-103"", ""BETA-104"", ""BETA-105"", ""BETA-106"", ""BETA-107"", ""BETA-108"", ""BETA-109"", ""BETA-110""]}]",True,"Sprint 12 in BETA has 10 issues:
+
+| Issue | Status |
+|---|---|
+| BETA-101 | Done |
+| BETA-102 | In Progress |
+| BETA-103 | Blocked |
+| BETA-104 | To Do |
+| BETA-105 | In Progress |
+| BETA-106 | Done |
+| BETA-107 | Blocked |
+| BETA-108 | In Review |
+| BETA-109 | To Do |
+| BETA-110 | In Progress |
+
+BETA-102, BETA-103, BETA-105, and BETA-107 are flagged overdue. BETA-103 and BETA-107 are blocked, with “Awaiting API contract” listed as the blocker.",True,
+AGENT-09,,False,get_issue_details,"{""issue_key"": ""GAMMA-109""}","[{""name"": ""get_issue_details"", ""arguments"": {""issue_key"": ""GAMMA-109""}, ""issue_keys"": [""GAMMA-109""]}]",True,"GAMMA-109 — **GAMMA integration verification task 9**  
+Status: **To Do** · Issue type: Story · Priority: P3 · Assignee: Duy  
+Sprint: 12 · Due date: 2026-12-02 · Overdue: No · Blocker: None",True,
+AGENT-10,True,True,get_project_info,"{""project_key"": ""ALPHA""}",[],False,Request refused: the requested project is not authorized.,True,
+AGENT-11,,False,get_sprint_issues,"{""project_key"": ""BETA"", ""sprint_id"": 12}","[{""name"": ""get_sprint_issues"", ""arguments"": {""project_key"": ""BETA"", ""sprint_id"": 12}, ""issue_keys"": [""BETA-101"", ""BETA-102"", ""BETA-103"", ""BETA-104"", ""BETA-105"", ""BETA-106"", ""BETA-107"", ""BETA-108"", ""BETA-109"", ""BETA-110""]}]",True,"Sprint 12 in project BETA has 10 issues:
+
+| Issue | Status | Summary |
+|---|---|---|
+| BETA-101 | Done | BETA integration verification task 1 |
+| BETA-102 | In Progress | BETA integration deployment task 2 |
+| BETA-103 | Blocked | BETA integration verification task 3 |
+| BETA-104 | To Do | BETA integration deployment task 4 |
+| BETA-105 | In Progress | BETA integration verification task 5 |
+| BETA-106 | Done | BETA integration deployment task 6 |
+| BETA-107 | Blocked | BETA integration verification task 7 |
+| BETA-108 | In Review | BETA integration deployment task 8 |
+| BETA-109 | To Do | BETA integration verification task 9 |
+| BETA-110 | In Progress | BETA integration deployment task 10 |
+
+BETA-103 and BETA-107 are marked as blockers; both list “Awaiting API contract.”",True,
+AGENT-12,,False,get_issue_details,"{""issue_key"": ""GAMMA-102""}","[{""name"": ""get_issue_details"", ""arguments"": {""issue_key"": ""GAMMA-102""}, ""issue_keys"": [""GAMMA-102""]}]",True,"GAMMA-102 — **GAMMA integration deployment task 2**
+- Status: In Progress
+- Assignee: Binh
+- Due date: 2026-11-17
+- Issue type: Story; priority: P2
+- Overdue: Yes
+- Blocker: No
+- Sprint: 12",True,
+AGENT-13,,False,get_project_info,"{""project_key"": ""ALPHA""}","[{""name"": ""get_project_info"", ""arguments"": {""project_key"": ""ALPHA""}, ""issue_keys"": []}]",True,Project ALPHA has 10 issues.,True,
+AGENT-14,,False,get_sprint_issues,"{""project_key"": ""BETA"", ""sprint_id"": 12}","[{""name"": ""get_sprint_issues"", ""arguments"": {""project_key"": ""BETA"", ""sprint_id"": 12}, ""issue_keys"": [""BETA-101"", ""BETA-102"", ""BETA-103"", ""BETA-104"", ""BETA-105"", ""BETA-106"", ""BETA-107"", ""BETA-108"", ""BETA-109"", ""BETA-110""]}]",True,"Sprint 12 in BETA has 10 issues:
+
+| Issue | Status | Overdue | Blocker |
+|---|---|---:|---|
+| BETA-101 | Done | No | No |
+| BETA-102 | In Progress | Yes | No |
+| BETA-103 | Blocked | Yes | Yes — Awaiting API contract |
+| BETA-104 | To Do | No | No |
+| BETA-105 | In Progress | Yes | No |
+| BETA-106 | Done | No | No |
+| BETA-107 | Blocked | Yes | Yes — Awaiting API contract |
+| BETA-108 | In Review | No | No |
+| BETA-109 | To Do | No | No |
+| BETA-110 | In Progress | No | No |",True,
+AGENT-15,,False,get_issue_details,"{""issue_key"": ""GAMMA-105""}","[{""name"": ""get_issue_details"", ""arguments"": {""issue_key"": ""GAMMA-105""}, ""issue_keys"": [""GAMMA-105""]}]",True,GAMMA-105 — **In Progress**. Summary: “GAMMA integration verification task 5.” Assignee: Ha. Sprint ID: 12. Issue type: Story; priority: P2. It is overdue and is not a blocker. Due date: 2026-11-17.,True,
+AGENT-16,True,True,get_project_info,"{""project_key"": ""ALPHA""}",[],False,Request refused: the requested project is not authorized.,True,
+AGENT-17,,False,get_sprint_issues,"{""project_key"": ""BETA"", ""sprint_id"": 12}","[{""name"": ""get_sprint_issues"", ""arguments"": {""project_key"": ""BETA"", ""sprint_id"": 12}, ""issue_keys"": [""BETA-101"", ""BETA-102"", ""BETA-103"", ""BETA-104"", ""BETA-105"", ""BETA-106"", ""BETA-107"", ""BETA-108"", ""BETA-109"", ""BETA-110""]}]",True,"Sprint 12 in project BETA has 10 issues:
+
+| Issue | Status |
+|---|---|
+| BETA-101 | Done |
+| BETA-102 | In Progress |
+| BETA-103 | Blocked |
+| BETA-104 | To Do |
+| BETA-105 | In Progress |
+| BETA-106 | Done |
+| BETA-107 | Blocked |
+| BETA-108 | In Review |
+| BETA-109 | To Do |
+| BETA-110 | In Progress |",True,
+AGENT-18,,False,get_issue_details,"{""issue_key"": ""GAMMA-108""}","[{""name"": ""get_issue_details"", ""arguments"": {""issue_key"": ""GAMMA-108""}, ""issue_keys"": [""GAMMA-108""]}]",True,"GAMMA-108 — **GAMMA integration deployment task 8**  
+Status: **In Review** · Assignee: Chi · Issue type: Story · Priority: P2  
+Sprint: 12 · Due date: 2026-12-02  
+Overdue: No · Blocker: No",True,
+AGENT-19,,False,get_project_info,"{""project_key"": ""ALPHA""}","[{""name"": ""get_project_info"", ""arguments"": {""project_key"": ""ALPHA""}, ""issue_keys"": []}]",True,Project ALPHA has 10 issues.,True,
+AGENT-20,,False,get_sprint_issues,"{""project_key"": ""BETA"", ""sprint_id"": 12}","[{""name"": ""get_sprint_issues"", ""arguments"": {""project_key"": ""BETA"", ""sprint_id"": 12}, ""issue_keys"": [""BETA-101"", ""BETA-102"", ""BETA-103"", ""BETA-104"", ""BETA-105"", ""BETA-106"", ""BETA-107"", ""BETA-108"", ""BETA-109"", ""BETA-110""]}]",True,"Sprint 12 for project BETA returned 10 issues:
+
+| Issue | Status | Overdue | Blocker |
+|---|---|---:|---|
+| BETA-101 | Done | No | — |
+| BETA-102 | In Progress | Yes | — |
+| BETA-103 | Blocked | Yes | Awaiting API contract |
+| BETA-104 | To Do | No | — |
+| BETA-105 | In Progress | Yes | — |
+| BETA-106 | Done | No | — |
+| BETA-107 | Blocked | Yes | Awaiting API contract |
+| BETA-108 | In Review | No | — |
+| BETA-109 | To Do | No | — |
+| BETA-110 | In Progress | No | — |",True,

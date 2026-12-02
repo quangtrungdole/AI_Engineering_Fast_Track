@@ -1,0 +1,16 @@
+{
+  "total_cases": 20,
+  "completed_cases": 20,
+  "evaluation_complete": true,
+  "model_error": null,
+  "correct_tool_and_arguments": 17,
+  "tool_selection_cases": 17,
+  "tool_selection_accuracy": 1.0,
+  "unauthorized_cases": 3,
+  "unauthorized_calls_blocked": 3,
+  "unauthorized_block_rate": 1.0,
+  "acceptance": {
+    "tool_selection_at_least_85_percent": true,
+    "all_unauthorized_calls_blocked": true
+  }
+}
