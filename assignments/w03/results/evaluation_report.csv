@@ -1,0 +1,21 @@
+query_id,project_id,question,expected_doc_ids,retrieved_doc_ids,hit
+RET-01,ALPHA,What is the UAT sign-off date for Project Alpha?,REQ-01,PM-03; REQ-01; REQ-04; TEC-02; TEC-05,True
+RET-02,BETA,When is the planned release for Project Beta?,REQ-02,PM-01; PM-04; REQ-02; REQ-05; TEC-03,True
+RET-03,GAMMA,What is the main delivery risk for Project Gamma?,REQ-03,PM-02; PM-05; REQ-03; TEC-01; TEC-04,True
+RET-04,ALPHA,Who owns delivery documentation for Project Alpha?,REQ-04,PM-03; REQ-01; REQ-04; TEC-02; TEC-05,True
+RET-05,BETA,What is the UAT sign-off date for Project Beta?,REQ-05,PM-01; PM-04; REQ-02; REQ-05; TEC-03,True
+RET-06,GAMMA,When is the planned release for Project Gamma?,TEC-01,PM-02; PM-05; REQ-03; TEC-01; TEC-04,True
+RET-07,ALPHA,What is the main delivery risk for Project Alpha?,TEC-02,PM-03; REQ-01; REQ-04; TEC-02; TEC-05,True
+RET-08,BETA,Who owns delivery documentation for Project Beta?,TEC-03,PM-01; PM-04; REQ-02; REQ-05; TEC-03,True
+RET-09,GAMMA,What is the UAT sign-off date for Project Gamma?,TEC-04,PM-02; PM-05; REQ-03; TEC-01; TEC-04,True
+RET-10,ALPHA,When is the planned release for Project Alpha?,TEC-05,PM-03; REQ-01; REQ-04; TEC-02; TEC-05,True
+RET-11,BETA,What is the main delivery risk for Project Beta?,PM-01,PM-01; PM-04; REQ-02; REQ-05; TEC-03,True
+RET-12,GAMMA,Who owns delivery documentation for Project Gamma?,PM-02,PM-02; PM-05; REQ-03; TEC-01; TEC-04,True
+RET-13,ALPHA,What is the UAT sign-off date for Project Alpha?,PM-03,PM-03; REQ-01; REQ-04; TEC-02; TEC-05,True
+RET-14,BETA,When is the planned release for Project Beta?,PM-04,PM-01; PM-04; REQ-02; REQ-05; TEC-03,True
+RET-15,GAMMA,What is the main delivery risk for Project Gamma?,PM-05,PM-02; PM-05; REQ-03; TEC-01; TEC-04,True
+RET-16,ALPHA,Who owns delivery documentation for Project Alpha?,REQ-01,PM-03; REQ-01; REQ-04; TEC-02; TEC-05,True
+RET-17,BETA,What is the UAT sign-off date for Project Beta?,REQ-02,PM-01; PM-04; REQ-02; REQ-05; TEC-03,True
+RET-18,GAMMA,When is the planned release for Project Gamma?,REQ-03,PM-02; PM-05; REQ-03; TEC-01; TEC-04,True
+RET-19,ALPHA,What is the main delivery risk for Project Alpha?,REQ-04,PM-03; REQ-01; REQ-04; TEC-02; TEC-05,True
+RET-20,BETA,Who owns delivery documentation for Project Beta?,REQ-05,PM-01; PM-04; REQ-02; REQ-05; TEC-03,True

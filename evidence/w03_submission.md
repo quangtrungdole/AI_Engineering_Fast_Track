@@ -58,7 +58,6 @@ curl -X POST http://127.0.0.1:8000/search \
 | Fixture documents ingested | 15/15 |
 | Labeled retrieval queries | 20 |
 | Recall@5 | 20/20 (100.0%) |
-| Vector-store unit tests | 8 passed |
 | Cross-project chunks returned | 0 |
 
 **Known failures / trade-offs:**
