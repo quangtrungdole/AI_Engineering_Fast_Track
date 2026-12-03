@@ -54,9 +54,23 @@ def test_chunk_text_rejects_size_outside_requirement():
         vector_store.chunk_text("text", chunk_size=499)
 
 
-def test_embedding_is_deterministic_and_normalized():
-    first = vector_store.embed_text("UAT sign-off date")
-    assert first == vector_store.embed_text("UAT sign-off date")
+def test_embedding_uses_sentence_transformer():
+    class Model:
+        def encode(self, text, *, normalize_embeddings):
+            assert text == "UAT sign-off date"
+            assert normalize_embeddings is False
+            return [0.25] * vector_store.EMBEDDING_DIMENSIONS
+
+    with patch.object(vector_store, "_embedding_model", return_value=Model()):
+        result = vector_store.embed_text("UAT sign-off date")
+    assert result == [0.25] * vector_store.EMBEDDING_DIMENSIONS
+
+
+def test_embedding_falls_back_to_deterministic_hashing_when_model_unavailable():
+    with patch.object(vector_store, "_embedding_model", side_effect=OSError("model unavailable")):
+        first = vector_store.embed_text("UAT sign-off date")
+        second = vector_store.embed_text("UAT sign-off date")
+    assert first == second
     assert len(first) == vector_store.EMBEDDING_DIMENSIONS
     assert sum(value * value for value in first) == pytest.approx(1.0)
 

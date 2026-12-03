@@ -15,6 +15,7 @@ import math
 import os
 from pathlib import Path
 import re
+from functools import lru_cache
 from typing import Any, Iterable
 
 from dotenv import load_dotenv
@@ -25,6 +26,9 @@ import psycopg
 load_dotenv(Path(__file__).resolve().parents[2] / ".env")
 
 EMBEDDING_DIMENSIONS = 384
+EMBEDDING_MODEL_NAME = os.getenv(
+    "EMBEDDING_MODEL_NAME", "sentence-transformers/all-MiniLM-L6-v2"
+)
 DEFAULT_DATABASE_URL = "postgresql://training:training@localhost:5432/aibootcamp"
 DEFAULT_CHUNK_SIZE = 600
 DEFAULT_CHUNK_OVERLAP = 100
@@ -89,8 +93,15 @@ def chunk_text(
     return chunks
 
 
-def embed_text(text: str, *, dimensions: int = EMBEDDING_DIMENSIONS) -> list[float]:
-    """Create a stable normalized hashing embedding without a network call."""
+@lru_cache(maxsize=1)
+def _embedding_model() -> Any:
+    """Load the pretrained sentence model once per process."""
+    from sentence_transformers import SentenceTransformer
+
+    return SentenceTransformer(EMBEDDING_MODEL_NAME)
+
+def _hash_embedding(text: str, dimensions: int) -> list[float]:
+    """Create the deterministic normalized hashing embedding fallback."""
     if dimensions <= 0:
         raise ValueError("dimensions must be positive")
     vector = [0.0] * dimensions
@@ -105,6 +116,19 @@ def embed_text(text: str, *, dimensions: int = EMBEDDING_DIMENSIONS) -> list[flo
     norm = math.sqrt(sum(value * value for value in vector))
     return vector if norm == 0 else [value / norm for value in vector]
 
+
+def embed_text(text: str, *, dimensions: int = EMBEDDING_DIMENSIONS) -> list[float]:
+    """Encode text with MiniLM, falling back to hashing if the model is unavailable."""
+    if dimensions <= 0:
+        raise ValueError("dimensions must be positive")
+    try:
+        vector = _embedding_model().encode(text, normalize_embeddings=False)
+        result = [float(value) for value in vector]
+        if len(result) != dimensions:
+            raise ValueError(f"embedding model returned {len(result)} dimensions; expected {dimensions}")
+        return result
+    except Exception:
+        return _hash_embedding(text, dimensions)
 
 def _vector_literal(values: Iterable[float]) -> str:
     return "[" + ",".join(f"{value:.8f}" for value in values) + "]"

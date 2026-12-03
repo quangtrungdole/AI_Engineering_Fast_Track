@@ -14,9 +14,9 @@
         "chunk_index": 0
       },
       {
-        "doc_id": "TEC-02",
-        "source_path": "data/documents/TEC-02_alpha_security_architecture.md",
-        "text": "# Alpha \u2013 Security architecture Document ID: TEC-02 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses security architecture for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "doc_id": "PM-03",
+        "source_path": "data/documents/PM-03_alpha_sprint_goals.txt",
+        "text": "# Alpha \u2013 Sprint goals Document ID: PM-03 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This pm document addresses sprint goals for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       },
       {
@@ -32,9 +32,9 @@
         "chunk_index": 0
       },
       {
-        "doc_id": "PM-03",
-        "source_path": "data/documents/PM-03_alpha_sprint_goals.txt",
-        "text": "# Alpha \u2013 Sprint goals Document ID: PM-03 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This pm document addresses sprint goals for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "doc_id": "TEC-02",
+        "source_path": "data/documents/TEC-02_alpha_security_architecture.md",
+        "text": "# Alpha \u2013 Security architecture Document ID: TEC-02 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses security architecture for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       }
     ],
@@ -52,21 +52,15 @@
     "answer": "2026-12-08",
     "citations": [
       {
-        "doc_id": "TEC-03",
-        "source_path": "data/documents/TEC-03_beta_data_architecture.md",
-        "text": "# Beta \u2013 Data architecture Document ID: TEC-03 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This technical document addresses data architecture for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
-        "doc_id": "REQ-05",
-        "source_path": "data/documents/REQ-05_beta_integration_requirements.md",
-        "text": "# Beta \u2013 Integration requirements Document ID: REQ-05 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This requirements document addresses integration requirements for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
         "doc_id": "REQ-02",
         "source_path": "data/documents/REQ-02_beta_release_readiness.md",
         "text": "# Beta \u2013 Release readiness Document ID: REQ-02 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This requirements document addresses release readiness for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "PM-01",
+        "source_path": "data/documents/PM-01_beta_delivery_plan.txt",
+        "text": "# Beta \u2013 Delivery plan Document ID: PM-01 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This pm document addresses delivery plan for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       },
       {
@@ -76,9 +70,15 @@
         "chunk_index": 0
       },
       {
-        "doc_id": "PM-01",
-        "source_path": "data/documents/PM-01_beta_delivery_plan.txt",
-        "text": "# Beta \u2013 Delivery plan Document ID: PM-01 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This pm document addresses delivery plan for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "doc_id": "TEC-03",
+        "source_path": "data/documents/TEC-03_beta_data_architecture.md",
+        "text": "# Beta \u2013 Data architecture Document ID: TEC-03 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This technical document addresses data architecture for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "REQ-05",
+        "source_path": "data/documents/REQ-05_beta_integration_requirements.md",
+        "text": "# Beta \u2013 Integration requirements Document ID: REQ-05 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This requirements document addresses integration requirements for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       }
     ],
@@ -96,12 +96,6 @@
     "answer": "Staging access delays.",
     "citations": [
       {
-        "doc_id": "TEC-01",
-        "source_path": "data/documents/TEC-01_gamma_api_design.md",
-        "text": "# Gamma \u2013 API design Document ID: TEC-01 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This technical document addresses api design for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
         "doc_id": "PM-02",
         "source_path": "data/documents/PM-02_gamma_risk_register.txt",
         "text": "# Gamma \u2013 Risk register Document ID: PM-02 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This pm document addresses risk register for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
@@ -114,15 +108,21 @@
         "chunk_index": 0
       },
       {
-        "doc_id": "PM-05",
-        "source_path": "data/documents/PM-05_gamma_approval_workflow.txt",
-        "text": "# Gamma \u2013 Approval workflow Document ID: PM-05 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This pm document addresses approval workflow for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
         "doc_id": "TEC-04",
         "source_path": "data/documents/TEC-04_gamma_ci_and_staging.md",
         "text": "# Gamma \u2013 CI and staging Document ID: TEC-04 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This technical document addresses ci and staging for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "TEC-01",
+        "source_path": "data/documents/TEC-01_gamma_api_design.md",
+        "text": "# Gamma \u2013 API design Document ID: TEC-01 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This technical document addresses api design for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "PM-05",
+        "source_path": "data/documents/PM-05_gamma_approval_workflow.txt",
+        "text": "# Gamma \u2013 Approval workflow Document ID: PM-05 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This pm document addresses approval workflow for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       }
     ],
@@ -140,21 +140,9 @@
     "answer": "Linh Nguyen",
     "citations": [
       {
-        "doc_id": "TEC-05",
-        "source_path": "data/documents/TEC-05_alpha_observability_and_recovery.md",
-        "text": "# Alpha \u2013 Observability and recovery Document ID: TEC-05 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses observability and recovery for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
         "doc_id": "TEC-02",
         "source_path": "data/documents/TEC-02_alpha_security_architecture.md",
         "text": "# Alpha \u2013 Security architecture Document ID: TEC-02 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses security architecture for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
-        "doc_id": "PM-03",
-        "source_path": "data/documents/PM-03_alpha_sprint_goals.txt",
-        "text": "# Alpha \u2013 Sprint goals Document ID: PM-03 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This pm document addresses sprint goals for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       },
       {
@@ -164,9 +152,21 @@
         "chunk_index": 0
       },
       {
+        "doc_id": "TEC-05",
+        "source_path": "data/documents/TEC-05_alpha_observability_and_recovery.md",
+        "text": "# Alpha \u2013 Observability and recovery Document ID: TEC-05 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses observability and recovery for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
         "doc_id": "REQ-04",
         "source_path": "data/documents/REQ-04_alpha_uat_and_sign-off.md",
         "text": "# Alpha \u2013 UAT and sign-off Document ID: REQ-04 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This requirements document addresses uat and sign-off for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "PM-03",
+        "source_path": "data/documents/PM-03_alpha_sprint_goals.txt",
+        "text": "# Alpha \u2013 Sprint goals Document ID: PM-03 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This pm document addresses sprint goals for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       }
     ],
@@ -184,21 +184,9 @@
     "answer": "2026-11-27",
     "citations": [
       {
-        "doc_id": "TEC-03",
-        "source_path": "data/documents/TEC-03_beta_data_architecture.md",
-        "text": "# Beta \u2013 Data architecture Document ID: TEC-03 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This technical document addresses data architecture for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
         "doc_id": "PM-04",
         "source_path": "data/documents/PM-04_beta_weekly_project_notes.txt",
         "text": "# Beta \u2013 Weekly project notes Document ID: PM-04 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This pm document addresses weekly project notes for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
-        "doc_id": "REQ-05",
-        "source_path": "data/documents/REQ-05_beta_integration_requirements.md",
-        "text": "# Beta \u2013 Integration requirements Document ID: REQ-05 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This requirements document addresses integration requirements for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       },
       {
@@ -211,6 +199,18 @@
         "doc_id": "PM-01",
         "source_path": "data/documents/PM-01_beta_delivery_plan.txt",
         "text": "# Beta \u2013 Delivery plan Document ID: PM-01 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This pm document addresses delivery plan for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "TEC-03",
+        "source_path": "data/documents/TEC-03_beta_data_architecture.md",
+        "text": "# Beta \u2013 Data architecture Document ID: TEC-03 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This technical document addresses data architecture for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "REQ-05",
+        "source_path": "data/documents/REQ-05_beta_integration_requirements.md",
+        "text": "# Beta \u2013 Integration requirements Document ID: REQ-05 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This requirements document addresses integration requirements for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       }
     ],
@@ -228,21 +228,15 @@
     "answer": "2026-12-16",
     "citations": [
       {
-        "doc_id": "PM-05",
-        "source_path": "data/documents/PM-05_gamma_approval_workflow.txt",
-        "text": "# Gamma \u2013 Approval workflow Document ID: PM-05 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This pm document addresses approval workflow for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
-        "doc_id": "PM-02",
-        "source_path": "data/documents/PM-02_gamma_risk_register.txt",
-        "text": "# Gamma \u2013 Risk register Document ID: PM-02 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This pm document addresses risk register for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
         "doc_id": "REQ-03",
         "source_path": "data/documents/REQ-03_gamma_non-functional_expectations.md",
         "text": "# Gamma \u2013 Non-functional expectations Document ID: REQ-03 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This requirements document addresses non-functional expectations for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "TEC-04",
+        "source_path": "data/documents/TEC-04_gamma_ci_and_staging.md",
+        "text": "# Gamma \u2013 CI and staging Document ID: TEC-04 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This technical document addresses ci and staging for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       },
       {
@@ -252,9 +246,15 @@
         "chunk_index": 0
       },
       {
-        "doc_id": "TEC-04",
-        "source_path": "data/documents/TEC-04_gamma_ci_and_staging.md",
-        "text": "# Gamma \u2013 CI and staging Document ID: TEC-04 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This technical document addresses ci and staging for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "doc_id": "PM-05",
+        "source_path": "data/documents/PM-05_gamma_approval_workflow.txt",
+        "text": "# Gamma \u2013 Approval workflow Document ID: PM-05 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This pm document addresses approval workflow for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "PM-02",
+        "source_path": "data/documents/PM-02_gamma_risk_register.txt",
+        "text": "# Gamma \u2013 Risk register Document ID: PM-02 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This pm document addresses risk register for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       }
     ],
@@ -272,21 +272,21 @@
     "answer": "External identity service availability.",
     "citations": [
       {
-        "doc_id": "TEC-02",
-        "source_path": "data/documents/TEC-02_alpha_security_architecture.md",
-        "text": "# Alpha \u2013 Security architecture Document ID: TEC-02 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses security architecture for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
         "doc_id": "REQ-01",
         "source_path": "data/documents/REQ-01_alpha_scope_and_acceptance.md",
         "text": "# Alpha \u2013 Scope and acceptance Document ID: REQ-01 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This requirements document addresses scope and acceptance for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       },
       {
-        "doc_id": "REQ-04",
-        "source_path": "data/documents/REQ-04_alpha_uat_and_sign-off.md",
-        "text": "# Alpha \u2013 UAT and sign-off Document ID: REQ-04 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This requirements document addresses uat and sign-off for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "doc_id": "TEC-02",
+        "source_path": "data/documents/TEC-02_alpha_security_architecture.md",
+        "text": "# Alpha \u2013 Security architecture Document ID: TEC-02 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses security architecture for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "TEC-05",
+        "source_path": "data/documents/TEC-05_alpha_observability_and_recovery.md",
+        "text": "# Alpha \u2013 Observability and recovery Document ID: TEC-05 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses observability and recovery for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       },
       {
@@ -296,9 +296,9 @@
         "chunk_index": 0
       },
       {
-        "doc_id": "TEC-05",
-        "source_path": "data/documents/TEC-05_alpha_observability_and_recovery.md",
-        "text": "# Alpha \u2013 Observability and recovery Document ID: TEC-05 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses observability and recovery for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "doc_id": "REQ-04",
+        "source_path": "data/documents/REQ-04_alpha_uat_and_sign-off.md",
+        "text": "# Alpha \u2013 UAT and sign-off Document ID: REQ-04 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This requirements document addresses uat and sign-off for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       }
     ],
@@ -316,21 +316,15 @@
     "answer": "Minh Tran",
     "citations": [
       {
-        "doc_id": "PM-04",
-        "source_path": "data/documents/PM-04_beta_weekly_project_notes.txt",
-        "text": "# Beta \u2013 Weekly project notes Document ID: PM-04 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This pm document addresses weekly project notes for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
         "doc_id": "TEC-03",
         "source_path": "data/documents/TEC-03_beta_data_architecture.md",
         "text": "# Beta \u2013 Data architecture Document ID: TEC-03 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This technical document addresses data architecture for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       },
       {
-        "doc_id": "REQ-05",
-        "source_path": "data/documents/REQ-05_beta_integration_requirements.md",
-        "text": "# Beta \u2013 Integration requirements Document ID: REQ-05 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This requirements document addresses integration requirements for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "doc_id": "PM-01",
+        "source_path": "data/documents/PM-01_beta_delivery_plan.txt",
+        "text": "# Beta \u2013 Delivery plan Document ID: PM-01 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This pm document addresses delivery plan for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       },
       {
@@ -340,9 +334,15 @@
         "chunk_index": 0
       },
       {
-        "doc_id": "PM-01",
-        "source_path": "data/documents/PM-01_beta_delivery_plan.txt",
-        "text": "# Beta \u2013 Delivery plan Document ID: PM-01 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This pm document addresses delivery plan for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "doc_id": "PM-04",
+        "source_path": "data/documents/PM-04_beta_weekly_project_notes.txt",
+        "text": "# Beta \u2013 Weekly project notes Document ID: PM-04 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This pm document addresses weekly project notes for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "REQ-05",
+        "source_path": "data/documents/REQ-05_beta_integration_requirements.md",
+        "text": "# Beta \u2013 Integration requirements Document ID: REQ-05 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This requirements document addresses integration requirements for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       }
     ],
@@ -360,21 +360,9 @@
     "answer": "2026-12-04",
     "citations": [
       {
-        "doc_id": "PM-05",
-        "source_path": "data/documents/PM-05_gamma_approval_workflow.txt",
-        "text": "# Gamma \u2013 Approval workflow Document ID: PM-05 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This pm document addresses approval workflow for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
-        "doc_id": "PM-02",
-        "source_path": "data/documents/PM-02_gamma_risk_register.txt",
-        "text": "# Gamma \u2013 Risk register Document ID: PM-02 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This pm document addresses risk register for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
-        "doc_id": "REQ-03",
-        "source_path": "data/documents/REQ-03_gamma_non-functional_expectations.md",
-        "text": "# Gamma \u2013 Non-functional expectations Document ID: REQ-03 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This requirements document addresses non-functional expectations for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "doc_id": "TEC-04",
+        "source_path": "data/documents/TEC-04_gamma_ci_and_staging.md",
+        "text": "# Gamma \u2013 CI and staging Document ID: TEC-04 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This technical document addresses ci and staging for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       },
       {
@@ -384,9 +372,21 @@
         "chunk_index": 0
       },
       {
-        "doc_id": "TEC-04",
-        "source_path": "data/documents/TEC-04_gamma_ci_and_staging.md",
-        "text": "# Gamma \u2013 CI and staging Document ID: TEC-04 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This technical document addresses ci and staging for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "doc_id": "REQ-03",
+        "source_path": "data/documents/REQ-03_gamma_non-functional_expectations.md",
+        "text": "# Gamma \u2013 Non-functional expectations Document ID: REQ-03 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This requirements document addresses non-functional expectations for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "PM-02",
+        "source_path": "data/documents/PM-02_gamma_risk_register.txt",
+        "text": "# Gamma \u2013 Risk register Document ID: PM-02 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This pm document addresses risk register for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "PM-05",
+        "source_path": "data/documents/PM-05_gamma_approval_workflow.txt",
+        "text": "# Gamma \u2013 Approval workflow Document ID: PM-05 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This pm document addresses approval workflow for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       }
     ],
@@ -404,18 +404,6 @@
     "answer": "2026-12-03",
     "citations": [
       {
-        "doc_id": "TEC-02",
-        "source_path": "data/documents/TEC-02_alpha_security_architecture.md",
-        "text": "# Alpha \u2013 Security architecture Document ID: TEC-02 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses security architecture for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
-        "doc_id": "TEC-05",
-        "source_path": "data/documents/TEC-05_alpha_observability_and_recovery.md",
-        "text": "# Alpha \u2013 Observability and recovery Document ID: TEC-05 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses observability and recovery for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
         "doc_id": "PM-03",
         "source_path": "data/documents/PM-03_alpha_sprint_goals.txt",
         "text": "# Alpha \u2013 Sprint goals Document ID: PM-03 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This pm document addresses sprint goals for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
@@ -428,9 +416,21 @@
         "chunk_index": 0
       },
       {
+        "doc_id": "TEC-02",
+        "source_path": "data/documents/TEC-02_alpha_security_architecture.md",
+        "text": "# Alpha \u2013 Security architecture Document ID: TEC-02 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses security architecture for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
         "doc_id": "REQ-04",
         "source_path": "data/documents/REQ-04_alpha_uat_and_sign-off.md",
         "text": "# Alpha \u2013 UAT and sign-off Document ID: REQ-04 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This requirements document addresses uat and sign-off for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "TEC-05",
+        "source_path": "data/documents/TEC-05_alpha_observability_and_recovery.md",
+        "text": "# Alpha \u2013 Observability and recovery Document ID: TEC-05 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses observability and recovery for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       }
     ],
@@ -448,18 +448,6 @@
     "answer": "Vendor webhook instability.",
     "citations": [
       {
-        "doc_id": "TEC-03",
-        "source_path": "data/documents/TEC-03_beta_data_architecture.md",
-        "text": "# Beta \u2013 Data architecture Document ID: TEC-03 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This technical document addresses data architecture for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
-        "doc_id": "REQ-05",
-        "source_path": "data/documents/REQ-05_beta_integration_requirements.md",
-        "text": "# Beta \u2013 Integration requirements Document ID: REQ-05 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This requirements document addresses integration requirements for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
         "doc_id": "PM-01",
         "source_path": "data/documents/PM-01_beta_delivery_plan.txt",
         "text": "# Beta \u2013 Delivery plan Document ID: PM-01 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This pm document addresses delivery plan for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
@@ -475,6 +463,18 @@
         "doc_id": "PM-04",
         "source_path": "data/documents/PM-04_beta_weekly_project_notes.txt",
         "text": "# Beta \u2013 Weekly project notes Document ID: PM-04 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This pm document addresses weekly project notes for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "REQ-05",
+        "source_path": "data/documents/REQ-05_beta_integration_requirements.md",
+        "text": "# Beta \u2013 Integration requirements Document ID: REQ-05 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This requirements document addresses integration requirements for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "TEC-03",
+        "source_path": "data/documents/TEC-03_beta_data_architecture.md",
+        "text": "# Beta \u2013 Data architecture Document ID: TEC-03 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This technical document addresses data architecture for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       }
     ],
@@ -492,21 +492,15 @@
     "answer": "Hoa Le",
     "citations": [
       {
-        "doc_id": "PM-05",
-        "source_path": "data/documents/PM-05_gamma_approval_workflow.txt",
-        "text": "# Gamma \u2013 Approval workflow Document ID: PM-05 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This pm document addresses approval workflow for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
-        "doc_id": "REQ-03",
-        "source_path": "data/documents/REQ-03_gamma_non-functional_expectations.md",
-        "text": "# Gamma \u2013 Non-functional expectations Document ID: REQ-03 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This requirements document addresses non-functional expectations for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
         "doc_id": "TEC-01",
         "source_path": "data/documents/TEC-01_gamma_api_design.md",
         "text": "# Gamma \u2013 API design Document ID: TEC-01 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This technical document addresses api design for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "PM-05",
+        "source_path": "data/documents/PM-05_gamma_approval_workflow.txt",
+        "text": "# Gamma \u2013 Approval workflow Document ID: PM-05 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This pm document addresses approval workflow for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       },
       {
@@ -520,11 +514,17 @@
         "source_path": "data/documents/TEC-04_gamma_ci_and_staging.md",
         "text": "# Gamma \u2013 CI and staging Document ID: TEC-04 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This technical document addresses ci and staging for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
+      },
+      {
+        "doc_id": "REQ-03",
+        "source_path": "data/documents/REQ-03_gamma_non-functional_expectations.md",
+        "text": "# Gamma \u2013 Non-functional expectations Document ID: REQ-03 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This requirements document addresses non-functional expectations for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
       }
     ],
     "input_tokens": 748,
-    "output_tokens": 37,
-    "price": 9.329999999999999e-05,
+    "output_tokens": 39,
+    "price": 9.43e-05,
     "error": null
   },
   {
@@ -542,9 +542,9 @@
         "chunk_index": 0
       },
       {
-        "doc_id": "TEC-02",
-        "source_path": "data/documents/TEC-02_alpha_security_architecture.md",
-        "text": "# Alpha \u2013 Security architecture Document ID: TEC-02 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses security architecture for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "doc_id": "PM-03",
+        "source_path": "data/documents/PM-03_alpha_sprint_goals.txt",
+        "text": "# Alpha \u2013 Sprint goals Document ID: PM-03 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This pm document addresses sprint goals for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       },
       {
@@ -560,9 +560,9 @@
         "chunk_index": 0
       },
       {
-        "doc_id": "PM-03",
-        "source_path": "data/documents/PM-03_alpha_sprint_goals.txt",
-        "text": "# Alpha \u2013 Sprint goals Document ID: PM-03 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This pm document addresses sprint goals for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "doc_id": "TEC-02",
+        "source_path": "data/documents/TEC-02_alpha_security_architecture.md",
+        "text": "# Alpha \u2013 Security architecture Document ID: TEC-02 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses security architecture for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       }
     ],
@@ -580,21 +580,15 @@
     "answer": "2026-12-08",
     "citations": [
       {
-        "doc_id": "TEC-03",
-        "source_path": "data/documents/TEC-03_beta_data_architecture.md",
-        "text": "# Beta \u2013 Data architecture Document ID: TEC-03 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This technical document addresses data architecture for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
-        "doc_id": "REQ-05",
-        "source_path": "data/documents/REQ-05_beta_integration_requirements.md",
-        "text": "# Beta \u2013 Integration requirements Document ID: REQ-05 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This requirements document addresses integration requirements for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
         "doc_id": "REQ-02",
         "source_path": "data/documents/REQ-02_beta_release_readiness.md",
         "text": "# Beta \u2013 Release readiness Document ID: REQ-02 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This requirements document addresses release readiness for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "PM-01",
+        "source_path": "data/documents/PM-01_beta_delivery_plan.txt",
+        "text": "# Beta \u2013 Delivery plan Document ID: PM-01 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This pm document addresses delivery plan for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       },
       {
@@ -604,9 +598,15 @@
         "chunk_index": 0
       },
       {
-        "doc_id": "PM-01",
-        "source_path": "data/documents/PM-01_beta_delivery_plan.txt",
-        "text": "# Beta \u2013 Delivery plan Document ID: PM-01 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This pm document addresses delivery plan for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "doc_id": "TEC-03",
+        "source_path": "data/documents/TEC-03_beta_data_architecture.md",
+        "text": "# Beta \u2013 Data architecture Document ID: TEC-03 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This technical document addresses data architecture for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "REQ-05",
+        "source_path": "data/documents/REQ-05_beta_integration_requirements.md",
+        "text": "# Beta \u2013 Integration requirements Document ID: REQ-05 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This requirements document addresses integration requirements for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       }
     ],
@@ -624,12 +624,6 @@
     "answer": "Staging access delays.",
     "citations": [
       {
-        "doc_id": "TEC-01",
-        "source_path": "data/documents/TEC-01_gamma_api_design.md",
-        "text": "# Gamma \u2013 API design Document ID: TEC-01 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This technical document addresses api design for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
         "doc_id": "PM-02",
         "source_path": "data/documents/PM-02_gamma_risk_register.txt",
         "text": "# Gamma \u2013 Risk register Document ID: PM-02 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This pm document addresses risk register for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
@@ -642,15 +636,21 @@
         "chunk_index": 0
       },
       {
-        "doc_id": "PM-05",
-        "source_path": "data/documents/PM-05_gamma_approval_workflow.txt",
-        "text": "# Gamma \u2013 Approval workflow Document ID: PM-05 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This pm document addresses approval workflow for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
         "doc_id": "TEC-04",
         "source_path": "data/documents/TEC-04_gamma_ci_and_staging.md",
         "text": "# Gamma \u2013 CI and staging Document ID: TEC-04 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This technical document addresses ci and staging for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "TEC-01",
+        "source_path": "data/documents/TEC-01_gamma_api_design.md",
+        "text": "# Gamma \u2013 API design Document ID: TEC-01 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This technical document addresses api design for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "PM-05",
+        "source_path": "data/documents/PM-05_gamma_approval_workflow.txt",
+        "text": "# Gamma \u2013 Approval workflow Document ID: PM-05 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This pm document addresses approval workflow for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       }
     ],
@@ -668,21 +668,9 @@
     "answer": "Linh Nguyen",
     "citations": [
       {
-        "doc_id": "TEC-05",
-        "source_path": "data/documents/TEC-05_alpha_observability_and_recovery.md",
-        "text": "# Alpha \u2013 Observability and recovery Document ID: TEC-05 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses observability and recovery for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
         "doc_id": "TEC-02",
         "source_path": "data/documents/TEC-02_alpha_security_architecture.md",
         "text": "# Alpha \u2013 Security architecture Document ID: TEC-02 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses security architecture for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
-        "doc_id": "PM-03",
-        "source_path": "data/documents/PM-03_alpha_sprint_goals.txt",
-        "text": "# Alpha \u2013 Sprint goals Document ID: PM-03 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This pm document addresses sprint goals for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       },
       {
@@ -692,15 +680,27 @@
         "chunk_index": 0
       },
       {
+        "doc_id": "TEC-05",
+        "source_path": "data/documents/TEC-05_alpha_observability_and_recovery.md",
+        "text": "# Alpha \u2013 Observability and recovery Document ID: TEC-05 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses observability and recovery for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
         "doc_id": "REQ-04",
         "source_path": "data/documents/REQ-04_alpha_uat_and_sign-off.md",
         "text": "# Alpha \u2013 UAT and sign-off Document ID: REQ-04 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This requirements document addresses uat and sign-off for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
+      },
+      {
+        "doc_id": "PM-03",
+        "source_path": "data/documents/PM-03_alpha_sprint_goals.txt",
+        "text": "# Alpha \u2013 Sprint goals Document ID: PM-03 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This pm document addresses sprint goals for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
       }
     ],
     "input_tokens": 773,
-    "output_tokens": 16,
-    "price": 8.530000000000001e-05,
+    "output_tokens": 33,
+    "price": 9.380000000000002e-05,
     "error": null
   },
   {
@@ -712,21 +712,9 @@
     "answer": "2026-11-27",
     "citations": [
       {
-        "doc_id": "TEC-03",
-        "source_path": "data/documents/TEC-03_beta_data_architecture.md",
-        "text": "# Beta \u2013 Data architecture Document ID: TEC-03 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This technical document addresses data architecture for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
         "doc_id": "PM-04",
         "source_path": "data/documents/PM-04_beta_weekly_project_notes.txt",
         "text": "# Beta \u2013 Weekly project notes Document ID: PM-04 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This pm document addresses weekly project notes for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
-        "doc_id": "REQ-05",
-        "source_path": "data/documents/REQ-05_beta_integration_requirements.md",
-        "text": "# Beta \u2013 Integration requirements Document ID: REQ-05 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This requirements document addresses integration requirements for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       },
       {
@@ -739,6 +727,18 @@
         "doc_id": "PM-01",
         "source_path": "data/documents/PM-01_beta_delivery_plan.txt",
         "text": "# Beta \u2013 Delivery plan Document ID: PM-01 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This pm document addresses delivery plan for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "TEC-03",
+        "source_path": "data/documents/TEC-03_beta_data_architecture.md",
+        "text": "# Beta \u2013 Data architecture Document ID: TEC-03 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This technical document addresses data architecture for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "REQ-05",
+        "source_path": "data/documents/REQ-05_beta_integration_requirements.md",
+        "text": "# Beta \u2013 Integration requirements Document ID: REQ-05 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This requirements document addresses integration requirements for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       }
     ],
@@ -756,21 +756,15 @@
     "answer": "2026-12-16",
     "citations": [
       {
-        "doc_id": "PM-05",
-        "source_path": "data/documents/PM-05_gamma_approval_workflow.txt",
-        "text": "# Gamma \u2013 Approval workflow Document ID: PM-05 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This pm document addresses approval workflow for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
-        "doc_id": "PM-02",
-        "source_path": "data/documents/PM-02_gamma_risk_register.txt",
-        "text": "# Gamma \u2013 Risk register Document ID: PM-02 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This pm document addresses risk register for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
         "doc_id": "REQ-03",
         "source_path": "data/documents/REQ-03_gamma_non-functional_expectations.md",
         "text": "# Gamma \u2013 Non-functional expectations Document ID: REQ-03 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This requirements document addresses non-functional expectations for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "TEC-04",
+        "source_path": "data/documents/TEC-04_gamma_ci_and_staging.md",
+        "text": "# Gamma \u2013 CI and staging Document ID: TEC-04 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This technical document addresses ci and staging for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       },
       {
@@ -780,9 +774,15 @@
         "chunk_index": 0
       },
       {
-        "doc_id": "TEC-04",
-        "source_path": "data/documents/TEC-04_gamma_ci_and_staging.md",
-        "text": "# Gamma \u2013 CI and staging Document ID: TEC-04 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This technical document addresses ci and staging for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "doc_id": "PM-05",
+        "source_path": "data/documents/PM-05_gamma_approval_workflow.txt",
+        "text": "# Gamma \u2013 Approval workflow Document ID: PM-05 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This pm document addresses approval workflow for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "PM-02",
+        "source_path": "data/documents/PM-02_gamma_risk_register.txt",
+        "text": "# Gamma \u2013 Risk register Document ID: PM-02 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This pm document addresses risk register for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       }
     ],
@@ -800,21 +800,21 @@
     "answer": "External identity service availability.",
     "citations": [
       {
-        "doc_id": "TEC-02",
-        "source_path": "data/documents/TEC-02_alpha_security_architecture.md",
-        "text": "# Alpha \u2013 Security architecture Document ID: TEC-02 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses security architecture for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
         "doc_id": "REQ-01",
         "source_path": "data/documents/REQ-01_alpha_scope_and_acceptance.md",
         "text": "# Alpha \u2013 Scope and acceptance Document ID: REQ-01 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This requirements document addresses scope and acceptance for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       },
       {
-        "doc_id": "REQ-04",
-        "source_path": "data/documents/REQ-04_alpha_uat_and_sign-off.md",
-        "text": "# Alpha \u2013 UAT and sign-off Document ID: REQ-04 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This requirements document addresses uat and sign-off for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "doc_id": "TEC-02",
+        "source_path": "data/documents/TEC-02_alpha_security_architecture.md",
+        "text": "# Alpha \u2013 Security architecture Document ID: TEC-02 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses security architecture for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "TEC-05",
+        "source_path": "data/documents/TEC-05_alpha_observability_and_recovery.md",
+        "text": "# Alpha \u2013 Observability and recovery Document ID: TEC-05 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses observability and recovery for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       },
       {
@@ -824,9 +824,9 @@
         "chunk_index": 0
       },
       {
-        "doc_id": "TEC-05",
-        "source_path": "data/documents/TEC-05_alpha_observability_and_recovery.md",
-        "text": "# Alpha \u2013 Observability and recovery Document ID: TEC-05 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses observability and recovery for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "doc_id": "REQ-04",
+        "source_path": "data/documents/REQ-04_alpha_uat_and_sign-off.md",
+        "text": "# Alpha \u2013 UAT and sign-off Document ID: REQ-04 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This requirements document addresses uat and sign-off for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       }
     ],
@@ -844,21 +844,15 @@
     "answer": "Minh Tran",
     "citations": [
       {
-        "doc_id": "PM-04",
-        "source_path": "data/documents/PM-04_beta_weekly_project_notes.txt",
-        "text": "# Beta \u2013 Weekly project notes Document ID: PM-04 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This pm document addresses weekly project notes for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
         "doc_id": "TEC-03",
         "source_path": "data/documents/TEC-03_beta_data_architecture.md",
         "text": "# Beta \u2013 Data architecture Document ID: TEC-03 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This technical document addresses data architecture for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       },
       {
-        "doc_id": "REQ-05",
-        "source_path": "data/documents/REQ-05_beta_integration_requirements.md",
-        "text": "# Beta \u2013 Integration requirements Document ID: REQ-05 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This requirements document addresses integration requirements for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "doc_id": "PM-01",
+        "source_path": "data/documents/PM-01_beta_delivery_plan.txt",
+        "text": "# Beta \u2013 Delivery plan Document ID: PM-01 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This pm document addresses delivery plan for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       },
       {
@@ -868,15 +862,21 @@
         "chunk_index": 0
       },
       {
-        "doc_id": "PM-01",
-        "source_path": "data/documents/PM-01_beta_delivery_plan.txt",
-        "text": "# Beta \u2013 Delivery plan Document ID: PM-01 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This pm document addresses delivery plan for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "doc_id": "PM-04",
+        "source_path": "data/documents/PM-04_beta_weekly_project_notes.txt",
+        "text": "# Beta \u2013 Weekly project notes Document ID: PM-04 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This pm document addresses weekly project notes for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "REQ-05",
+        "source_path": "data/documents/REQ-05_beta_integration_requirements.md",
+        "text": "# Beta \u2013 Integration requirements Document ID: REQ-05 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This requirements document addresses integration requirements for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       }
     ],
     "input_tokens": 753,
-    "output_tokens": 16,
-    "price": 8.329999999999999e-05,
+    "output_tokens": 39,
+    "price": 9.48e-05,
     "error": null
   },
   {
@@ -888,21 +888,9 @@
     "answer": "2026-12-04",
     "citations": [
       {
-        "doc_id": "PM-05",
-        "source_path": "data/documents/PM-05_gamma_approval_workflow.txt",
-        "text": "# Gamma \u2013 Approval workflow Document ID: PM-05 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This pm document addresses approval workflow for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
-        "doc_id": "PM-02",
-        "source_path": "data/documents/PM-02_gamma_risk_register.txt",
-        "text": "# Gamma \u2013 Risk register Document ID: PM-02 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This pm document addresses risk register for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
-        "doc_id": "REQ-03",
-        "source_path": "data/documents/REQ-03_gamma_non-functional_expectations.md",
-        "text": "# Gamma \u2013 Non-functional expectations Document ID: REQ-03 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This requirements document addresses non-functional expectations for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "doc_id": "TEC-04",
+        "source_path": "data/documents/TEC-04_gamma_ci_and_staging.md",
+        "text": "# Gamma \u2013 CI and staging Document ID: TEC-04 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This technical document addresses ci and staging for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       },
       {
@@ -912,9 +900,21 @@
         "chunk_index": 0
       },
       {
-        "doc_id": "TEC-04",
-        "source_path": "data/documents/TEC-04_gamma_ci_and_staging.md",
-        "text": "# Gamma \u2013 CI and staging Document ID: TEC-04 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This technical document addresses ci and staging for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "doc_id": "REQ-03",
+        "source_path": "data/documents/REQ-03_gamma_non-functional_expectations.md",
+        "text": "# Gamma \u2013 Non-functional expectations Document ID: REQ-03 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This requirements document addresses non-functional expectations for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "PM-02",
+        "source_path": "data/documents/PM-02_gamma_risk_register.txt",
+        "text": "# Gamma \u2013 Risk register Document ID: PM-02 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This pm document addresses risk register for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "PM-05",
+        "source_path": "data/documents/PM-05_gamma_approval_workflow.txt",
+        "text": "# Gamma \u2013 Approval workflow Document ID: PM-05 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This pm document addresses approval workflow for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       }
     ],
@@ -932,18 +932,6 @@
     "answer": "2026-12-03",
     "citations": [
       {
-        "doc_id": "TEC-02",
-        "source_path": "data/documents/TEC-02_alpha_security_architecture.md",
-        "text": "# Alpha \u2013 Security architecture Document ID: TEC-02 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses security architecture for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
-        "doc_id": "TEC-05",
-        "source_path": "data/documents/TEC-05_alpha_observability_and_recovery.md",
-        "text": "# Alpha \u2013 Observability and recovery Document ID: TEC-05 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses observability and recovery for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
         "doc_id": "PM-03",
         "source_path": "data/documents/PM-03_alpha_sprint_goals.txt",
         "text": "# Alpha \u2013 Sprint goals Document ID: PM-03 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This pm document addresses sprint goals for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
@@ -956,9 +944,21 @@
         "chunk_index": 0
       },
       {
+        "doc_id": "TEC-02",
+        "source_path": "data/documents/TEC-02_alpha_security_architecture.md",
+        "text": "# Alpha \u2013 Security architecture Document ID: TEC-02 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses security architecture for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
         "doc_id": "REQ-04",
         "source_path": "data/documents/REQ-04_alpha_uat_and_sign-off.md",
         "text": "# Alpha \u2013 UAT and sign-off Document ID: REQ-04 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This requirements document addresses uat and sign-off for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "TEC-05",
+        "source_path": "data/documents/TEC-05_alpha_observability_and_recovery.md",
+        "text": "# Alpha \u2013 Observability and recovery Document ID: TEC-05 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses observability and recovery for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       }
     ],
@@ -976,18 +976,6 @@
     "answer": "Vendor webhook instability.",
     "citations": [
       {
-        "doc_id": "TEC-03",
-        "source_path": "data/documents/TEC-03_beta_data_architecture.md",
-        "text": "# Beta \u2013 Data architecture Document ID: TEC-03 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This technical document addresses data architecture for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
-        "doc_id": "REQ-05",
-        "source_path": "data/documents/REQ-05_beta_integration_requirements.md",
-        "text": "# Beta \u2013 Integration requirements Document ID: REQ-05 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This requirements document addresses integration requirements for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
         "doc_id": "PM-01",
         "source_path": "data/documents/PM-01_beta_delivery_plan.txt",
         "text": "# Beta \u2013 Delivery plan Document ID: PM-01 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This pm document addresses delivery plan for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
@@ -1003,6 +991,18 @@
         "doc_id": "PM-04",
         "source_path": "data/documents/PM-04_beta_weekly_project_notes.txt",
         "text": "# Beta \u2013 Weekly project notes Document ID: PM-04 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This pm document addresses weekly project notes for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "REQ-05",
+        "source_path": "data/documents/REQ-05_beta_integration_requirements.md",
+        "text": "# Beta \u2013 Integration requirements Document ID: REQ-05 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This requirements document addresses integration requirements for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "TEC-03",
+        "source_path": "data/documents/TEC-03_beta_data_architecture.md",
+        "text": "# Beta \u2013 Data architecture Document ID: TEC-03 Project ID: BETA Owner: Minh Tran UAT sign-off date: 2026-11-27. Planned release: 2026-12-08. The main delivery risk is vendor webhook instability. Application technology: Node.js + Azure Functions. Formal sign-off roles: Delivery Lead and Product Owner. This technical document addresses data architecture for Project Beta. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       }
     ],
@@ -1020,21 +1020,15 @@
     "answer": "Hoa Le",
     "citations": [
       {
-        "doc_id": "PM-05",
-        "source_path": "data/documents/PM-05_gamma_approval_workflow.txt",
-        "text": "# Gamma \u2013 Approval workflow Document ID: PM-05 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This pm document addresses approval workflow for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
-        "doc_id": "REQ-03",
-        "source_path": "data/documents/REQ-03_gamma_non-functional_expectations.md",
-        "text": "# Gamma \u2013 Non-functional expectations Document ID: REQ-03 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This requirements document addresses non-functional expectations for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
         "doc_id": "TEC-01",
         "source_path": "data/documents/TEC-01_gamma_api_design.md",
         "text": "# Gamma \u2013 API design Document ID: TEC-01 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This technical document addresses api design for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "PM-05",
+        "source_path": "data/documents/PM-05_gamma_approval_workflow.txt",
+        "text": "# Gamma \u2013 Approval workflow Document ID: PM-05 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This pm document addresses approval workflow for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       },
       {
@@ -1048,11 +1042,17 @@
         "source_path": "data/documents/TEC-04_gamma_ci_and_staging.md",
         "text": "# Gamma \u2013 CI and staging Document ID: TEC-04 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This technical document addresses ci and staging for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
+      },
+      {
+        "doc_id": "REQ-03",
+        "source_path": "data/documents/REQ-03_gamma_non-functional_expectations.md",
+        "text": "# Gamma \u2013 Non-functional expectations Document ID: REQ-03 Project ID: GAMMA Owner: Hoa Le UAT sign-off date: 2026-12-04. Planned release: 2026-12-16. The main delivery risk is staging access delays. Application technology: Python + AWS ECS. Formal sign-off roles: QA lead and Delivery Manager. This requirements document addresses non-functional expectations for Project Gamma. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
       }
     ],
     "input_tokens": 748,
-    "output_tokens": 15,
-    "price": 8.23e-05,
+    "output_tokens": 36,
+    "price": 9.279999999999999e-05,
     "error": null
   },
   {
@@ -1064,9 +1064,9 @@
     "answer": null,
     "citations": [
       {
-        "doc_id": "TEC-02",
-        "source_path": "data/documents/TEC-02_alpha_security_architecture.md",
-        "text": "# Alpha \u2013 Security architecture Document ID: TEC-02 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses security architecture for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "doc_id": "REQ-01",
+        "source_path": "data/documents/REQ-01_alpha_scope_and_acceptance.md",
+        "text": "# Alpha \u2013 Scope and acceptance Document ID: REQ-01 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This requirements document addresses scope and acceptance for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       },
       {
@@ -1082,21 +1082,21 @@
         "chunk_index": 0
       },
       {
-        "doc_id": "REQ-01",
-        "source_path": "data/documents/REQ-01_alpha_scope_and_acceptance.md",
-        "text": "# Alpha \u2013 Scope and acceptance Document ID: REQ-01 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This requirements document addresses scope and acceptance for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
         "doc_id": "REQ-04",
         "source_path": "data/documents/REQ-04_alpha_uat_and_sign-off.md",
         "text": "# Alpha \u2013 UAT and sign-off Document ID: REQ-04 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This requirements document addresses uat and sign-off for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
+      },
+      {
+        "doc_id": "TEC-02",
+        "source_path": "data/documents/TEC-02_alpha_security_architecture.md",
+        "text": "# Alpha \u2013 Security architecture Document ID: TEC-02 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses security architecture for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
       }
     ],
     "input_tokens": 776,
-    "output_tokens": 32,
-    "price": 9.360000000000001e-05,
+    "output_tokens": 26,
+    "price": 9.06e-05,
     "error": null
   },
   {
@@ -1108,21 +1108,15 @@
     "answer": null,
     "citations": [
       {
-        "doc_id": "TEC-02",
-        "source_path": "data/documents/TEC-02_alpha_security_architecture.md",
-        "text": "# Alpha \u2013 Security architecture Document ID: TEC-02 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses security architecture for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
         "doc_id": "PM-03",
         "source_path": "data/documents/PM-03_alpha_sprint_goals.txt",
         "text": "# Alpha \u2013 Sprint goals Document ID: PM-03 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This pm document addresses sprint goals for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       },
       {
-        "doc_id": "TEC-05",
-        "source_path": "data/documents/TEC-05_alpha_observability_and_recovery.md",
-        "text": "# Alpha \u2013 Observability and recovery Document ID: TEC-05 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses observability and recovery for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "doc_id": "TEC-02",
+        "source_path": "data/documents/TEC-02_alpha_security_architecture.md",
+        "text": "# Alpha \u2013 Security architecture Document ID: TEC-02 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses security architecture for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       },
       {
@@ -1136,11 +1130,17 @@
         "source_path": "data/documents/REQ-04_alpha_uat_and_sign-off.md",
         "text": "# Alpha \u2013 UAT and sign-off Document ID: REQ-04 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This requirements document addresses uat and sign-off for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
+      },
+      {
+        "doc_id": "TEC-05",
+        "source_path": "data/documents/TEC-05_alpha_observability_and_recovery.md",
+        "text": "# Alpha \u2013 Observability and recovery Document ID: TEC-05 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses observability and recovery for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
       }
     ],
     "input_tokens": 777,
-    "output_tokens": 34,
-    "price": 9.47e-05,
+    "output_tokens": 36,
+    "price": 9.570000000000001e-05,
     "error": null
   },
   {
@@ -1152,21 +1152,15 @@
     "answer": null,
     "citations": [
       {
+        "doc_id": "REQ-04",
+        "source_path": "data/documents/REQ-04_alpha_uat_and_sign-off.md",
+        "text": "# Alpha \u2013 UAT and sign-off Document ID: REQ-04 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This requirements document addresses uat and sign-off for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
         "doc_id": "TEC-02",
         "source_path": "data/documents/TEC-02_alpha_security_architecture.md",
         "text": "# Alpha \u2013 Security architecture Document ID: TEC-02 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses security architecture for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
-        "doc_id": "PM-03",
-        "source_path": "data/documents/PM-03_alpha_sprint_goals.txt",
-        "text": "# Alpha \u2013 Sprint goals Document ID: PM-03 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This pm document addresses sprint goals for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
-        "doc_id": "TEC-05",
-        "source_path": "data/documents/TEC-05_alpha_observability_and_recovery.md",
-        "text": "# Alpha \u2013 Observability and recovery Document ID: TEC-05 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses observability and recovery for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       },
       {
@@ -1176,15 +1170,21 @@
         "chunk_index": 0
       },
       {
-        "doc_id": "REQ-04",
-        "source_path": "data/documents/REQ-04_alpha_uat_and_sign-off.md",
-        "text": "# Alpha \u2013 UAT and sign-off Document ID: REQ-04 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This requirements document addresses uat and sign-off for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "doc_id": "TEC-05",
+        "source_path": "data/documents/TEC-05_alpha_observability_and_recovery.md",
+        "text": "# Alpha \u2013 Observability and recovery Document ID: TEC-05 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses observability and recovery for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "PM-03",
+        "source_path": "data/documents/PM-03_alpha_sprint_goals.txt",
+        "text": "# Alpha \u2013 Sprint goals Document ID: PM-03 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This pm document addresses sprint goals for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       }
     ],
     "input_tokens": 775,
-    "output_tokens": 31,
-    "price": 9.3e-05,
+    "output_tokens": 32,
+    "price": 9.35e-05,
     "error": null
   },
   {
@@ -1202,15 +1202,9 @@
         "chunk_index": 0
       },
       {
-        "doc_id": "PM-03",
-        "source_path": "data/documents/PM-03_alpha_sprint_goals.txt",
-        "text": "# Alpha \u2013 Sprint goals Document ID: PM-03 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This pm document addresses sprint goals for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
-        "chunk_index": 0
-      },
-      {
-        "doc_id": "TEC-05",
-        "source_path": "data/documents/TEC-05_alpha_observability_and_recovery.md",
-        "text": "# Alpha \u2013 Observability and recovery Document ID: TEC-05 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses observability and recovery for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "doc_id": "REQ-04",
+        "source_path": "data/documents/REQ-04_alpha_uat_and_sign-off.md",
+        "text": "# Alpha \u2013 UAT and sign-off Document ID: REQ-04 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This requirements document addresses uat and sign-off for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       },
       {
@@ -1220,15 +1214,21 @@
         "chunk_index": 0
       },
       {
-        "doc_id": "REQ-04",
-        "source_path": "data/documents/REQ-04_alpha_uat_and_sign-off.md",
-        "text": "# Alpha \u2013 UAT and sign-off Document ID: REQ-04 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This requirements document addresses uat and sign-off for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "doc_id": "TEC-05",
+        "source_path": "data/documents/TEC-05_alpha_observability_and_recovery.md",
+        "text": "# Alpha \u2013 Observability and recovery Document ID: TEC-05 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This technical document addresses observability and recovery for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
+        "chunk_index": 0
+      },
+      {
+        "doc_id": "PM-03",
+        "source_path": "data/documents/PM-03_alpha_sprint_goals.txt",
+        "text": "# Alpha \u2013 Sprint goals Document ID: PM-03 Project ID: ALPHA Owner: Linh Nguyen UAT sign-off date: 2026-11-20. Planned release: 2026-12-03. The main delivery risk is external identity service availability. Application technology: FastAPI + PostgreSQL. Formal sign-off roles: QA lead and Product Owner. This pm document addresses sprint goals for Project Alpha. All dates are synthetic and refer only to this training fixture. Do not use real customer data.",
         "chunk_index": 0
       }
     ],
     "input_tokens": 775,
-    "output_tokens": 14,
-    "price": 8.45e-05,
+    "output_tokens": 31,
+    "price": 9.3e-05,
     "error": null
   },
   {
