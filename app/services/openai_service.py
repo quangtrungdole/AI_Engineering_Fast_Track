@@ -245,17 +245,20 @@ def _run_jira_agent(request: str, *, allowed_project: str) -> JiraAgentResult:
     @function_tool
     def get_project_info(project_key: str) -> dict[str, Any]:
         """Return information about an authorized Jira project."""
-        return _invoke_jira_tool(logger, tools, "get_project_info", project_key)
+        return _invoke_tool(logger, tools, "get_project_info", {"project_key": project_key})
 
     @function_tool
     def get_sprint_issues(project_key: str, sprint_id: int) -> list[dict[str, Any]]:
         """Return source-backed sprint issues with Python-derived flags."""
-        return _invoke_jira_tool(logger, tools, "get_sprint_issues", project_key, sprint_id)
+        return _invoke_tool(
+            logger, tools, "get_sprint_issues",
+            {"project_key": project_key, "sprint_id": sprint_id},
+        )
 
     @function_tool
     def get_issue_details(issue_key: str) -> dict[str, Any]:
         """Return one authorized Jira issue with Python-derived flags."""
-        return _invoke_jira_tool(logger, tools, "get_issue_details", issue_key)
+        return _invoke_tool(logger, tools, "get_issue_details", {"issue_key": issue_key})
 
     agent = Agent(
         name=JIRA_AGENT_NAME,
@@ -276,14 +279,12 @@ def _run_jira_agent(request: str, *, allowed_project: str) -> JiraAgentResult:
     logger.info("Agent completed; invocations=%s result=%s", [item.model_dump() for item in tools.invocations], answer)
     return JiraAgentResult(answer, list(tools.invocations), False, input_tokens, output_tokens, price)
 
-
-def _invoke_jira_tool(logger: logging.Logger, tools: Any, name: str, *args: Any) -> Any:
-    logger.info("Handoff started; tool=%s args=%s", name, args)
-    output = getattr(tools, name)(*args)
-    logger.info("Handoff completed; tool=%s invocations=%s", name,
-                [item.model_dump() for item in tools.invocations[-1:]])
+def _invoke_tool(logger: logging.Logger, tools: Any, name: str,
+                 arguments: dict[str, Any]) -> Any:
+    logger.info("Handoff started; tool=%s args=%s", name, arguments)
+    output = getattr(tools, name)(**arguments)
+    logger.info("Handoff completed; tool=%s", name)
     return output
-
 
 def _agent_usage(result: Any, model: str) -> tuple[int, int, float]:
     input_tokens = output_tokens = 0

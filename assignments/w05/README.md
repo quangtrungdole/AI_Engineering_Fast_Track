@@ -4,6 +4,9 @@ The agent selects among three typed, read-only tools backed exclusively by the
 synthetic `data/jira/issues.json` fixture. Python derives overdue and blocker
 flags, while the model summarizes only returned tool evidence. Tool names,
 arguments, and returned issue keys are included in every invocation record.
+The OpenAI Agents SDK exposes those functions with `@function_tool`; each
+function calls its corresponding local Jira handler, which validates inputs
+and enforces project authorization before accessing the fixture.
 
 ## Prerequisites
 
@@ -52,7 +55,7 @@ The runner executes all 20 labeled requests and writes
 state, tool audit records, input/output tokens, and calculated price. The API is
 available at `POST /jira-agent` with `X-Allowed-Project` and a JSON `request`.
 Cross-project and write requests are refused before tool execution. Only the
-three read-only Jira tools are registered. Orchestration events are appended to
+three read-only Jira functions are exposed to the agent. Orchestration events are appended to
 `logs/agent_log.txt` with the agent name on each log line.
 
 ## Evaluate the supplied scenarios
