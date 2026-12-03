@@ -22,6 +22,15 @@ documents from `data/documents/manifest.json`.
 python assignments/w03/ingest_documents.py
 ```
 
+Document and query embeddings use the pretrained
+`sentence-transformers/all-MiniLM-L6-v2` model (384 dimensions). The model is
+loaded lazily and cached for the process; its first use may download files from
+Hugging Face. If the model cannot be loaded or encoded, the vector store falls
+back to its deterministic local hashing embedding, so ingestion and search can
+still run without the model. Use the same available model consistently when
+ingesting and searching, since vectors from different embedding methods are not
+semantically comparable.
+
 ## 2. Compute Recall@5 on the 20 labeled queries
 
 `data/evaluation/retrieval_gold.json` contains 20 labeled retrieval queries.
@@ -32,8 +41,10 @@ step above:
 python assignments/w03/evaluate_retrieval.py
 ```
 
-It prints one `HIT` or `MISS` per query and a final `Recall@5` score. Pass a
-different value from 1–50 only when evaluating another cutoff:
+It prints one `HIT` or `MISS` per query and a final `Recall@5` score, and writes
+per-query results to `assignments/w03/results/evaluation_report.csv`. Pass a
+different value from 1–50 only when evaluating another cutoff; the CSV records
+the selected cutoff in each row:
 
 ```bash
 python assignments/w03/evaluate_retrieval.py 10
@@ -109,4 +120,3 @@ The retrieval SQL applies `WHERE project_id = %s` before vector ordering and
 `LIMIT`. Thus pgvector scores only permitted-project chunks, rather than
 retrieving every project and filtering afterward. `top_k` defaults to 5 and is
 an API input (1–50). Returned records include source and token-offset metadata.
-
