@@ -26,6 +26,7 @@ def answer_question(request: RAGRequest, allowed_project: str | None) -> RAGResp
     citations = [
         Citation(
             doc_id=result.doc_id,
+            project_id=result.project_id,
             source_path=result.source_path,
             text=result.text,
             chunk_index=result.chunk_index,

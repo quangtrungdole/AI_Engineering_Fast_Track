@@ -54,6 +54,7 @@ def test_answer_uses_only_authorized_evidence_and_returns_citations():
         response = answer_question(request, "ALPHA")
 
     assert [citation.doc_id for citation in response.citations] == ["doc-a", "doc-b"]
+    assert [citation.project_id for citation in response.citations] == ["ALPHA", "ALPHA"]
     assert response.citations[0].text == "Alpha project deadline is June."
     assert "Private beta details" not in provider.generate_structured.call_args.args[0][0]["content"]
     assert "June" in provider.generate_structured.call_args.args[0][0]["content"]
