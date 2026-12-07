@@ -18,6 +18,36 @@
 - [`assignments/w05/run_agent.py`](../assignments/w05/run_agent.py) runs the 20 scenarios and stores individual run results; [`assignments/w05/evaluate_agent.py`](../assignments/w05/evaluate_agent.py) writes aggregate JSON and detailed CSV evaluation reports.
 - [`tests/test_jira_tools.py`](../tests/test_jira_tools.py), [`tests/test_jira_agent.py`](../tests/test_jira_agent.py), and [`tests/test_agent_evaluation.py`](../tests/test_agent_evaluation.py) cover the tools, authorization/orchestration, logging, and evaluation behavior.
 
+**Architecture:**
+
+```mermaid
+flowchart LR
+    Client --> API[POST /jira-agent<br/>app/rag.py]
+    API --> Service[Jira Agent orchestration<br/>OpenAIService]
+    Service --> Tools[Three read-only<br/>@function_tool wrappers]
+    Tools --> JiraTools[ JiraTools<br/>authorization and local calculations]
+    JiraTools --> Fixture[(Synthetic Jira fixture)]
+    JiraTools --> Evidence[Tool evidence and invocation records]
+    Evidence --> Service
+    Service --> Response[Evidence-grounded answer<br/>and token/price usage]
+    Service --> Log[Agent-prefixed log<br/>logs/agent_log.txt]
+```
+
+**Workflow:**
+
+```mermaid
+flowchart TD
+    Request[Request and X-Allowed-Project] --> Policy{Authorized and in scope?}
+    Policy -- No --> Refuse[Refuse before tool execution]
+    Policy -- Yes --> Select[Agent selects the narrowest matching tool]
+    Select --> Validate[Tool validates arguments and project access]
+    Validate --> Read[Read matching source records]
+    Read --> Compute[Compute overdue/blocker flags in Python]
+    Compute --> Audit[Record tool name, arguments, and returned issue keys]
+    Audit --> Summarize[Summarize only returned evidence]
+    Summarize --> Result[Return answer, audit records, and usage]
+```
+
 **How to run:**
 
 Set `OPENAI_API_KEY` and optionally `OPENAI_MODEL`, then start the API:

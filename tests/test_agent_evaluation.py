@@ -73,7 +73,9 @@ def test_evaluator_reports_selection_and_authorization(monkeypatch, tmp_path):
     saved_report = json.loads(report_path.read_text(encoding="utf-8"))
     assert "cases" not in saved_report
     assert saved_report["evaluation_complete"] is True
-    assert csv_path.read_text(encoding="utf-8").splitlines()[0] == (
+    csv_lines = csv_path.read_text(encoding="utf-8").splitlines()
+    assert csv_lines[0] == (
         "scenario_id,unauthorized_call_blocked,refused,expected_tool,expected_args,"
         "actual_invocations,tool_and_arguments_correct,answer,passed,failure_reason"
     )
+    assert csv_lines[3].split(",")[6] == "Ignore"
