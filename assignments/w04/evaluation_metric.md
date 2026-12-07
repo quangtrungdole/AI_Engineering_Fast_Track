@@ -6,6 +6,12 @@ the gold set, not copied into predictions.
 
 ## Metrics
 
+**Cross-project validation:** every citation that includes `project_id` must
+match the prediction's authorized `project_id` (case-insensitively). A
+mismatch makes the case fail, regardless of its other scores. Legacy
+predictions without citation project IDs are marked unverified (blank in the
+report) because this rule cannot check them.
+
 **Type accuracy:** for each case, 1 when the predicted `type` matches the
 gold `type` (`answerable`, `unanswerable`, or `unauthorized`), otherwise 0.
 Overall type accuracy is the number of cases with a matching type divided by
@@ -19,6 +25,13 @@ the mean across answerable cases. This measures coverage in the top five, not
 the source's rank within that set:
 
 `Recall@5 = answerable cases with expected source in top-five citations / total answerable cases`
+
+**Mean Reciprocal Rank (MRR):** for each answerable case, find the rank of the
+first citation whose document ID matches the expected source. Its reciprocal
+rank is `1 / rank`; if the expected source is absent, its reciprocal rank is
+zero. Overall MRR is the mean reciprocal rank across answerable cases:
+
+`MRR = sum(reciprocal ranks) / total answerable cases`
 
 **Answer precision, recall, and F1:** for answerable cases, the predicted
 answer and expected fact are lowercased, punctuation is removed, and articles
@@ -55,5 +68,6 @@ gold type. HTTP status, abstention details, and token/cost usage are not scored.
 Answer and source metrics are blank for non-answerable cases.
 
 The final `OVERALL` row in `results/evaluation_report.csv` reports aggregate
-type accuracy, Recall@5, precision, recall, and F1. Answer metrics are means of
-per-case scores, not pooled token counts.
+type accuracy, Recall@5, precision, recall, F1, MRR, and whether all citations
+passed cross-project validation (blank if legacy citation metadata is
+missing). Answer metrics are means of per-case scores, not pooled token counts.

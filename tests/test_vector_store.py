@@ -7,9 +7,10 @@ from app.services import vector_store
 
 
 class Cursor:
-    def __init__(self, rows=None):
+    def __init__(self, rows=None, existing_hash=None):
         self.calls = []
         self.rows = rows or []
+        self.existing_hash = existing_hash
         self.rowcount = 0
 
     def __enter__(self):
@@ -23,6 +24,9 @@ class Cursor:
 
     def fetchall(self):
         return self.rows
+
+    def fetchone(self):
+        return (self.existing_hash,) if self.existing_hash is not None else None
 
 
 class Connection:
@@ -66,13 +70,10 @@ def test_embedding_uses_sentence_transformer():
     assert result == [0.25] * vector_store.EMBEDDING_DIMENSIONS
 
 
-def test_embedding_falls_back_to_deterministic_hashing_when_model_unavailable():
+def test_embedding_surfaces_model_unavailable_error():
     with patch.object(vector_store, "_embedding_model", side_effect=OSError("model unavailable")):
-        first = vector_store.embed_text("UAT sign-off date")
-        second = vector_store.embed_text("UAT sign-off date")
-    assert first == second
-    assert len(first) == vector_store.EMBEDDING_DIMENSIONS
-    assert sum(value * value for value in first) == pytest.approx(1.0)
+        with pytest.raises(OSError, match="model unavailable"):
+            vector_store.embed_text("UAT sign-off date")
 
 
 def test_manifest_loads_all_15_fixture_documents():
@@ -98,11 +99,42 @@ def test_upsert_writes_vector_and_metadata():
     cursor = Cursor()
     connection = Connection(cursor)
     chunk = vector_store.Chunk("REQ-01", "ALPHA", "data/a.md", 0, 0, 3, "alpha text")
-    with patch.object(vector_store, "_connect", return_value=connection):
+    with patch.object(vector_store, "_connect", return_value=connection), patch.object(
+        vector_store, "embed_text", return_value=[0.1] * vector_store.EMBEDDING_DIMENSIONS
+    ):
         assert vector_store.upsert_chunks([chunk]) == 1
     inserts = [call for call in cursor.calls if "INSERT INTO document_chunks" in call[0]]
     assert len(inserts) == 1
     assert inserts[0][1][:3] == ("REQ-01", "ALPHA", "data/a.md")
+    assert "content_hash" in inserts[0][0]
+
+
+def test_upsert_skips_embedding_when_chunk_content_hash_is_unchanged():
+    chunk = vector_store.Chunk("REQ-01", "ALPHA", "data/a.md", 0, 0, 3, "alpha text")
+    content_hash = vector_store.hashlib.md5(b"alpha text", usedforsecurity=False).hexdigest()
+    cursor = Cursor(existing_hash=content_hash)
+    with patch.object(vector_store, "_connect", return_value=Connection(cursor)), patch.object(
+        vector_store, "embed_text", side_effect=AssertionError("embedding should be skipped")
+    ):
+        assert vector_store.upsert_chunks([chunk]) == 1
+    assert len(cursor.calls) == 1
+    assert "SELECT content_hash" in cursor.calls[0][0]
+
+
+def test_upsert_reembeds_chunk_when_content_hash_changes():
+    chunk = vector_store.Chunk("REQ-01", "ALPHA", "data/a.md", 0, 0, 3, "updated text")
+    cursor = Cursor(existing_hash="old-content-hash")
+    embedding = [0.5] * vector_store.EMBEDDING_DIMENSIONS
+    with patch.object(vector_store, "_connect", return_value=Connection(cursor)), patch.object(
+        vector_store, "embed_text", return_value=embedding
+    ) as embed:
+        vector_store.upsert_chunks([chunk])
+    embed.assert_called_once_with("updated text")
+    insert = next(call for call in cursor.calls if "INSERT INTO document_chunks" in call[0])
+    assert insert[1][6] == "updated text"
+    assert insert[1][7] == vector_store.hashlib.md5(
+        b"updated text", usedforsecurity=False
+    ).hexdigest()
 
 
 def test_initialize_database_creates_schema_once_before_ingestion():
@@ -112,6 +144,11 @@ def test_initialize_database_creates_schema_once_before_ingestion():
         vector_store.initialize_database()
     statements = [sql for sql, _ in cursor.calls]
     assert any("CREATE TABLE IF NOT EXISTS document_chunks" in sql for sql in statements)
+    assert any(
+        "CREATE INDEX IF NOT EXISTS document_chunks_doc_chunk_idx" in sql
+        and "ON document_chunks (doc_id, chunk_index)" in sql
+        for sql in statements
+    )
     assert not any("INSERT INTO document_chunks" in sql for sql in statements)
 
 

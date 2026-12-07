@@ -39,6 +39,7 @@ class RAGRequest(BaseModel):
 
 class Citation(BaseModel):
     doc_id: str
+    project_id: str
     source_path: str
     text: str
     chunk_index: int

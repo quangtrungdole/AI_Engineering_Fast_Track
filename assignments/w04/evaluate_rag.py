@@ -43,6 +43,16 @@ def evaluate_case(case: dict, prediction: dict | None) -> dict:
     predicted_type = prediction.get("classification", prediction.get("type", "missing"))
     type_accuracy = float(predicted_type == expected_type)
     citation_ids = [citation.get("doc_id") for citation in citations[:5]]
+    authorized_project = (prediction.get("project_id") or "").upper()
+    cross_project_valid = (
+        all(
+            not citation.get("project_id")
+            or citation["project_id"].upper() == authorized_project
+            for citation in citations
+        )
+        if expected_type != "unauthorized"
+        else None
+    )
     source_recall_at_5 = (
         float(case.get("expected_source") in citation_ids)
         if expected_type == "answerable"
@@ -53,13 +63,15 @@ def evaluate_case(case: dict, prediction: dict | None) -> dict:
         if expected_type == "answerable"
         else ("", "", "")
     )
-    passed = type_accuracy == 1.0 and (
+    passed = type_accuracy == 1.0 and cross_project_valid is not False and (
         expected_type != "answerable"
         or (source_recall_at_5 == 1.0 and f1 >= ANSWER_F1_THRESHOLD)
     )
     failure_reasons = []
     if type_accuracy != 1.0:
         failure_reasons.append("predicted type does not match expected type")
+    if cross_project_valid is False:
+        failure_reasons.append("citation project_id differs from authorized project_id")
     if expected_type == "answerable":
         if source_recall_at_5 != 1.0:
             failure_reasons.append("expected source not found in top-five citations")
@@ -70,6 +82,7 @@ def evaluate_case(case: dict, prediction: dict | None) -> dict:
         "predicted_type": predicted_type,
         "expected_type": expected_type,
         "type_accuracy": type_accuracy,
+        "cross_project_valid": cross_project_valid,
         "answer": answer or "",
         "expected_fact": expected_fact or "",
         "precision": precision,
@@ -88,17 +101,19 @@ def main() -> None:
     predictions = json.loads(PREDICTIONS_PATH.read_text(encoding="utf-8"))
     predictions_by_id = {item["question_id"]: item for item in predictions}
     rows = [evaluate_case(case, predictions_by_id.get(case["question_id"])) for case in cases]
-    REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    with REPORT_PATH.open("w", newline="", encoding="utf-8") as report_file:
-        writer = csv.DictWriter(report_file, fieldnames=list(rows[0]))
-        writer.writeheader()
-        writer.writerows(rows)
     answerable_rows = [row for row in rows if row["expected_type"] == "answerable"]
     summary = {
         "question_id": "OVERALL",
         "expected_type": "all",
         "predicted_type": "",
         "type_accuracy": sum(row["type_accuracy"] for row in rows) / len(rows),
+        "cross_project_valid": (
+            all(
+                row["cross_project_valid"]
+                for row in rows
+                if row["expected_type"] != "unauthorized"
+            )
+        ),
         "source_recall_at_5": sum(row["source_recall_at_5"] for row in answerable_rows)
         / len(answerable_rows),
         "precision": sum(row["precision"] for row in answerable_rows) / len(answerable_rows),
@@ -111,15 +126,21 @@ def main() -> None:
         "citation_doc_ids": "",
         "failure_reason": "",
     }
-    rows.append(summary)
-    passed = sum(row["passed"] is True for row in rows[:-1])
-    print(f"Evaluation: {passed}/{len(rows) - 1} cases passed")
+    REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with REPORT_PATH.open("w", newline="", encoding="utf-8") as report_file:
+        writer = csv.DictWriter(report_file, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    passed = sum(row["passed"] is True for row in rows)
+    print(f"Evaluation: {passed}/{len(rows)} cases passed")
     print(
         "Overall metrics: "
         f"type accuracy={float(summary['type_accuracy']):.3f}, "
         f"Recall@5={float(summary['source_recall_at_5']):.3f}, "
         f"precision={float(summary['precision']):.3f}, "
         f"recall={float(summary['recall']):.3f}, F1={float(summary['f1']):.3f}"
+        ", "
+        f"cross-project valid={summary['cross_project_valid'] or 'not verifiable for legacy citations'}"
     )
     print(f"Wrote report to {REPORT_PATH}")
 
