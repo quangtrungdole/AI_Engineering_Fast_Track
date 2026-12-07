@@ -228,6 +228,10 @@ def _run_jira_agent(request: str, *, allowed_project: str) -> JiraAgentResult:
     logger.info("Orchestration started; allowed_project=%s request=%s", allowed_project, request)
 
     mentioned_projects = set(re.findall(r"\b([A-Z]+)(?:-\d+)?\b", request)) & PROJECTS
+    logger.info("Projects mentioned in request: %s", sorted(mentioned_projects))
+    if not mentioned_projects:
+        logger.info("Request refused because no project was mentioned")
+        return JiraAgentResult("Request refused: please specify an Jira project.", [], True)
     if allowed_project not in PROJECTS or mentioned_projects != {allowed_project}:
         logger.info("Request refused during authorization")
         return JiraAgentResult("Request refused: the requested project is not authorized.", [], True)

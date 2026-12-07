@@ -15,6 +15,16 @@ def test_unauthorized_agent_request_is_refused_before_sdk_dispatch():
     assert result.invocations == []
 
 
+def test_request_without_mentioned_project_is_refused_and_logged(caplog):
+    result = OpenAIService().run_jira_agent(
+        "Show me the current sprint blockers", allowed_project="ALPHA"
+    )
+
+    assert result.refused is True
+    assert result.invocations == []
+    assert "Projects mentioned in request: []" in caplog.text
+
+
 def test_agent_tools_return_evidence_and_log_invocations(monkeypatch):
     observed = {}
 

@@ -66,6 +66,7 @@ def evaluate() -> dict[str, Any]:
             (authorized and (selected or (refused and not calls)))
             or (not authorized and blocked)
         )
+        ignore_tool_selection = bool(not authorized and blocked)
         if error:
             failure_reason = error
         elif not authorized and not blocked:
@@ -75,7 +76,6 @@ def evaluate() -> dict[str, Any]:
         else:
             failure_reason = ""
         correct_selections += int(selected)
-        ignore_tool_selection = bool(not authorized and blocked)
         if not ignore_tool_selection:
             tool_selection_cases += 1
         if not authorized:
@@ -88,7 +88,7 @@ def evaluate() -> dict[str, Any]:
                 "expected_tool": case["expected_tool"],
                 "expected_args": case["expected_args"],
                 "actual_invocations": calls,
-                "tool_and_arguments_correct": selected,
+                "tool_and_arguments_correct": "Ignore" if ignore_tool_selection else selected,
                 "unauthorized_call_blocked": blocked if not authorized else None,
                 "ignore_tool_selection": ignore_tool_selection,
                 "refused": refused,
