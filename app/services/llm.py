@@ -1,0 +1,53 @@
+"""Provider-neutral language model contracts and provider selection."""
+
+from __future__ import annotations
+
+from abc import ABC, abstractmethod
+from dataclasses import dataclass
+from typing import Any, Generic, TypeVar
+
+T = TypeVar("T")
+
+
+@dataclass(frozen=True)
+class ModelUsage:
+    input_tokens: int
+    output_tokens: int
+    price: float
+
+
+@dataclass(frozen=True)
+class ModelResult(Generic[T]):
+    output: T
+    usage: ModelUsage
+
+
+class LLMService(ABC):
+    """Common interface implemented by model providers."""
+
+    @abstractmethod
+    def generate_structured(
+        self, messages: list[dict[str, str]], output_schema: type[T], *, model: str | None = None
+    ) -> ModelResult[T]:
+        """Generate a schema-constrained result and report token usage/cost."""
+
+    @abstractmethod
+    def analyze_meeting(self, meeting_text: str) -> ModelResult[Any]:
+        """Run the application's structured meeting-analysis task."""
+
+
+class LLMServiceUnavailableError(RuntimeError):
+    """No configured language-model provider could be created."""
+
+
+def get_llm_service() -> LLMService:
+    """Return the configured model provider (OpenAI by default)."""
+    try:
+        from app.services.openai_service import OpenAIService
+
+        service = OpenAIService()
+    except (ImportError, RuntimeError) as exc:
+        raise LLMServiceUnavailableError("No language-model service is available") from exc
+    if not isinstance(service, LLMService):
+        raise LLMServiceUnavailableError("No language-model service is available")
+    return service
