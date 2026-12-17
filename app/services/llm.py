@@ -22,6 +22,16 @@ class ModelResult(Generic[T]):
     usage: ModelUsage
 
 
+@dataclass(frozen=True)
+class JiraAgentResult:
+    answer: str
+    invocations: list[Any]
+    refused: bool = False
+    input_tokens: int = 0
+    output_tokens: int = 0
+    price: float = 0.0
+
+
 class LLMService(ABC):
     """Common interface implemented by model providers."""
 
@@ -34,6 +44,10 @@ class LLMService(ABC):
     @abstractmethod
     def analyze_meeting(self, meeting_text: str) -> ModelResult[Any]:
         """Run the application's structured meeting-analysis task."""
+
+    @abstractmethod
+    def run_jira_agent(self, request: str, *, allowed_project: str) -> JiraAgentResult:
+        """Run a read-only Jira agent within the caller's project authorization."""
 
 
 class LLMServiceUnavailableError(RuntimeError):
