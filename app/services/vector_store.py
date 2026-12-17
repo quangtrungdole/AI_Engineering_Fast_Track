@@ -1,20 +1,12 @@
-"""Local embedding, ingestion, and project-scoped pgvector retrieval.
-
-This module deliberately uses a deterministic, local hashing embedding rather
-than a hosted embedding API.  It keeps the Week 3 exercise runnable without
-credentials while pgvector remains responsible for persistence and similarity
-search.  Swap ``embed_text`` for an approved embedding model in production.
-"""
+"""Local embedding, ingestion, and project-scoped pgvector retrieval."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 import hashlib
 import json
-import math
 import os
 from pathlib import Path
-import re
 from functools import lru_cache
 from typing import Any, Iterable
 
@@ -33,7 +25,6 @@ DEFAULT_DATABASE_URL = "postgresql://training:training@localhost:5432/aibootcamp
 DEFAULT_CHUNK_SIZE = 600
 DEFAULT_CHUNK_OVERLAP = 100
 MAX_TOP_K = 50
-_TOKEN_RE = re.compile(r"[A-Za-z0-9_-]+")
 
 
 @dataclass(frozen=True)
@@ -62,10 +53,6 @@ class SearchResult:
 def database_url() -> str:
     """Return the local training DB URL, allowing a ``DATABASE_URL`` override."""
     return os.getenv("DATABASE_URL", DEFAULT_DATABASE_URL)
-
-
-def _tokens(text: str) -> list[str]:
-    return _TOKEN_RE.findall(text.lower())
 
 
 def chunk_text(
@@ -100,35 +87,15 @@ def _embedding_model() -> Any:
 
     return SentenceTransformer(EMBEDDING_MODEL_NAME)
 
-def _hash_embedding(text: str, dimensions: int) -> list[float]:
-    """Create the deterministic normalized hashing embedding fallback."""
-    if dimensions <= 0:
-        raise ValueError("dimensions must be positive")
-    vector = [0.0] * dimensions
-    tokens = _tokens(text)
-    # Bigrams preserve a small amount of phrase information (e.g. "uat sign").
-    features = tokens + [f"{left}_{right}" for left, right in zip(tokens, tokens[1:])]
-    for feature in features:
-        digest = hashlib.blake2b(feature.encode("utf-8"), digest_size=8).digest()
-        value = int.from_bytes(digest, "big")
-        index = value % dimensions
-        vector[index] += 1.0 if value & 1 else -1.0
-    norm = math.sqrt(sum(value * value for value in vector))
-    return vector if norm == 0 else [value / norm for value in vector]
-
-
 def embed_text(text: str, *, dimensions: int = EMBEDDING_DIMENSIONS) -> list[float]:
-    """Encode text with MiniLM, falling back to hashing if the model is unavailable."""
+    """Encode text with the configured sentence-transformer model."""
     if dimensions <= 0:
         raise ValueError("dimensions must be positive")
-    try:
-        vector = _embedding_model().encode(text, normalize_embeddings=False)
-        result = [float(value) for value in vector]
-        if len(result) != dimensions:
-            raise ValueError(f"embedding model returned {len(result)} dimensions; expected {dimensions}")
-        return result
-    except Exception:
-        return _hash_embedding(text, dimensions)
+    vector = _embedding_model().encode(text, normalize_embeddings=False)
+    result = [float(value) for value in vector]
+    if len(result) != dimensions:
+        raise ValueError(f"embedding model returned {len(result)} dimensions; expected {dimensions}")
+    return result
 
 def _vector_literal(values: Iterable[float]) -> str:
     return "[" + ",".join(f"{value:.8f}" for value in values) + "]"
@@ -153,6 +120,7 @@ def create_schema(conn: Any) -> None:
                 start_token INTEGER NOT NULL,
                 end_token INTEGER NOT NULL,
                 content TEXT NOT NULL,
+                content_hash TEXT NOT NULL,
                 embedding vector({EMBEDDING_DIMENSIONS}) NOT NULL,
                 created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
                 UNIQUE (doc_id, chunk_index)
@@ -162,6 +130,10 @@ def create_schema(conn: Any) -> None:
         cursor.execute(
             "CREATE INDEX IF NOT EXISTS document_chunks_project_idx "
             "ON document_chunks (project_id)"
+        )
+        cursor.execute(
+            "CREATE INDEX IF NOT EXISTS document_chunks_doc_chunk_idx "
+            "ON document_chunks (doc_id, chunk_index)"
         )
         cursor.execute(
             "CREATE INDEX IF NOT EXISTS document_chunks_embedding_idx "
@@ -205,18 +177,28 @@ def upsert_chunks(chunks: Iterable[Chunk], *, dsn: str | None = None) -> int:
     with _connect(dsn) as conn:
         with conn.cursor() as cursor:
             for chunk in materialized:
+                content_hash = hashlib.md5(chunk.text.encode("utf-8"), usedforsecurity=False).hexdigest()
+                cursor.execute(
+                    "SELECT content_hash FROM document_chunks WHERE doc_id = %s AND chunk_index = %s",
+                    (chunk.doc_id, chunk.chunk_index),
+                )
+                existing = cursor.fetchone()
+                existing_hash = existing[0] if isinstance(existing, tuple) else None
+                if existing_hash == content_hash:
+                    continue
                 cursor.execute(
                     """
                     INSERT INTO document_chunks
-                    (doc_id, project_id, source_path, chunk_index, start_token, end_token, content, embedding)
-                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s::vector)
+                    (doc_id, project_id, source_path, chunk_index, start_token, end_token, content, content_hash, embedding)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s::vector)
                     ON CONFLICT (doc_id, chunk_index) DO UPDATE SET
                         project_id = EXCLUDED.project_id, source_path = EXCLUDED.source_path,
                         start_token = EXCLUDED.start_token, end_token = EXCLUDED.end_token,
-                        content = EXCLUDED.content, embedding = EXCLUDED.embedding
+                        content = EXCLUDED.content, content_hash = EXCLUDED.content_hash,
+                        embedding = EXCLUDED.embedding
                     """,
                     (chunk.doc_id, chunk.project_id, chunk.source_path, chunk.chunk_index,
-                     chunk.start_token, chunk.end_token, chunk.text,
+                     chunk.start_token, chunk.end_token, chunk.text, content_hash,
                      _vector_literal(embed_text(chunk.text))),
                 )
         conn.commit()

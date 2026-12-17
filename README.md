@@ -110,6 +110,19 @@ The `X-Allowed-Project` header must match `project_id`; the API rejects requests
 for a different project. Results contain matching document chunks and their
 source metadata.
 
+#### RAG API
+
+```bash
+curl -X POST http://127.0.0.1:8000/rag \
+  -H 'Content-Type: application/json' \
+  -H 'X-Allowed-Project: ALPHA' \
+  -d '{"project_id":"ALPHA","question":"What is the UAT sign-off date?"}'
+```
+
+The caller must send `X-Allowed-Project` matching the uppercase `project_id`.
+`top_k` defaults to 5 and must be between 1 and 50. The response contains `answer` (or `null` when the evidence is
+insufficient), `citations` with document ID/source path/chunk text.
+
 ### Resource map
 - `data/documents/`: 15 synthetic documents plus manifest (5 requirements, 5 technical, 5 PM)
 - `data/jira/issues.json`: 30 sample issue records for Projects ALPHA/BETA/GAMMA

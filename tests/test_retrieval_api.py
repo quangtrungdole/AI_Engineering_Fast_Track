@@ -8,7 +8,7 @@ mock_jira_client = TestClient(mock_jira_app)
 
 
 def test_search_is_served_by_main_app(monkeypatch):
-    monkeypatch.setattr("app.retrieval_api.search", lambda query, project_id, top_k: [])
+    monkeypatch.setattr("app.rag.search", lambda query, project_id, top_k: [])
 
     response = client.post(
         "/search",
