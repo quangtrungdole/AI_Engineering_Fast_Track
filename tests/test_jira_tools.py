@@ -82,3 +82,23 @@ def test_tool_arguments_are_validated_before_access():
         tools.get_issue_details("not-an-issue-key")
 
     assert tools.invocations == []
+
+
+def test_oversized_sprint_result_is_rejected_without_audit(monkeypatch):
+    from app.tools import jira_tools
+
+    issue = dict(ISSUES[0])
+    issue["project_id"] = "ALPHA"
+    issue["sprint_id"] = 12
+    monkeypatch.setattr(
+        jira_tools.mock_jira,
+        "get_sprint_issues",
+        lambda *_args: [{**issue, "issue_key": f"ALPHA-{index}"} for index in range(101)],
+    )
+    tools = JiraTools("ALPHA")
+
+    with pytest.raises(HTTPException) as error:
+        tools.get_sprint_issues("ALPHA", 12)
+
+    assert error.value.status_code == 413
+    assert tools.invocations == []

@@ -47,6 +47,59 @@ flowchart TD
     Audit --> Summarize[Summarize only returned evidence]
     Summarize --> Result[Return answer, audit records, and usage]
 ```
+
+The SDK may repeat the model/tool cycle when it requests another tool, up to
+the configured six-turn limit. The following sequence shows one possible cycle:
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant API as /jira-agent
+    participant Policy as Request policy
+    participant Model as Agents SDK model
+    participant Tool as Read-only Jira tool
+    participant Fixture as Synthetic Jira fixture
+    User->>API: Question + X-Allowed-Project
+    API->>Policy: Check mentioned project and write intent
+    alt Missing, unauthorized, or write request
+        Policy-->>API: Refuse - no tool call
+        API-->>User: Refusal
+    else Request passes policy
+        Policy->>Model: Request + instructions + allowed tools
+        loop Up to six SDK turns
+            Model->>Tool: Select tool and provide arguments
+            Tool->>Tool: Validate arguments and project authorization
+            Tool->>Fixture: Read matching source record(s)
+            Fixture-->>Tool: Source data
+            Tool->>Tool: Derive overdue/blocker flags and record invocation
+            Tool-->>Model: Tool result / evidence
+            Note over Model: Observe result, then decide whether to call another tool or answer
+        end
+        Model-->>API: Final answer and usage
+        API-->>User: Answer, invocation audit, token and price usage
+    end
+```
+
+
+**Safeguards and current limitations:**
+
+| Concern | Current behavior | Assessment |
+| --- | --- | --- |
+| Tool error or missing data | Unknown or unauthorized resources and over-limit tool results produce a safe refusal. Unexpected tool, SDK, or provider exceptions are logged and return a generic refusal instead of propagating; no retry is attempted. | Graceful fallback, but transient failures require a caller retry. |
+| Incorrect model decision | The model can choose only the three registered read-only functions. Project scope is checked before SDK dispatch and again by handlers, while input schemas validate keys and sprint IDs. There is no write tool, so a wrong decision cannot directly modify Jira data. It can still produce an incorrect or misleading read-only answer, and the project header is training-only—not production identity/authentication. | Reduces action impact; does not guarantee answer correctness. |
+| Model-call/turn limit | The Agents SDK run uses `max_turns=6`. | Per-run SDK turn cap; the SDK may still return an error if the cap is reached. |
+| Prompt injection | Instructions treat the request and Jira field values as untrusted data, while read-only tools, input validation, and project authorization remain application-enforced. | Reduces likely impact; prompt injection cannot be reliably detected or eliminated, and misleading read-only output remains possible. |
+| Oversized tool result | The fake Jira app returns all matching sprint issues in one response and does not support pagination. The agent passes that full result through a 16 KiB size guard; oversized results fail closed rather than being silently truncated. | Pagination is unavailable under the assignment's fake Jira interface; a large sprint may be refused, and there is no overall model token/cost budget. |
+
+Pagination is intentionally not implemented: the required training fake Jira
+app exposes a single sprint-issues response without page parameters or
+continuation metadata. Adding client-side pages would only slice the complete
+fixture response locally, not use a pagination capability provided by the app.
+
+These observations describe the code paths in `app/services/openai_service.py`,
+`app/tools/jira_tools.py`, and `app/rag.py`; the diagram and table document
+current behavior rather than proposed controls.
+
 **Out-of-scope request handling:**
 
 Before the agent can select or invoke a Jira tool, the service extracts project keys mentioned in the request and compares them with the `X-Allowed-Project` value. It refuses requests that mention no recognized project, name a project different from the allowed project, or span multiple projects; write requests are also refused. These checks prevent unsupported or unauthorized requests from reaching tool execution, while each read-only tool independently validates project access as a second boundary. For example, a request asking for blockers without naming a project is declined and asks the user to specify an authorized Jira project.

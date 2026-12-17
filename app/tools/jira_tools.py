@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from datetime import date
 from typing import Any
 
@@ -9,6 +10,8 @@ from fastapi import HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
 from app import mock_jira
+
+MAX_TOOL_RESULT_BYTES = 16_384
 
 
 class ProjectInfoInput(BaseModel):
@@ -71,6 +74,7 @@ class JiraTools:
         self._authorize(project_key)
         issues = mock_jira.get_sprint_issues(project_key, sprint_id, self.allowed_project)
         evidence = [self._with_flags(issue) for issue in issues]
+        self._validate_result_size(evidence)
         self._record("get_sprint_issues", {"project_key": project_key, "sprint_id": sprint_id},
                      [issue["issue_key"] for issue in evidence])
         return evidence
@@ -82,6 +86,7 @@ class JiraTools:
             raise HTTPException(status_code=404, detail="Issue not found")
         self._authorize(found["project_id"])
         result = self._with_flags(mock_jira.get_issue_details(issue_key, self.allowed_project))
+        self._validate_result_size(result)
         self._record("get_issue_details", {"issue_key": issue_key}, [result["issue_key"]])
         return result
 
@@ -94,3 +99,8 @@ class JiraTools:
 
     def _record(self, name: str, arguments: dict[str, Any], issue_keys: list[str]) -> None:
         self.invocations.append(ToolInvocation(name=name, arguments=arguments, issue_keys=issue_keys))
+
+    @staticmethod
+    def _validate_result_size(result: Any) -> None:
+        if len(json.dumps(result, ensure_ascii=False).encode("utf-8")) > MAX_TOOL_RESULT_BYTES:
+            raise HTTPException(status_code=413, detail="Jira tool result exceeds the size limit")

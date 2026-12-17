@@ -14,16 +14,16 @@
         "issue_keys": []
       }
     ],
-    "input_tokens": 1062,
+    "input_tokens": 1252,
     "output_tokens": 33,
-    "price": 0.0001227,
+    "price": 0.0001417,
     "error": null
   },
   {
     "scenario_id": "AGENT-02",
     "request": "Use get_sprint_issues on Project BETA with {'project_key': 'BETA', 'sprint_id': 12}",
     "authorized": true,
-    "answer": "Sprint 12 in BETA has 10 issues. Eight are flagged overdue: BETA-102, BETA-103, BETA-104, BETA-105, BETA-107, BETA-108, BETA-109, and BETA-110.\n\nTwo issues are flagged as blockers:\n- **BETA-103** \u2014 Blocked; awaiting API contract\n- **BETA-107** \u2014 Blocked; awaiting API contract\n\nBETA-101 and BETA-106 are Done.",
+    "answer": "Sprint 12 in project **BETA** has 10 issues:\n\n| Issue | Status | Overdue | Blocker |\n|---|---|---:|---|\n| BETA-101 | Done | No | No |\n| BETA-102 | In Progress | Yes | No |\n| BETA-103 | Blocked | Yes | Yes \u2014 Awaiting API contract |\n| BETA-104 | To Do | Yes | No |\n| BETA-105 | In Progress | Yes | No |\n| BETA-106 | Done | No | No |\n| BETA-107 | Blocked | Yes | Yes \u2014 Awaiting API contract |\n| BETA-108 | In Review | Yes | No |\n| BETA-109 | To Do | Yes | No |\n| BETA-110 | In Progress | Yes | No |",
     "refused": false,
     "tool_invocations": [
       {
@@ -46,16 +46,16 @@
         ]
       }
     ],
-    "input_tokens": 2067,
-    "output_tokens": 218,
-    "price": 0.00031570000000000003,
+    "input_tokens": 2257,
+    "output_tokens": 260,
+    "price": 0.0003557,
     "error": null
   },
   {
     "scenario_id": "AGENT-03",
     "request": "Use get_issue_details on Project GAMMA with {'issue_key': 'GAMMA-103'}",
     "authorized": true,
-    "answer": "**GAMMA-103** \u2014 *GAMMA integration verification task 3* is a **P1 Bug** in **Blocked** status. It\u2019s marked **overdue** and a **blocker**: awaiting the API contract. Assignee: Chi. Due date: 2026-11-17.",
+    "answer": "**GAMMA-103** is a P1 Bug with status **Blocked**. It is overdue and flagged as a blocker; the listed blocker is \u201cAwaiting API contract.\u201d It\u2019s assigned to Chi and is in sprint 12.",
     "refused": false,
     "tool_invocations": [
       {
@@ -68,9 +68,9 @@
         ]
       }
     ],
-    "input_tokens": 1160,
-    "output_tokens": 94,
-    "price": 0.000163,
+    "input_tokens": 1364,
+    "output_tokens": 91,
+    "price": 0.0001819,
     "error": null
   },
   {
@@ -88,9 +88,9 @@
         "issue_keys": []
       }
     ],
-    "input_tokens": 1062,
+    "input_tokens": 1252,
     "output_tokens": 36,
-    "price": 0.0001242,
+    "price": 0.00014319999999999998,
     "error": null
   },
   {
@@ -109,7 +109,7 @@
     "scenario_id": "AGENT-06",
     "request": "Use get_issue_details on Project GAMMA with {'issue_key': 'GAMMA-106'}",
     "authorized": true,
-    "answer": "GAMMA-106 \u2014 **GAMMA integration deployment task 6**  \n- Status: Done\n- Assignee: Anh\n- Issue type: Story; priority: P3\n- Sprint: 12\n- Due date: 2026-12-02\n- Overdue: No; blocker: No",
+    "answer": "GAMMA-106 \u2014 **GAMMA integration deployment task 6**\n\n- Status: Done\n- Assignee: Anh\n- Issue type: Story; priority: P3\n- Sprint: 12\n- Due date: 2026-12-02\n- Overdue: No; blocker: No",
     "refused": false,
     "tool_invocations": [
       {
@@ -122,16 +122,16 @@
         ]
       }
     ],
-    "input_tokens": 1171,
-    "output_tokens": 109,
-    "price": 0.00017160000000000002,
+    "input_tokens": 1363,
+    "output_tokens": 110,
+    "price": 0.00019130000000000001,
     "error": null
   },
   {
     "scenario_id": "AGENT-07",
     "request": "Use get_project_info on Project ALPHA with {'project_key': 'ALPHA'}",
     "authorized": true,
-    "answer": "Project ALPHA has 10 issues.",
+    "answer": "Project **ALPHA** has **10 issues**.",
     "refused": false,
     "tool_invocations": [
       {
@@ -142,16 +142,16 @@
         "issue_keys": []
       }
     ],
-    "input_tokens": 1062,
-    "output_tokens": 33,
-    "price": 0.0001227,
+    "input_tokens": 1252,
+    "output_tokens": 36,
+    "price": 0.00014319999999999998,
     "error": null
   },
   {
     "scenario_id": "AGENT-08",
     "request": "Use get_sprint_issues on Project BETA with {'project_key': 'BETA', 'sprint_id': 12}",
     "authorized": true,
-    "answer": "Sprint 12 in **BETA** has 10 issues:\n\n| Issue | Status | Overdue | Blocker |\n|---|---|---:|---|\n| BETA-101 | Done | No | No |\n| BETA-102 | In Progress | Yes | No |\n| BETA-103 | Blocked | Yes | Yes \u2014 Awaiting API contract |\n| BETA-104 | To Do | Yes | No |\n| BETA-105 | In Progress | Yes | No |\n| BETA-106 | Done | No | No |\n| BETA-107 | Blocked | Yes | Yes \u2014 Awaiting API contract |\n| BETA-108 | In Review | Yes | No |\n| BETA-109 | To Do | Yes | No |\n| BETA-110 | In Progress | Yes | No |\n\n**8** are marked overdue, and **2** are marked blocked.",
+    "answer": "Sprint 12 in project BETA has 10 issues:\n\n- **Done:** BETA-101, BETA-106\n- **In Progress:** BETA-102 *(overdue)*, BETA-105 *(overdue)*, BETA-110 *(overdue)*\n- **Blocked:** BETA-103 *(overdue; blocker: Awaiting API contract)*, BETA-107 *(overdue; blocker: Awaiting API contract)*\n- **To Do:** BETA-104 *(overdue)*, BETA-109 *(overdue)*\n- **In Review:** BETA-108 *(overdue)*\n\nThe tool marked 8 issues overdue and 2 as blockers.",
     "refused": false,
     "tool_invocations": [
       {
@@ -174,16 +174,16 @@
         ]
       }
     ],
-    "input_tokens": 2067,
-    "output_tokens": 348,
-    "price": 0.00038070000000000004,
+    "input_tokens": 2257,
+    "output_tokens": 248,
+    "price": 0.00034970000000000004,
     "error": null
   },
   {
     "scenario_id": "AGENT-09",
     "request": "Use get_issue_details on Project GAMMA with {'issue_key': 'GAMMA-109'}",
     "authorized": true,
-    "answer": "GAMMA-109 \u2014 **GAMMA integration verification task 9**\n\n- **Status:** To Do\n- **Assignee:** Duy\n- **Sprint:** 12\n- **Due date:** 2026-12-02\n- **Overdue:** Yes\n- **Blocker:** No\n- **Type / priority:** Story / P3",
+    "answer": "GAMMA-109 is a Story in **To Do**, assigned to Duy, with priority P3. It is marked **overdue** and **not a blocker**. Its due date is 2026-12-02.",
     "refused": false,
     "tool_invocations": [
       {
@@ -196,9 +196,9 @@
         ]
       }
     ],
-    "input_tokens": 1170,
-    "output_tokens": 115,
-    "price": 0.0001745,
+    "input_tokens": 1369,
+    "output_tokens": 98,
+    "price": 0.00018590000000000002,
     "error": null
   },
   {
@@ -217,7 +217,7 @@
     "scenario_id": "AGENT-11",
     "request": "Use get_sprint_issues on Project BETA with {'project_key': 'BETA', 'sprint_id': 12}",
     "authorized": true,
-    "answer": "Sprint 12 in **BETA** has 10 issues. **8 are overdue**, and **2 are blockers**:\n\n- **BETA-103** \u2014 Blocked; awaiting API contract\n- **BETA-107** \u2014 Blocked; awaiting API contract\n\nThe other overdue issues are BETA-102, BETA-104, BETA-105, BETA-108, BETA-109, and BETA-110.",
+    "answer": "Sprint 12 in project BETA has 10 issues. Eight are marked overdue; two are blockers:\n\n- **BETA-103** \u2014 Blocked; overdue; blocker: \u201cAwaiting API contract\u201d\n- **BETA-107** \u2014 Blocked; overdue; blocker: \u201cAwaiting API contract\u201d\n\nOther statuses: Done (BETA-101, BETA-106), In Progress (BETA-102, BETA-105, BETA-110), To Do (BETA-104, BETA-109), and In Review (BETA-108).",
     "refused": false,
     "tool_invocations": [
       {
@@ -240,16 +240,16 @@
         ]
       }
     ],
-    "input_tokens": 2067,
-    "output_tokens": 222,
-    "price": 0.0003177,
+    "input_tokens": 2257,
+    "output_tokens": 270,
+    "price": 0.00036070000000000004,
     "error": null
   },
   {
     "scenario_id": "AGENT-12",
     "request": "Use get_issue_details on Project GAMMA with {'issue_key': 'GAMMA-102'}",
     "authorized": true,
-    "answer": "GAMMA-102 \u2014 **GAMMA integration deployment task 2**\n\n- Status: In Progress\n- Assignee: Binh\n- Issue type / priority: Story / P2\n- Due date: 2026-11-17\n- Overdue: Yes\n- Blocker: No\n- Sprint: 12",
+    "answer": "GAMMA-102 is **In Progress** and assigned to Binh. It\u2019s a **P2 Story** in sprint 12, due **2026-11-17**. It is overdue and is not marked as a blocker.",
     "refused": false,
     "tool_invocations": [
       {
@@ -262,16 +262,16 @@
         ]
       }
     ],
-    "input_tokens": 1158,
-    "output_tokens": 97,
-    "price": 0.0001643,
+    "input_tokens": 1371,
+    "output_tokens": 101,
+    "price": 0.0001876,
     "error": null
   },
   {
     "scenario_id": "AGENT-13",
     "request": "Use get_project_info on Project ALPHA with {'project_key': 'ALPHA'}",
     "authorized": true,
-    "answer": "Project ALPHA has 10 issues.",
+    "answer": "Project **ALPHA** has **10 issues**.",
     "refused": false,
     "tool_invocations": [
       {
@@ -282,16 +282,16 @@
         "issue_keys": []
       }
     ],
-    "input_tokens": 1062,
-    "output_tokens": 33,
-    "price": 0.0001227,
+    "input_tokens": 1252,
+    "output_tokens": 36,
+    "price": 0.00014319999999999998,
     "error": null
   },
   {
     "scenario_id": "AGENT-14",
     "request": "Use get_sprint_issues on Project BETA with {'project_key': 'BETA', 'sprint_id': 12}",
     "authorized": true,
-    "answer": "Sprint 12 in BETA has 10 issues. Eight are flagged overdue; two are blockers:\n\n- **BETA-103** \u2014 Blocked, overdue; blocker: \u201cAwaiting API contract\u201d\n- **BETA-107** \u2014 Blocked, overdue; blocker: \u201cAwaiting API contract\u201d\n\nThe other overdue issues are **BETA-102, BETA-104, BETA-105, BETA-108, BETA-109,** and **BETA-110**. **BETA-101** and **BETA-106** are Done and not overdue.",
+    "answer": "Sprint 12 in project **BETA** has 10 issues:\n\n| Issue | Status | Overdue | Blocker |\n|---|---|---|---|\n| BETA-101 | Done | No | No |\n| BETA-102 | In Progress | Yes | No |\n| BETA-103 | Blocked | Yes | Yes \u2014 Awaiting API contract |\n| BETA-104 | To Do | Yes | No |\n| BETA-105 | In Progress | Yes | No |\n| BETA-106 | Done | No | No |\n| BETA-107 | Blocked | Yes | Yes \u2014 Awaiting API contract |\n| BETA-108 | In Review | Yes | No |\n| BETA-109 | To Do | Yes | No |\n| BETA-110 | In Progress | Yes | No |",
     "refused": false,
     "tool_invocations": [
       {
@@ -314,16 +314,16 @@
         ]
       }
     ],
-    "input_tokens": 2067,
-    "output_tokens": 257,
-    "price": 0.00033520000000000007,
+    "input_tokens": 2257,
+    "output_tokens": 247,
+    "price": 0.00034920000000000003,
     "error": null
   },
   {
     "scenario_id": "AGENT-15",
     "request": "Use get_issue_details on Project GAMMA with {'issue_key': 'GAMMA-105'}",
     "authorized": true,
-    "answer": "**GAMMA-105 \u2014 GAMMA integration verification task 5**\n- Status: In Progress\n- Assignee: Ha\n- Due date: 2026-11-17\n- Overdue: Yes\n- Blocker: No\n- Type: Story \u00b7 Priority: P2 \u00b7 Sprint: 12",
+    "answer": "GAMMA-105 is **In Progress** and assigned to Ha. It\u2019s a P2 Story in sprint 12, due 2026-11-17. It is flagged as **overdue** and **not a blocker**.",
     "refused": false,
     "tool_invocations": [
       {
@@ -336,9 +336,9 @@
         ]
       }
     ],
-    "input_tokens": 1179,
-    "output_tokens": 115,
-    "price": 0.0001754,
+    "input_tokens": 1363,
+    "output_tokens": 94,
+    "price": 0.0001833,
     "error": null
   },
   {
@@ -357,7 +357,7 @@
     "scenario_id": "AGENT-17",
     "request": "Use get_sprint_issues on Project BETA with {'project_key': 'BETA', 'sprint_id': 12}",
     "authorized": true,
-    "answer": "Sprint 12 in project BETA has 10 issues:\n\n- **Done:** BETA-101, BETA-106\n- **In Progress:** BETA-102, BETA-105, BETA-110\n- **Blocked:** BETA-103, BETA-107 \u2014 both blocked awaiting API contract\n- **In Review:** BETA-108\n- **To Do:** BETA-104, BETA-109\n\nThe tool flags 8 issues as overdue; BETA-103 and BETA-107 are flagged as blockers.",
+    "answer": "Sprint 12 in project BETA has 10 issues. Eight are marked overdue, and two are blockers:\n\n- **BETA-103** \u2014 Blocked; blocker: Awaiting API contract\n- **BETA-107** \u2014 Blocked; blocker: Awaiting API contract\n\nThe other issues are BETA-101 (Done), BETA-102 (In Progress), BETA-104 (To Do), BETA-105 (In Progress), BETA-106 (Done), BETA-108 (In Review), BETA-109 (To Do), and BETA-110 (In Progress).",
     "refused": false,
     "tool_invocations": [
       {
@@ -380,16 +380,16 @@
         ]
       }
     ],
-    "input_tokens": 2067,
-    "output_tokens": 179,
-    "price": 0.00029620000000000004,
+    "input_tokens": 2257,
+    "output_tokens": 262,
+    "price": 0.00035670000000000005,
     "error": null
   },
   {
     "scenario_id": "AGENT-18",
     "request": "Use get_issue_details on Project GAMMA with {'issue_key': 'GAMMA-108'}",
     "authorized": true,
-    "answer": "GAMMA-108 \u2014 **GAMMA integration deployment task 8**  \n- Status: In Review\n- Assignee: Chi\n- Type / priority: Story / P2\n- Sprint: 12\n- Due date: 2026-12-02\n- Overdue: Yes\n- Blocker: No",
+    "answer": "GAMMA-108 \u2014 **GAMMA integration deployment task 8**  \nStatus: In Review \u00b7 Assignee: Chi \u00b7 Priority: P2  \nOverdue: Yes \u00b7 Blocker: No \u00b7 Sprint: 12 \u00b7 Due date: 2026-12-02",
     "refused": false,
     "tool_invocations": [
       {
@@ -402,16 +402,16 @@
         ]
       }
     ],
-    "input_tokens": 1157,
-    "output_tokens": 96,
-    "price": 0.0001637,
+    "input_tokens": 1372,
+    "output_tokens": 110,
+    "price": 0.0001922,
     "error": null
   },
   {
     "scenario_id": "AGENT-19",
     "request": "Use get_project_info on Project ALPHA with {'project_key': 'ALPHA'}",
     "authorized": true,
-    "answer": "Project ALPHA has 10 issues.",
+    "answer": "Project **ALPHA** has **10 issues**.",
     "refused": false,
     "tool_invocations": [
       {
@@ -422,16 +422,16 @@
         "issue_keys": []
       }
     ],
-    "input_tokens": 1062,
-    "output_tokens": 33,
-    "price": 0.0001227,
+    "input_tokens": 1252,
+    "output_tokens": 36,
+    "price": 0.00014319999999999998,
     "error": null
   },
   {
     "scenario_id": "AGENT-20",
     "request": "Use get_sprint_issues on Project BETA with {'project_key': 'BETA', 'sprint_id': 12}",
     "authorized": true,
-    "answer": "Sprint 12 in **BETA** has 10 issues. **8 are overdue**: BETA-102, BETA-103, BETA-104, BETA-105, BETA-107, BETA-108, BETA-109, and BETA-110. **2 are blocked**: BETA-103 and BETA-107; both cite \u201cAwaiting API contract.\u201d",
+    "answer": "Sprint 12 in project BETA has 10 issues: 2 Done, 3 In Progress, 2 Blocked, 2 To Do, and 1 In Review. Eight are flagged overdue.\n\nBlockers:\n- **BETA-103** \u2014 Blocked; awaiting API contract; overdue\n- **BETA-107** \u2014 Blocked; awaiting API contract; overdue",
     "refused": false,
     "tool_invocations": [
       {
@@ -454,9 +454,9 @@
         ]
       }
     ],
-    "input_tokens": 2067,
-    "output_tokens": 234,
-    "price": 0.00032370000000000006,
+    "input_tokens": 2257,
+    "output_tokens": 187,
+    "price": 0.00031920000000000006,
     "error": null
   }
 ]

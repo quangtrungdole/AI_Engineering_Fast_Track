@@ -38,7 +38,8 @@ def test_agent_tools_return_evidence_and_log_invocations(monkeypatch):
 
     class FakeRunner:
         @staticmethod
-        def run_sync(agent, _request):
+        def run_sync(agent, _request, **kwargs):
+            observed["max_turns"] = kwargs.get("max_turns")
             evidence = agent.tools[1]("BETA", 12)
             observed["evidence"] = evidence
             return SimpleNamespace(final_output="BETA-101 is Done.")
@@ -55,6 +56,7 @@ def test_agent_tools_return_evidence_and_log_invocations(monkeypatch):
 
     assert "facts returned by the tool" in observed["instructions"]
     assert observed["evidence"][0]["issue_key"] == "BETA-101"
+    assert observed["max_turns"] == openai_service.JIRA_AGENT_MAX_TURNS
     assert result.answer == "BETA-101 is Done."
     assert result.input_tokens == 0
     assert result.output_tokens == 0
@@ -77,7 +79,7 @@ def test_installed_agents_sdk_accepts_typed_read_only_tools(monkeypatch):
 
     observed = {}
 
-    def fake_run_sync(agent, _request):
+    def fake_run_sync(agent, _request, **_kwargs):
         observed["tools"] = agent.tools
         return SimpleNamespace(final_output="No evidence requested.")
 
@@ -89,6 +91,22 @@ def test_installed_agents_sdk_accepts_typed_read_only_tools(monkeypatch):
     assert len(observed["tools"]) == 3
     assert result.answer == "No evidence requested."
     assert result.invocations == []
+
+
+def test_agent_runtime_failure_returns_safe_refusal(monkeypatch, caplog):
+    from agents import Runner
+
+    monkeypatch.setattr(
+        Runner, "run_sync", staticmethod(lambda *_args, **_kwargs: (_ for _ in ()).throw(RuntimeError("provider down")))
+    )
+
+    result = OpenAIService().run_jira_agent(
+        "Use get_project_info on Project ALPHA", allowed_project="ALPHA"
+    )
+
+    assert result.refused is True
+    assert result.answer == "The Jira request could not be completed safely. Please try again."
+    assert "Jira agent run failed" in caplog.text
 
 
 def test_shared_agent_logger_prefixes_named_agents_and_uses_common_log(monkeypatch, tmp_path):

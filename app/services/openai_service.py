@@ -33,6 +33,7 @@ MEETING_PROMPT_PATH = Path(__file__).parents[1] / "prompts" / "meeting_analysis.
 MAX_ATTEMPTS = 3
 JIRA_AGENT_NAME = "Jira Agent"
 JIRA_AGENT_PROMPT_PATH = Path(__file__).parents[1] / "prompts" / "jira_agent.md"
+JIRA_AGENT_MAX_TURNS = 6
 
 
 class Message(TypedDict):
@@ -253,7 +254,7 @@ def _run_jira_agent(request: str, *, allowed_project: str) -> JiraAgentResult:
 
     @function_tool
     def get_sprint_issues(project_key: str, sprint_id: int) -> list[dict[str, Any]]:
-        """Return source-backed sprint issues with Python-derived flags."""
+        """Return all matching sprint issues from the unpaginated mock Jira fixture."""
         return _invoke_tool(
             logger, tools, "get_sprint_issues",
             {"project_key": project_key, "sprint_id": sprint_id},
@@ -272,12 +273,16 @@ def _run_jira_agent(request: str, *, allowed_project: str) -> JiraAgentResult:
     )
     try:
         logger.info("Agent orchestration dispatched")
-        result = Runner.run_sync(agent, request)
+        result = Runner.run_sync(agent, request, max_turns=JIRA_AGENT_MAX_TURNS)
     except HTTPException as exc:
-        if exc.status_code in (403, 404):
+        if exc.status_code in (403, 404, 413):
             logger.info("Agent handoff refused: status=%s", exc.status_code)
             return JiraAgentResult("Request refused: the requested Jira resource is unavailable.", [], True)
-        raise
+        logger.exception("Unexpected HTTP error during Jira agent handoff")
+        return JiraAgentResult("The Jira request could not be completed safely. Please try again.", [], True)
+    except Exception:
+        logger.exception("Jira agent run failed")
+        return JiraAgentResult("The Jira request could not be completed safely. Please try again.", [], True)
     input_tokens, output_tokens, price = _agent_usage(result, _selected_model(None))
     answer = str(result.final_output)
     logger.info("Agent completed; invocations=%s result=%s", [item.model_dump() for item in tools.invocations], answer)
