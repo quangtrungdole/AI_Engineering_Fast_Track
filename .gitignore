@@ -8,3 +8,4 @@ __pycache__/
 .codex/
 .aws/
 .agents/
+logs/
