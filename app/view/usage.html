@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Usage · AI Assistant</title>
+    <link rel="stylesheet" href="/view/css/style.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+      <aside class="sidebar">
+        <a class="sidebar-logo" href="/view/chat.html" aria-label="AI Assistant home"
+          ><span class="bot-mark">✦</span></a
+        >
+        <nav class="sidebar-nav" aria-label="Main navigation">
+          <a href="/view/chat.html"><span aria-hidden="true">◉</span>Chat</a
+          ><a href="/view/reports.html"><span aria-hidden="true">▤</span>Reports</a
+          ><a href="/view/users.html"><span aria-hidden="true">♙</span>Users</a
+          ><a class="active" aria-current="page" href="/view/usage.html"
+            ><span aria-hidden="true">◷</span>Usage</a
+          >
+        </nav>
+      </aside>
+      <div class="main-column">
+        <header class="page-header">
+          <div class="brand">
+            <div class="bot-mark">✦</div>
+            <h1>AI Assistant</h1>
+          </div>
+          <div class="header-auth">
+            <button class="quiet" onclick="logout()">Log out</button>
+          </div>
+        </header>
+        <main class="page-shell">
+          <h2>Model usage</h2>
+          <p id="notice" class="notice"></p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>User ID</th>
+                  <th>Model</th>
+                  <th>Input tokens</th>
+                  <th>Output tokens</th>
+                  <th>Estimated price</th>
+                  <th>Recorded</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </main>
+        <footer class="site-footer">
+          <span>© 2026 AI Assistant. All rights reserved.</span>
+          <nav aria-label="Footer navigation">
+            <a href="#privacy-policy">Privacy Policy</a
+            ><a href="#terms-of-service">Terms of Service</a
+            ><a href="#help">Help</a>
+          </nav>
+        </footer>
+      </div>
+    </div>
+    <script src="/view/javascripts/common.js"></script>
+    <script src="/view/javascripts/usage.js"></script>
+  </body>
+</html>

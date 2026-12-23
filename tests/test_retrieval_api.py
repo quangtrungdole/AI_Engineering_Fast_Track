@@ -3,6 +3,7 @@ from types import SimpleNamespace
 
 from app.main import app
 from app.mock_jira import app as mock_jira_app
+from app.services.auth import User, get_current_user
 
 client = TestClient(app)
 mock_jira_client = TestClient(mock_jira_app)
@@ -46,11 +47,15 @@ def test_jira_agent_api_returns_answer_audit_and_usage(monkeypatch):
     result = SimpleNamespace(answer="ALPHA has records", refused=False, invocations=[invocation],
                              input_tokens=12, output_tokens=5, price=0.0000037)
     monkeypatch.setattr("app.rag.get_llm_service", lambda: SimpleNamespace(
-        run_jira_agent=lambda request, *, allowed_project: result
+        run_jira_agent=lambda request, *, user, project, session_id: result
     ))
+    app.dependency_overrides[get_current_user] = lambda: User(
+        id=7, username="alpha", allowed_project="ALPHA", is_admin=False,
+    )
 
-    response = client.post("/jira-agent", headers={"X-Allowed-Project": "ALPHA"},
+    response = client.post("/jira-agent", headers={"X-Allowed-Project": "ALPHA", "Authorization": "Bearer test"},
                            json={"request": "Project ALPHA information"})
+    app.dependency_overrides.pop(get_current_user, None)
 
     assert response.status_code == 200
     assert response.json()["answer"] == "ALPHA has records"
@@ -60,7 +65,7 @@ def test_jira_agent_api_returns_answer_audit_and_usage(monkeypatch):
     assert response.json()["tool_invocations"][0]["name"] == "get_project_info"
 
 
-def test_jira_agent_api_requires_project_header():
+def test_jira_agent_api_requires_bearer_authentication():
     response = client.post("/jira-agent", json={"request": "Project ALPHA information"})
 
-    assert response.status_code == 403
+    assert response.status_code == 401

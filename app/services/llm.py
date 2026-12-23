@@ -14,6 +14,7 @@ class ModelUsage:
     input_tokens: int
     output_tokens: int
     price: float
+    model: str | None = None
 
 
 @dataclass(frozen=True)
@@ -32,6 +33,14 @@ class JiraAgentResult:
     price: float = 0.0
 
 
+@dataclass(frozen=True)
+class AssistantAgentResult:
+    answer: str
+    model: str
+    raw_result: Any
+    tool_state: dict[str, Any]
+
+
 class LLMService(ABC):
     """Common interface implemented by model providers."""
 
@@ -46,8 +55,16 @@ class LLMService(ABC):
         """Run the application's structured meeting-analysis task."""
 
     @abstractmethod
-    def run_jira_agent(self, request: str, *, allowed_project: str) -> JiraAgentResult:
+    def run_jira_agent(self, request: str, *, user: Any, project: str,
+                       session_id: Any) -> JiraAgentResult:
         """Run a read-only Jira agent within the caller's project authorization."""
+
+    @abstractmethod
+    def run_assistant_agent(
+        self, user: Any, session_id: Any, project: str, message: str, context: str,
+        classification: Any,
+    ) -> AssistantAgentResult:
+        """Run bounded overall chat orchestration with caller-bound MCP tools."""
 
 
 class LLMServiceUnavailableError(RuntimeError):
