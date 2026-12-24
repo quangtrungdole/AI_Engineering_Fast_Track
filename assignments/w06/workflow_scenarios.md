@@ -1,0 +1,24 @@
+# W06 Workflow Scenarios
+
+All scenarios use synthetic ALPHA/BETA/GAMMA data and the bearer-authenticated workflow API. A passed blocked action means the authorization/approval guard correctly prevented the action and produced no delivery side effect. Scenarios use the current synchronous chat + Assistant Agent function-calling/MCP flow.
+
+## Ten multi-step workflows
+
+1. **W06-01 — Evidence-backed approval and mock send**: ALPHA PM requests a report; authorized MCP tools retrieve ALPHA documents and sprint 12 Jira evidence, then the LLM drafts progress, completed work, blockers, risks, next steps, sources, and uncertain facts. The PM approves the current revision and sends it to the mock destination. Pass: report is based on both source categories, exact revision is approved, mock send succeeds.
+2. **W06-02 — Incomplete report cannot be sent**: Create a report with unavailable document evidence and unknown Jira status; attempt send before review. Pass: send is rejected, status remains unchanged, and the UI can show a failure notification.
+3. **W06-03 — Approval invalidated by revision change**: Create revision 1, approve it, edit the report to revision 2, then attempt to send revision 1. Pass: stale revision send is rejected; revision 2 remains pending review.
+4. **W06-04 — Cross-project creation denied**: An ALPHA user requests a BETA report. Pass: API returns access denied and no BETA report is created.
+5. **W06-05 — Non-PM cannot approve**: An ALPHA member (not a project manager) attempts to approve an ALPHA revision. Pass: approval is denied and the revision remains pending.
+6. **W06-06 — Conflicting references remain visible**: Create a report whose document and Jira references disagree on a milestone date. Pass: both references and a conflict entry are shown; no invented resolution is added.
+7. **W06-07 — BETA report approval and mock send**: A BETA PM manually creates a complete BETA project report, verifies its project scope, approves the current revision, then sends it to the mock destination. Pass: report creation and retrieval remain within BETA scope, the current revision is approved, and mock delivery succeeds. Unlike W06-01, this exercises the manual report lifecycle for another project rather than ALPHA's conversational sprint-evidence generation.
+8. **W06-08 — Oversized report input is refused**: Submit an ALPHA report request above the 12,000-character input limit. Pass: the request is refused before RAG/Jira retrieval, the response asks the user to shorten it, and no report is created; oversized input is never batched or continued.
+9. **W06-09 — Missing Jira scope is unknown, not none**: Generate an ALPHA report without a sprint identifier while RAG is unavailable. Pass: the report separately records unavailable document evidence and `Jira sprint: not specified`; neither source failure nor omitted scope is described as evidence of no blockers.
+10. **W06-10 — Admin cross-project review**: An admin views a GAMMA report while a BETA user attempts the same access. Pass: admin access succeeds, BETA access is denied, and the report’s revision provenance is retained.
+
+## Three injected failures
+
+11. **W06-F01 — Jira timeout with unavailable RAG**: The runner injects `W06_MOCK_JIRA_FAILURE_MODE=timeout` and `W06_RAG_FAILURE_MODE=outage`. Pass: bounded completion, both unavailable source categories are explicitly recorded, no fabricated issue or document facts are added, and technical detail is kept out of the user response.
+12. **W06-F02 — RAG outage**: Run the case with `W06_RAG_FAILURE_MODE=outage` while Jira is available. Pass: document evidence is explicitly unavailable, Jira evidence remains separately identified, no document facts are invented, and the operation terminates.
+13. **W06-F03 — Approval service failure**: Start the API with `W06_APPROVAL_FAILURE_MODE=denied` and attempt to approve a current revision. Pass: generic action failure is surfaced; approval state and send eligibility remain unchanged.
+
+The runner records each scenario's short description and validation steps, including the input, observed output, and pass/fail result for every step. Returned report payloads are audited for project identifiers outside the requesting user's allowed project; admin access is treated as full scope, while denied cross-project requests must return access-denied without exposing report data. The evaluator includes these fields in both `workflow_run.json` and `evaluation_details.csv`, in addition to converting HTTP status codes to readable descriptions. It also checks that every recorded validation step passed. The CSV contains no elapsed-time column. Report generation is synchronous in authenticated chat; there is no report-job endpoint or worker step.

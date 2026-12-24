@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from datetime import date
 from typing import Any
 
@@ -58,6 +59,8 @@ class JiraTools:
     def _authorize(self, project_key: str) -> None:
         if project_key != self.allowed_project:
             raise HTTPException(status_code=403, detail="Training access denied")
+        if os.getenv("W06_MOCK_JIRA_FAILURE_MODE") == "timeout":
+            raise TimeoutError("Injected Jira timeout")
 
     def get_project_info(self, project_key: str) -> dict[str, Any]:
         project_key = ProjectInfoInput(project_key=project_key).project_key

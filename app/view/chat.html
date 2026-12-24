@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AI Assistant</title>
+    <link rel="stylesheet" href="/view/css/style.css" />
+  </head>
+  <body class="chat-page">
+    <div class="app-layout">
+      <aside class="sidebar">
+        <a class="sidebar-logo" href="/view/chat.html" aria-label="AI Assistant home"
+          ><span class="bot-mark">✦</span></a
+        >
+        <nav class="sidebar-nav" aria-label="Main navigation">
+          <a class="active" aria-current="page" href="/view/chat.html"
+            ><span aria-hidden="true">◉</span>Chat</a
+          ><a href="/view/reports.html"><span aria-hidden="true">▤</span>Reports</a
+          ><a href="/view/users.html"><span aria-hidden="true">♙</span>Users</a
+          ><a href="/view/usage.html"><span aria-hidden="true">◷</span>Usage</a>
+        </nav>
+      </aside>
+      <div class="main-column">
+        <header class="chat-header">
+          <div class="brand">
+            <div class="bot-mark">✦</div>
+            <div>
+              <h1>AI Assistant</h1>
+              <p id="identity">Sign in to get started</p>
+            </div>
+          </div>
+          <div class="header-auth">
+            <button
+              id="loginButton"
+              class="quiet"
+              onclick="authDialog.showModal()"
+            >
+              Log in
+            </button>
+            <button id="logoutButton" class="quiet" onclick="logout()" hidden>
+              Log out
+            </button>
+          </div>
+        </header>
+        <main class="chat-shell">
+          <dialog id="authDialog">
+            <form onsubmit="login(event)">
+              <header>
+                <h2>Sign in</h2>
+                <button
+                  type="button"
+                  class="quiet"
+                  onclick="authDialog.close()"
+                  aria-label="Close"
+                >
+                  ×
+                </button>
+              </header>
+              <input
+                id="username"
+                placeholder="Username"
+                autocomplete="username"
+                required
+              /><input
+                id="password"
+                type="password"
+                placeholder="Password"
+                autocomplete="current-password"
+                required
+              />
+              <button class="primary">Sign in</button>
+              <p id="authNotice" class="notice"></p>
+            </form>
+          </dialog>
+          <section class="conversation-heading">
+            <h2>Conversation</h2>
+            <button
+              class="quiet reset-session"
+              onclick="resetSession()"
+              aria-label="Reset chat session"
+              title="Start a new conversation"
+            >
+              ↻
+            </button>
+          </section>
+          <section
+            id="conversation"
+            class="conversation"
+            aria-live="polite"
+          ></section>
+          <p id="notice" class="notice"></p>
+          <form id="chatForm" class="composer" onsubmit="sendMessage(event)">
+            <textarea
+              id="message"
+              rows="1"
+              placeholder="Ask me anything about your project..."
+              aria-label="Message"
+              required
+            ></textarea>
+            <button class="send-button" aria-label="Send message">➤</button>
+          </form>
+        </main>
+        <footer class="site-footer">
+          <span>© 2026 AI Assistant. All rights reserved.</span>
+          <nav aria-label="Footer navigation">
+            <a href="#privacy-policy">Privacy Policy</a
+            ><a href="#terms-of-service">Terms of Service</a
+            ><a href="#help">Help</a>
+          </nav>
+        </footer>
+      </div>
+    </div>
+    <script src="/view/javascripts/app.js?v=2"></script>
+  </body>
+</html>

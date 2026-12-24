@@ -105,47 +105,11 @@ def _connect(dsn: str | None = None) -> psycopg.Connection[Any]:
     return psycopg.connect(dsn or database_url())
 
 
-def create_schema(conn: Any) -> None:
-    """Create the pgvector extension and chunk table if they do not exist."""
-    with conn.cursor() as cursor:
-        cursor.execute("CREATE EXTENSION IF NOT EXISTS vector")
-        cursor.execute(
-            f"""
-            CREATE TABLE IF NOT EXISTS document_chunks (
-                id BIGSERIAL PRIMARY KEY,
-                doc_id TEXT NOT NULL,
-                project_id TEXT NOT NULL,
-                source_path TEXT NOT NULL,
-                chunk_index INTEGER NOT NULL,
-                start_token INTEGER NOT NULL,
-                end_token INTEGER NOT NULL,
-                content TEXT NOT NULL,
-                content_hash TEXT NOT NULL,
-                embedding vector({EMBEDDING_DIMENSIONS}) NOT NULL,
-                created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-                UNIQUE (doc_id, chunk_index)
-            )
-            """
-        )
-        cursor.execute(
-            "CREATE INDEX IF NOT EXISTS document_chunks_project_idx "
-            "ON document_chunks (project_id)"
-        )
-        cursor.execute(
-            "CREATE INDEX IF NOT EXISTS document_chunks_doc_chunk_idx "
-            "ON document_chunks (doc_id, chunk_index)"
-        )
-        cursor.execute(
-            "CREATE INDEX IF NOT EXISTS document_chunks_embedding_idx "
-            "ON document_chunks USING hnsw (embedding vector_cosine_ops)"
-        )
-    conn.commit()
-
-
 def initialize_database(*, dsn: str | None = None) -> None:
-    """Create the vector schema during database setup, before ingestion begins."""
-    with _connect(dsn) as conn:
-        create_schema(conn)
+    """Apply the versioned schema migrations before document ingestion."""
+    from app.initializers.migrations import run_migrations
+
+    run_migrations(dsn=dsn)
 
 
 def chunks_from_manifest(manifest_path: str | Path) -> list[Chunk]:

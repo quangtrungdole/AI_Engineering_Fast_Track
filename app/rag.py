@@ -1,5 +1,7 @@
 """Project-scoped search and evidence-grounded RAG routes."""
-from fastapi import APIRouter, Header, HTTPException
+import uuid
+
+from fastapi import APIRouter, Depends, Header, HTTPException
 from pydantic import BaseModel, Field
 
 from app.schemas import RAGRequest, RAGResponse
@@ -7,6 +9,7 @@ from app.services.openai_service import ModelResponseError, ModelServiceError
 from app.services.rag_service import ProjectAccessDenied, answer_question
 from app.services.vector_store import SearchResult, search
 from app.services.llm import get_llm_service
+from app.services.auth import User, get_current_user, require_project_access
 
 router = APIRouter()
 
@@ -52,11 +55,17 @@ def search_documents(
 
 @router.post("/jira-agent", response_model=JiraAgentResponse)
 def call_jira_agent(
-    request: JiraAgentRequest, x_allowed_project: str | None = Header(default=None)
+    request: JiraAgentRequest,
+    x_allowed_project: str | None = Header(default=None),
+    user: User = Depends(get_current_user),
 ) -> JiraAgentResponse:
-    if not x_allowed_project:
+    project = x_allowed_project or user.allowed_project
+    if not project:
         raise HTTPException(status_code=403, detail="Training access denied")
-    result = get_llm_service().run_jira_agent(request.request, allowed_project=x_allowed_project)
+    require_project_access(user, project)
+    result = get_llm_service().run_jira_agent(
+        request.request, user=user, project=project, session_id=uuid.uuid4(),
+    )
     return JiraAgentResponse(
         answer=result.answer,
         refused=result.refused,
