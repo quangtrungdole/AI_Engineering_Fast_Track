@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Users · AI Assistant</title>
+    <link rel="stylesheet" href="/view/css/style.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+      <aside class="sidebar">
+        <a class="sidebar-logo" href="/view/chat.html" aria-label="AI Assistant home"
+          ><span class="bot-mark">✦</span></a
+        >
+        <nav class="sidebar-nav" aria-label="Main navigation">
+          <a href="/view/chat.html"><span aria-hidden="true">◉</span>Chat</a
+          ><a href="/view/reports.html"><span aria-hidden="true">▤</span>Reports</a
+          ><a class="active" aria-current="page" href="/view/users.html"
+            ><span aria-hidden="true">♙</span>Users</a
+          ><a href="/view/usage.html"><span aria-hidden="true">◷</span>Usage</a>
+        </nav>
+      </aside>
+      <div class="main-column">
+        <header class="page-header">
+          <div class="brand">
+            <div class="bot-mark">✦</div>
+            <h1>AI Assistant</h1>
+          </div>
+          <div class="header-auth">
+            <button class="quiet" onclick="logout()">Log out</button>
+          </div>
+        </header>
+        <main class="page-shell">
+          <h2>User management</h2>
+          <div class="page-actions">
+            <p id="notice" class="notice"></p>
+            <button
+              id="createUserButton"
+              class="primary"
+              onclick="openUserCreate()"
+            >
+              ＋ Create user
+            </button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Username</th>
+                  <th>Full name</th>
+                  <th>Project</th>
+                  <th>Role</th>
+                  <th>Active</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </main>
+        <dialog id="userDialog">
+          <form id="userForm">
+            <header>
+              <h2 id="userFormHeading">Create user</h2>
+              <button
+                type="button"
+                class="quiet"
+                onclick="userDialog.close()"
+                aria-label="Close"
+              >
+                ×
+              </button>
+            </header>
+            <input id="editUserId" type="hidden" /><label
+              >Username<input id="newuser" required /></label
+            ><label
+              >Full name<input
+                id="fullName"
+                autocomplete="name"
+                maxlength="200"
+                required /></label
+            ><label
+              >Project<select id="project">
+                <option>ALPHA</option>
+                <option>BETA</option>
+                <option>GAMMA</option>
+              </select></label
+            ><label
+              >Role<select id="role">
+                <option value="member">Member</option>
+                <option value="pm">Project manager</option>
+              </select></label
+            ><label id="passwordLabel"
+              >Password<input
+                id="newpass"
+                type="password"
+                minlength="12"
+                placeholder="At least 12 characters"
+            /></label>
+            <footer>
+              <button type="button" onclick="userDialog.close()">Cancel</button>
+              <button class="primary">Save user</button>
+            </footer>
+          </form>
+        </dialog>
+        <footer class="site-footer">
+          <span>© 2026 AI Assistant. All rights reserved.</span>
+          <nav aria-label="Footer navigation">
+            <a href="#privacy-policy">Privacy Policy</a
+            ><a href="#terms-of-service">Terms of Service</a
+            ><a href="#help">Help</a>
+          </nav>
+        </footer>
+      </div>
+    </div>
+    <script src="/view/javascripts/common.js"></script>
+    <script src="/view/javascripts/users.js"></script>
+  </body>
+</html>

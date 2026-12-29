@@ -4,7 +4,7 @@ import pytest
 from fastapi import HTTPException
 from pydantic import ValidationError
 
-from app.tools.jira_tools import JiraTools
+from app.mcp.tools.jira_tools import JiraTools
 from app.mock_jira import ISSUES
 
 
@@ -85,7 +85,7 @@ def test_tool_arguments_are_validated_before_access():
 
 
 def test_oversized_sprint_result_is_rejected_without_audit(monkeypatch):
-    from app.tools import jira_tools
+    from app.mcp.tools import jira_tools
 
     issue = dict(ISSUES[0])
     issue["project_id"] = "ALPHA"

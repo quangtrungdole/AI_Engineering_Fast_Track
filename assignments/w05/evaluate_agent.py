@@ -5,6 +5,7 @@ import argparse
 import csv
 from pathlib import Path
 import sys
+import uuid
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -12,6 +13,8 @@ sys.path.insert(0, str(ROOT))
 
 from app.mock_jira import PROJECTS
 from app.services.llm import get_llm_service
+from app.services.auth import User
+from app.services.vector_store import _connect
 
 CASES_PATH = ROOT / "data/evaluation/agent_cases.json"
 REPORT_PATH = Path(__file__).resolve().parent / "results/evaluation_report.json"
@@ -50,7 +53,20 @@ def evaluate() -> dict[str, Any]:
             error = "Skipped after the first model-provider failure"
         else:
             try:
-                result = service.run_jira_agent(case["request"], allowed_project=allowed_project)
+                with _connect() as conn:
+                    with conn.cursor() as cursor:
+                        cursor.execute(
+                            "SELECT id, username FROM app_users WHERE allowed_project = %s AND is_active = TRUE "
+                            "ORDER BY id LIMIT 1", (allowed_project,),
+                        )
+                        user_row = cursor.fetchone()
+                if user_row is None:
+                    raise RuntimeError("No seeded workflow user exists for the evaluation project")
+                user = User(id=user_row[0], username=user_row[1], allowed_project=allowed_project,
+                            is_admin=False)
+                result = service.run_jira_agent(
+                    case["request"], user=user, project=allowed_project, session_id=uuid.uuid4(),
+                )
             except Exception as exc:
                 result = None
                 error = f"{type(exc).__name__}: model request failed"

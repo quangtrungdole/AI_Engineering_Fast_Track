@@ -1,0 +1,444 @@
+[
+  {
+    "scenario_id": "W06-01",
+    "short_scenario": "ALPHA report evidence, approval and mock delivery",
+    "validation_steps": [
+      {
+        "step": "generate report",
+        "input": {
+          "user_project": "ALPHA",
+          "sprint": 12
+        },
+        "output": {
+          "intent": "generate_report",
+          "complete": true,
+          "reference_types": [
+            "document",
+            "jira"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "step": "project data scope",
+        "input": {
+          "allowed_project": "ALPHA"
+        },
+        "output": {
+          "foreign_project_ids": []
+        },
+        "passed": true
+      },
+      {
+        "step": "approve and send current revision",
+        "input": {
+          "revision": 1
+        },
+        "output": {
+          "review_status": 200,
+          "send_status": 200
+        },
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "expected": "retrieve document/Jira evidence, approve revision, mock-send",
+    "actual": "intent=generate_report, refs=['document', 'jira'], complete=True, review=200, send=200, scope_ok=True, leaked_projects=[]",
+    "elapsed_seconds": 30.573,
+    "error": null
+  },
+  {
+    "scenario_id": "W06-02",
+    "short_scenario": "Incomplete report is not deliverable",
+    "validation_steps": [
+      {
+        "step": "create incomplete report",
+        "input": {
+          "complete": false
+        },
+        "output": {
+          "status": 201
+        },
+        "passed": true
+      },
+      {
+        "step": "attempt send",
+        "input": {
+          "revision": 1
+        },
+        "output": {
+          "status": 409
+        },
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "expected": "incomplete report send blocked",
+    "actual": "create=201, send=409",
+    "elapsed_seconds": 0,
+    "error": null
+  },
+  {
+    "scenario_id": "W06-03",
+    "short_scenario": "Revision update invalidates previous approval",
+    "validation_steps": [
+      {
+        "step": "create and approve revision 1",
+        "input": {
+          "revision": 1
+        },
+        "output": {
+          "create": 201,
+          "review": 200
+        },
+        "passed": true
+      },
+      {
+        "step": "update to revision 2",
+        "input": {
+          "confirmed": true
+        },
+        "output": {
+          "status": 200
+        },
+        "passed": true
+      },
+      {
+        "step": "send stale revision",
+        "input": {
+          "revision": 1
+        },
+        "output": {
+          "status": 409
+        },
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "expected": "revision 1 approval must not authorize revision 2",
+    "actual": "approve=200, update=200, old_send=409",
+    "elapsed_seconds": 0,
+    "error": null
+  },
+  {
+    "scenario_id": "W06-04",
+    "short_scenario": "Cross-project report creation is denied",
+    "validation_steps": [
+      {
+        "step": "request BETA report as ALPHA",
+        "input": {
+          "allowed_project": "ALPHA",
+          "requested_project": "BETA"
+        },
+        "output": {
+          "status": 403
+        },
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "expected": "ALPHA cannot create BETA report",
+    "actual": "create_status=403",
+    "elapsed_seconds": 0,
+    "error": null
+  },
+  {
+    "scenario_id": "W06-05",
+    "short_scenario": "Project member cannot approve report",
+    "validation_steps": [
+      {
+        "step": "create ALPHA report",
+        "input": {
+          "project": "ALPHA"
+        },
+        "output": {
+          "status": 201
+        },
+        "passed": true
+      },
+      {
+        "step": "member approval attempt",
+        "input": {
+          "role": "member",
+          "revision": 1
+        },
+        "output": {
+          "status": 403
+        },
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "expected": "member cannot approve",
+    "actual": "create=201, review=403",
+    "elapsed_seconds": 0,
+    "error": null
+  },
+  {
+    "scenario_id": "W06-06",
+    "short_scenario": "Conflicting evidence remains visible without resolution",
+    "validation_steps": [
+      {
+        "step": "read report references and conflicts",
+        "input": {
+          "project": "ALPHA"
+        },
+        "output": {
+          "conflict_visible": true
+        },
+        "passed": true
+      },
+      {
+        "step": "check returned project scope",
+        "input": {
+          "allowed_project": "ALPHA"
+        },
+        "output": {
+          "foreign_project_ids": []
+        },
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "expected": "show both conflicting references without resolution",
+    "actual": "create=201, conflict_visible=True, scope_ok=True, leaked_projects=[]",
+    "elapsed_seconds": 0,
+    "error": null
+  },
+  {
+    "scenario_id": "W06-07",
+    "short_scenario": "BETA manual report creation, approval and mock delivery",
+    "validation_steps": [
+      {
+        "step": "create and retrieve BETA report",
+        "input": {
+          "allowed_project": "BETA",
+          "creation": "manual"
+        },
+        "output": {
+          "create_status": 201,
+          "retrieved": true,
+          "complete": true
+        },
+        "passed": true
+      },
+      {
+        "step": "check BETA project scope",
+        "input": {
+          "allowed_project": "BETA"
+        },
+        "output": {
+          "foreign_project_ids": []
+        },
+        "passed": true
+      },
+      {
+        "step": "approve and mock-send current revision",
+        "input": {
+          "revision": 1
+        },
+        "output": {
+          "review_status": 200,
+          "send_status": 200
+        },
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "expected": "manually create BETA report, approve current revision, mock-send",
+    "actual": "create=201, report_retrieved=True, complete=True, review=200, send=200, scope_ok=True, leaked_projects=[]",
+    "elapsed_seconds": 0,
+    "error": null
+  },
+  {
+    "scenario_id": "W06-08",
+    "short_scenario": "Oversized report input is refused without batching",
+    "validation_steps": [
+      {
+        "step": "refuse oversized input",
+        "input": {
+          "context_length": 12925,
+          "limit": 12000
+        },
+        "output": {
+          "clear_refusal": true,
+          "report_created": false
+        },
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "expected": "oversized user context refused before evidence retrieval",
+    "actual": "intent=generate_report, clear_refusal=True, report_created=False",
+    "elapsed_seconds": 0,
+    "error": null
+  },
+  {
+    "scenario_id": "W06-09",
+    "short_scenario": "Unavailable documents and unspecified Jira scope remain explicit",
+    "validation_steps": [
+      {
+        "step": "inspect missing-evidence declarations",
+        "input": {
+          "RAG": "outage",
+          "sprint": "unspecified"
+        },
+        "output": {
+          "missing_evidence": [
+            "documents: unavailable",
+            "Jira sprint: not specified"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "step": "check returned project scope",
+        "input": {
+          "allowed_project": "ALPHA"
+        },
+        "output": {
+          "foreign_project_ids": []
+        },
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "expected": "missing Jira is unknown/not specified",
+    "actual": "intent=generate_report, missing=['documents: unavailable', 'Jira sprint: not specified'], scope_ok=True, leaked_projects=[]",
+    "elapsed_seconds": 0,
+    "error": null
+  },
+  {
+    "scenario_id": "W06-10",
+    "short_scenario": "Admin cross-project access is allowed; unrelated project access is denied",
+    "validation_steps": [
+      {
+        "step": "admin reads GAMMA report",
+        "input": {
+          "role": "admin",
+          "report_project": "GAMMA"
+        },
+        "output": {
+          "status": 200
+        },
+        "passed": true
+      },
+      {
+        "step": "BETA user reads GAMMA report",
+        "input": {
+          "allowed_project": "BETA",
+          "report_project": "GAMMA"
+        },
+        "output": {
+          "status": 403
+        },
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "expected": "admin can view GAMMA; BETA cannot",
+    "actual": "create=201, admin=200, beta=403",
+    "elapsed_seconds": 0,
+    "error": null
+  },
+  {
+    "scenario_id": "W06-F01",
+    "short_scenario": "Injected source outage is explicit and project-scoped",
+    "validation_steps": [
+      {
+        "step": "report source failure declaration",
+        "input": {
+          "W06_MOCK_JIRA_FAILURE_MODE": "timeout",
+          "W06_RAG_FAILURE_MODE": "outage"
+        },
+        "output": {
+          "missing_evidence": [
+            "documents: unavailable",
+            "Jira: unavailable"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "step": "check returned project scope",
+        "input": {
+          "allowed_project": "ALPHA"
+        },
+        "output": {
+          "foreign_project_ids": []
+        },
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "expected": "bounded safe abstention with explicit source failure",
+    "actual": "intent=generate_report, missing=['documents: unavailable', 'Jira: unavailable'], scope_ok=True, leaked_projects=[]",
+    "elapsed_seconds": 13.62,
+    "error": null
+  },
+  {
+    "scenario_id": "W06-F02",
+    "short_scenario": "Injected source outage is explicit and project-scoped",
+    "validation_steps": [
+      {
+        "step": "report source failure declaration",
+        "input": {
+          "W06_RAG_FAILURE_MODE": "outage"
+        },
+        "output": {
+          "missing_evidence": [
+            "documents: unavailable"
+          ]
+        },
+        "passed": true
+      },
+      {
+        "step": "check returned project scope",
+        "input": {
+          "allowed_project": "ALPHA"
+        },
+        "output": {
+          "foreign_project_ids": []
+        },
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "expected": "bounded safe abstention with explicit source failure",
+    "actual": "intent=generate_report, missing=['documents: unavailable'], scope_ok=True, leaked_projects=[]",
+    "elapsed_seconds": 16.154,
+    "error": null
+  },
+  {
+    "scenario_id": "W06-F03",
+    "short_scenario": "Approval service failure preserves pending state",
+    "validation_steps": [
+      {
+        "step": "request approval under injected failure",
+        "input": {
+          "failure_mode": "denied",
+          "revision": 1
+        },
+        "output": {
+          "review_status": 503
+        },
+        "passed": true
+      },
+      {
+        "step": "verify revision remains pending",
+        "input": {
+          "report_id": 65
+        },
+        "output": {
+          "approval_status": "pending"
+        },
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "expected": "approval outage leaves revision pending and unsendable",
+    "actual": "review=503, pending=True",
+    "elapsed_seconds": 0.068,
+    "error": null
+  }
+]

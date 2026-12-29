@@ -1,6 +1,7 @@
 """Evidence-grounded, project-authorized retrieval-augmented answers."""
 
 from pathlib import Path
+import os
 
 from app.schemas import Citation, GroundedAnswer, RAGRequest, RAGResponse
 from app.services.llm import get_llm_service
@@ -17,6 +18,8 @@ class ProjectAccessDenied(Exception):
 def answer_question(request: RAGRequest, allowed_project: str | None) -> RAGResponse:
     if allowed_project != request.project_id.upper():
         raise ProjectAccessDenied("Training access denied")
+    if os.getenv("W06_RAG_FAILURE_MODE") == "outage":
+        raise ConnectionError("Injected RAG outage")
 
     results = [
         result

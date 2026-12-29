@@ -1,0 +1,1 @@
+"""Application database and demo-data initialization."""

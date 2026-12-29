@@ -59,7 +59,7 @@ docker compose up -d db
 Initialize the schema and ingest the 15 fixture documents:
 
 ```bash
-python assignments/w03/ingest_documents.py
+python -m app.initializers.setup_rag
 ```
 
 ## Main API
@@ -144,12 +144,26 @@ price. Only `get_project_info`, `get_sprint_issues`, and `get_issue_details`
 are available. This fixture authorization header is a training control, not
 production authentication.
 
+### Report workflow
+
+Copy `.env.example` to `.env`, configure `DATABASE_URL`, `OPENAI_API_KEY`, and a strong `AUTH_TOKEN_SECRET`, then start PostgreSQL, apply migrations, initialize RAG data, and bootstrap workflow users:
+
+```bash
+docker compose up -d db
+.venv/bin/python -m app.initializers.setup_rag
+.venv/bin/python -m app.initializers.setup_workflow
+.venv/bin/uvicorn app.main:app --reload --port 8000
+```
+
+The chat is the main page at `/` (also `/view/chat.html`); report, user-management, and usage interfaces are at `/view/reports.html`, `/view/users.html`, and `/view/usage.html`. `/ui/...` remains a compatibility alias. Login persists across navigation and logout is available in the UI. `POST /auth/token` issues a one-hour bearer token. The seeded `ALPHA`, `BETA`, and `GAMMA` users each have one project; `admin` has full access. Their initial password is `123456789x@X`; change it before shared use. Chat displays the allowed project and supports ordinary conversation, project-scoped document/Jira questions, synchronous report generation, and sending a current approved report to the mock destination. The `Assistant Agent` is implemented in `OpenAIService`, uses bounded function calling (maximum 20 orchestration turns), and reports the selected model in chat-turn and usage records. Each request includes up to eight prior turns from the same active session as untrusted background; the current message remains the primary request. Jira questions may retrieve an individual issue's details through a project-authorized MCP tool. Report requests above 12,000 characters are refused before evidence retrieval with no batching; if retrieved evidence exceeds the 60,000-character payload cap, the assistant offers session-bound evidence compression or stopping, and only creates a report if compression brings the payload under the cap. Report generation uses authorized RAG/Jira evidence through MCP and the LLM to draft required weekly sections; the chat returns the report link and references. Unsupported system actions are identified clearly. Each user has one active chat session, limited to 100 turns; the UI notifies the user when the limit is reached.
+
 ### Resource map
 - `data/documents/`: 15 synthetic documents plus manifest (5 requirements, 5 technical, 5 PM)
 - `data/jira/issues.json`: 30 sample issue records for Projects ALPHA/BETA/GAMMA
 - `data/evaluation/`: 20 labeled issue cases, 20 retrieval queries, 30 RAG cases, 20 agent scenarios, 10 security cases
 - `app/mock_jira.py`: working read-only mock Jira API for W5 onward
-- `app/tools/jira_tools.py`: typed, project-authorized read-only Jira tools and local overdue/blocker calculations
+- `app/mcp/tools/jira_tools.py`: typed, project-authorized read-only Jira tools and local overdue/blocker calculations
+- `app/mcp/server.py`: MCP server for authorized W06 evidence capabilities
 - `app/prompts/jira_agent.md`: evidence-grounded instructions for the Jira agent
 - `app/rag.py`: RAG routes and the project-authorized `/jira-agent` API
 - `assignments/w05/`: 20-case agent runner, evaluator with JSON/CSV reports, and usage instructions
@@ -161,7 +175,7 @@ production authentication.
 
 ## Safety and limitations
 - **TRAINING FIXTURES ONLY.** Do not copy real customer data into model APIs without written approval.
-- Mock authorization via `X-Allowed-Project` is **not suitable for production**. Replace with identity, authentication and server-side authorization in W7.
+- Legacy search, RAG, and Jira routes still use their training `X-Allowed-Project` control; W06 workflow routes use bearer authentication and server-side project authorization.
 - The W5 agent uses synthetic Jira records only, has no write tools, and refuses cross-project requests before tool execution; its local project authorization is a training control, not production authentication.
 - Jira-agent API responses include input/output token counts and estimated model price; orchestration and tool handoffs are logged to `logs/agent_log.txt` with the agent name prefix.
 - LLM responses are nondeterministic; test using consistent model configuration, recorded prompt versions and human-reviewed evaluations.

@@ -137,19 +137,10 @@ def test_upsert_reembeds_chunk_when_content_hash_changes():
     ).hexdigest()
 
 
-def test_initialize_database_creates_schema_once_before_ingestion():
-    cursor = Cursor()
-    connection = Connection(cursor)
-    with patch.object(vector_store, "_connect", return_value=connection):
-        vector_store.initialize_database()
-    statements = [sql for sql, _ in cursor.calls]
-    assert any("CREATE TABLE IF NOT EXISTS document_chunks" in sql for sql in statements)
-    assert any(
-        "CREATE INDEX IF NOT EXISTS document_chunks_doc_chunk_idx" in sql
-        and "ON document_chunks (doc_id, chunk_index)" in sql
-        for sql in statements
-    )
-    assert not any("INSERT INTO document_chunks" in sql for sql in statements)
+def test_initialize_database_delegates_schema_setup_to_migrations():
+    with patch("app.initializers.migrations.run_migrations") as run:
+        vector_store.initialize_database(dsn="postgresql://test")
+    run.assert_called_once_with(dsn="postgresql://test")
 
 
 def test_delete_document_removes_only_its_chunks():

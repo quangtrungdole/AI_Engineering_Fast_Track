@@ -6,7 +6,7 @@ import logging
 from pathlib import Path
 
 
-AGENT_LOG_PATH = Path(__file__).parent.parent / "logs" / "agent_log.txt"
+AGENT_LOG_PATH = Path(__file__).parent.parent / "logs" / "log.txt"
 
 
 def get_agent_logger(agent_name: str) -> logging.Logger:
@@ -26,3 +26,10 @@ def get_agent_logger(agent_name: str) -> logging.Logger:
         logger.addHandler(handler)
     logger.setLevel(logging.INFO)
     return logger
+
+
+def log_workflow_step(step: str, *, user_id: int, session_id: object, outcome: str = "started") -> None:
+    """Log workflow milestones without recording user content or credentials."""
+    get_agent_logger("Assistant Agent").info(
+        "step=%s outcome=%s user_id=%s session_id=%s", step, outcome, user_id, session_id
+    )

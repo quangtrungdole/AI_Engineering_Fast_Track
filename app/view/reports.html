@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Reports · AI Assistant</title>
+    <link rel="stylesheet" href="/view/css/style.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+      <aside class="sidebar">
+        <a class="sidebar-logo" href="/view/chat.html" aria-label="AI Assistant home"
+          ><span class="bot-mark">✦</span></a
+        >
+        <nav class="sidebar-nav" aria-label="Main navigation">
+          <a href="/view/chat.html"><span aria-hidden="true">◉</span>Chat</a
+          ><a class="active" aria-current="page" href="/view/reports.html"
+            ><span aria-hidden="true">▤</span>Reports</a
+          ><a href="/view/users.html"><span aria-hidden="true">♙</span>Users</a
+          ><a href="/view/usage.html"><span aria-hidden="true">◷</span>Usage</a>
+        </nav>
+      </aside>
+      <div class="main-column">
+        <header class="page-header">
+          <div class="brand">
+            <div class="bot-mark">✦</div>
+            <h1>AI Assistant</h1>
+          </div>
+          <div class="header-auth">
+            <button class="quiet" onclick="logout()">Log out</button>
+          </div>
+        </header>
+        <main class="page-shell">
+          <h2>Reports</h2>
+          <div class="page-actions">
+            <p id="notice" class="notice"></p>
+            <button class="primary" onclick="openCreate()">
+              ＋ Create report
+            </button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Report ID</th>
+                  <th>Project</th>
+                  <th>Title</th>
+                  <th>Revision</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </main>
+        <dialog id="createDialog">
+          <form id="createForm">
+            <header>
+              <h2 id="formHeading">Create report</h2>
+              <button
+                type="button"
+                class="quiet"
+                onclick="createDialog.close()"
+                aria-label="Close"
+              >
+                ×
+              </button>
+            </header>
+            <input id="reportId" type="hidden" /><label
+              >Project<input id="project" required /></label
+            ><label>Title<input id="title" required /></label
+            ><label
+              >Report content<textarea id="content" required rows="12">
+{}</textarea></label
+            ><label class="check"
+              ><input id="complete" type="checkbox" /> Evidence complete</label
+            >
+            <footer>
+              <button type="button" onclick="createDialog.close()">
+                Cancel
+              </button>
+              <button class="primary">Save report</button>
+            </footer>
+          </form>
+        </dialog>
+        <dialog id="viewDialog">
+          <header>
+            <h2 id="viewHeading">Report details</h2>
+            <button
+              type="button"
+              class="quiet"
+              onclick="viewDialog.close()"
+              aria-label="Close"
+            >
+              ×
+            </button>
+          </header>
+          <p class="report-identifiers">
+            <span>Report ID: <span id="viewReportId"></span></span>
+            <button
+              id="copyReportId"
+              class="icon-button"
+              type="button"
+              aria-label="Copy report ID"
+              title="Copy report ID"
+            >
+              ⧉
+            </button>
+          </p>
+          <p id="viewProjectId" class="notice"></p>
+          <section id="details" class="report-detail"></section>
+          <div id="viewReviewActions" class="report-review-actions"></div>
+        </dialog>
+        <footer class="site-footer">
+          <span>© 2026 AI Assistant. All rights reserved.</span>
+          <nav aria-label="Footer navigation">
+            <a href="#privacy-policy">Privacy Policy</a
+            ><a href="#terms-of-service">Terms of Service</a
+            ><a href="#help">Help</a>
+          </nav>
+        </footer>
+      </div>
+    </div>
+    <script src="/view/javascripts/common.js"></script>
+    <script src="/view/javascripts/reports.js?v=3"></script>
+  </body>
+</html>
