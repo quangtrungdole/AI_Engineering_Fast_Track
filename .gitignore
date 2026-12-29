@@ -9,3 +9,5 @@ __pycache__/
 .aws/
 .agents/
 logs/
+model_bundle/*
+!model_bundle/.gitkeep

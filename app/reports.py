@@ -3,7 +3,7 @@
 import uuid
 from typing import Any
 
-from fastapi import APIRouter, Depends, Header, Query
+from fastapi import APIRouter, Depends, Header, Query, Response
 from pydantic import BaseModel, Field
 
 from app.services.auth import User, get_current_user
@@ -56,8 +56,10 @@ def create_report(request: ReportInput, user: User = Depends(get_current_user),
 
 
 @router.get("/{report_id}")
-def get_report(report_id: int, user: User = Depends(get_current_user),
+def get_report(report_id: int, response: Response,
+               user: User = Depends(get_current_user),
                session_id: uuid.UUID | None = Header(default=None, alias="X-Session-ID")) -> dict[str, Any]:
+    response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate"
     return report_service.get_report(user, report_id, session_id=session_id or uuid.uuid4())
 
 

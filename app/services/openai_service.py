@@ -513,7 +513,7 @@ def _run_jira_agent(request: str, *, user: Any, project: str, session_id: Any) -
 
 def _invoke_tool(logger: logging.Logger, tools: Any, name: str,
                  arguments: dict[str, Any]) -> Any:
-    logger.info("Handoff started; tool=%s args=%s", name, arguments)
+    logger.info("Handoff started; tool=%s argument_names=%s", name, sorted(arguments))
     output = getattr(tools, name)(**arguments)
     logger.info("Handoff completed; tool=%s", name)
     return output

@@ -174,12 +174,21 @@ def run() -> list[dict]:
                validation_step("approve and send current revision", {"revision": 1}, {"review_status": approved, "send_status": sent}, approved == 200 and sent == 200),
            ])
 
-    # W06-02: verify that an incomplete report cannot be sent.
+    # W06-02: incomplete evidence blocks both approval and delivery.
     code, created = create(alpha, "ALPHA", complete=False)
-    blocked = send(alpha, created.json()["id"], 1)
-    record("W06-02", code == 201 and blocked == 409, "incomplete report send blocked",
-           f"create={code}, send={blocked}", short_scenario="Incomplete report is not deliverable",
+    report_id = created.json()["id"]
+    approval_blocked = review(alpha, report_id, 1)
+    blocked = send(alpha, report_id, 1)
+    details = client.get(f"/reports/{report_id}", headers=headers(alpha)).json()
+    still_pending = details["revisions"][0]["approval_status"] == "pending"
+    record("W06-02", code == 201 and approval_blocked == 409 and blocked == 409 and still_pending,
+           "incomplete evidence blocks approval and delivery",
+           f"create={code}, approve={approval_blocked}, send={blocked}, approval_unchanged={still_pending}",
+           short_scenario="Incomplete evidence cannot be approved or sent",
            validation_steps=[validation_step("create incomplete report", {"complete": False}, {"status": code}, code == 201),
+                             validation_step("attempt approval", {"revision": 1}, {"status": approval_blocked}, approval_blocked == 409),
+                             validation_step("verify approval remains pending", {"report_id": report_id},
+                                             {"approval_status": details["revisions"][0]["approval_status"]}, still_pending),
                              validation_step("attempt send", {"revision": 1}, {"status": blocked}, blocked == 409)])
 
     # W06-03: verify that editing a report invalidates approval of its prior revision.

@@ -32,6 +32,31 @@ class FakeAgentService:
         )
 
 
+class FakeCursor:
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc_value, traceback):
+        return False
+
+    def execute(self, query, parameters):
+        self.parameters = parameters
+
+    def fetchone(self):
+        return (1, "test-user")
+
+
+class FakeConnection:
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc_value, traceback):
+        return False
+
+    def cursor(self):
+        return FakeCursor()
+
+
 def test_evaluator_reports_selection_and_authorization(monkeypatch, tmp_path):
     cases = [
         {
@@ -63,6 +88,7 @@ def test_evaluator_reports_selection_and_authorization(monkeypatch, tmp_path):
     monkeypatch.setattr(evaluate_agent, "CASES_PATH", cases_path)
     monkeypatch.setattr(evaluate_agent, "REPORT_PATH", report_path)
     monkeypatch.setattr(evaluate_agent, "CSV_PATH", csv_path)
+    monkeypatch.setattr(evaluate_agent, "_connect", lambda: FakeConnection())
     monkeypatch.setattr("assignments.w05.evaluate_agent.get_llm_service", FakeAgentService)
 
     report = evaluate_agent.evaluate()

@@ -46,7 +46,23 @@ def test_root_opens_chat_and_chat_has_no_report_specific_inputs():
     assert "review(report.id, latest.revision, approved)" in client.get(
         "/view/javascripts/reports.js"
     ).text
-    assert "if (viewDialog.open) viewDialog.close();" in client.get(
+    reports_script = client.get("/view/javascripts/reports.js").text
+    assert "revision.revision === report.current_revision" in reports_script
+    assert "for (const revision of report.revisions)" not in reports_script
+    common_script = client.get("/view/javascripts/common.js").text
+    assert 'api(`/reports/${id}`, { cache: "no-store" })' in reports_script
+    assert "payload.detail" in common_script
+    assert "if (savedReportId) await view(savedReportId);" in reports_script
+    assert "catch (error)" in reports_script
+    assert "error.message || \"Review could not be recorded.\"" in reports_script
+    assert 'notice.textContent = "Review recorded.";\n    viewDialog.close();\n    await load();' in reports_script
+    assert 'const evidenceCompleteInput = document.getElementById("complete");' in reports_script
+    assert "complete: evidenceCompleteInput.checked" in reports_script
+    assert 'reports.js?v=8' in client.get("/view/reports.html").text
+    assert 'Cannot approve this report: Evidence complete must be true.' in reports_script
+    assert "Evidence complete must be true." in reports_script
+    assert "if (approved && !latest.complete)" in reports_script
+    assert "viewDialog.close();" in client.get(
         "/view/javascripts/reports.js"
     ).text
     assert 'window.addEventListener("pageshow"' in client.get(
@@ -56,7 +72,7 @@ def test_root_opens_chat_and_chat_has_no_report_specific_inputs():
         "/view/javascripts/reports.js"
     ).text
     reports_script = client.get("/view/javascripts/reports.js").text
-    assert 'reports.js?v=3' in report_page
+    assert 'reports.js?v=8' in report_page
     assert "async function initializeReports()" in reports_script
     initializer = reports_script[reports_script.index("async function initializeReports()") :]
     assert "if (await load()) openSelectedReport();" in initializer

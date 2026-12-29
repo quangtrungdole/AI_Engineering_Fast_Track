@@ -13,14 +13,23 @@ This kit provides **real synthetic fixtures and reusable local tools**; it inten
 7. Example read-only call: `curl -H 'X-Allowed-Project: ALPHA' http://127.0.0.1:8001/projects/ALPHA/sprints/12/issues`.
 8. For W3, run `docker compose up -d db` and use pgvector. Your implementation should add the ingestion pipeline.
 
-To run all tests in the `tests/` folder:
+Choose which test suite to run with `unit`, `integration`, or `all`:
 
 ```bash
-./scripts/run_tests.sh
+./scripts/run_tests.sh unit
+./scripts/run_tests.sh integration
+./scripts/run_tests.sh all
 ```
 
+Integration tests require the PostgreSQL/pgvector database and sentence-transformer
+model; start the database with `docker compose up -d --wait db` first. The
+`integration` and `all` modes enable the integration-test gate automatically.
+Integration tests live in `tests/integration_tests/`, use real database and
+embedding/retrieval operations, and mock LLM generation for deterministic API
+coverage. See [`assignments/w07/README.md`](assignments/w07/README.md) for the
+isolated test-schema setup and live security-evaluation instructions.
 The script uses `.venv/bin/python` when available. Additional pytest arguments
-can be passed through, for example `./scripts/run_tests.sh -x`.
+can be passed after the mode, for example `./scripts/run_tests.sh unit -x`.
 
 ## OpenAI service helpers
 

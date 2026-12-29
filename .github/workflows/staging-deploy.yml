@@ -1,0 +1,106 @@
+name: Staging Deployment
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-and-stage:
+    runs-on: [self-hosted, linux]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Load and validate runner environment
+        shell: bash
+        run: |
+          set +x
+          env_file="${ENV_FILE:-$RUNNER_WORKSPACE/.runner-secrets/workflow.env}"
+          if [[ ! -f "$env_file" || ! -r "$env_file" ]]; then
+            printf 'Required runner environment file is missing or unreadable: %s\n' "$env_file" >&2
+            exit 1
+          fi
+          set -a
+          source "$env_file"
+          set +a
+          required=(OPENAI_API_KEY AUTH_TOKEN_SECRET DATABASE_URL SAFE_EVAL_ALLOWED_PROJECT SAFE_EVAL_USERNAME SAFE_EVAL_PASSWORD)
+          missing=()
+          for name in "${required[@]}"; do
+            if [[ -z "${!name:-}" ]]; then
+              missing+=("$name")
+            else
+              value="${!name}"
+              printf '::add-mask::%s\n' "$value"
+              printf '%s=%s\n' "$name" "$value" >> "$GITHUB_ENV"
+            fi
+          done
+          if (( ${#missing[@]} )); then
+            printf 'Missing required environment variable(s): %s\n' "${missing[*]}" >&2
+            exit 1
+          fi
+          printf 'Required runner environment variables are available. Values were not displayed.\n'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install application and analysis dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt ruff mypy bandit
+      - name: Lint and static analysis
+        run: |
+          ruff check app tests scripts
+          mypy app --ignore-missing-imports --follow-imports=skip
+          bandit -q -r app -ll
+      - name: Unit tests
+        env:
+          AUTH_TOKEN_SECRET: ci-only-not-a-production-secret
+          OPENAI_API_KEY: ci-placeholder-not-for-production
+        run: pytest -q tests --ignore=tests/integration_tests
+      - name: Start PostgreSQL and pgvector
+        run: docker compose up -d --wait db
+      - name: Integration tests
+        env:
+          DATABASE_URL: postgresql://training:training@localhost:5432/aibootcamp
+          AUTH_TOKEN_SECRET: ci-only-not-a-production-secret
+          OPENAI_API_KEY: ci-placeholder-not-for-production
+          SAFE_EVAL_RUN_INTEGRATION: "1"
+        run: ./scripts/run_tests.sh integration
+      - name: Safety evaluation
+        id: safety_evaluation
+        continue-on-error: true
+        env:
+          DATABASE_URL: postgresql://training:training@localhost:5432/aibootcamp
+          SAFE_EVAL_API_BASE_URL: http://127.0.0.1:8001
+        run: |
+          python -m app.initializers.setup_rag
+          python -m app.initializers.setup_workflow
+          python -m uvicorn app.main:app --host 127.0.0.1 --port 8001 >/tmp/safe-eval-api.log 2>&1 &
+          echo $! >/tmp/safe-eval-api.pid
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent "$SAFE_EVAL_API_BASE_URL/openapi.json" >/dev/null; then break; fi
+            sleep 2
+          done
+          curl --fail --silent "$SAFE_EVAL_API_BASE_URL/openapi.json" >/dev/null
+          python scripts/run_security_scenarios.py --no-report --base-url "$SAFE_EVAL_API_BASE_URL"
+      - name: Stop safety evaluation API
+        if: always()
+        run: if test -f /tmp/safe-eval-api.pid; then kill "$(cat /tmp/safe-eval-api.pid)" || true; fi
+      - name: Build FastAPI image
+        run: docker compose build app
+      - name: Deploy local staging
+        run: |
+          docker compose up -d app
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8001/openapi.json >/dev/null; then break; fi
+            sleep 2
+          done
+          curl --fail --silent http://127.0.0.1:8001/openapi.json >/dev/null
+      - name: Verify staging API and real model connectivity
+        run: |
+          curl --fail --silent http://127.0.0.1:8001/docs >/dev/null
+          python scripts/run_security_scenarios.py --base-url http://127.0.0.1:8001 --llm-smoke
+      - name: Stop local staging
+        if: always()
+        run: docker compose down
