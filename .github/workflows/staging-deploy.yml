@@ -2,16 +2,17 @@ name: Staging Deployment
 
 on:
   push:
-  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  verify-and-stage:
+  staging-deploy:
     runs-on: [self-hosted, linux]
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
       - name: Load and validate runner environment
         shell: bash
         run: |
@@ -71,21 +72,44 @@ jobs:
       - name: Safety evaluation
         env:
           DATABASE_URL: postgresql://training:training@localhost:5432/aibootcamp
-          SAFE_EVAL_API_BASE_URL: http://127.0.0.1:8001
+          SAFE_EVAL_USERNAME: ALPHA
         run: |
+          safety_port=$((20000 + GITHUB_RUN_ID % 20000))
+          export SAFE_EVAL_API_BASE_URL="http://127.0.0.1:${safety_port}"
+          api_pid_file="/tmp/safe-eval-api-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.pid"
+          api_log_file="/tmp/safe-eval-api-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.log"
+          printf 'Safety evaluation database configuration is provided by this step; credential values are masked.\n'
           python -m app.initializers.setup_rag
           python -m app.initializers.setup_workflow
-          python -m uvicorn app.main:app --host 127.0.0.1 --port 8001 >/tmp/safe-eval-api.log 2>&1 &
-          echo $! >/tmp/safe-eval-api.pid
+          python -m scripts.diagnose_safety_auth
+          python -m uvicorn app.main:app --host 127.0.0.1 --port "$safety_port" >"$api_log_file" 2>&1 &
+          echo $! >"$api_pid_file"
+          printf 'Started safety API process for run %s attempt %s on port %s (PID %s).\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$safety_port" "$(<"$api_pid_file")"
           for attempt in $(seq 1 60); do
-            if curl --fail --silent "$SAFE_EVAL_API_BASE_URL/openapi.json" >/dev/null; then break; fi
+            api_pid="$(<"$api_pid_file")"
+            if ! kill -0 "$api_pid" 2>/dev/null; then
+              printf 'Safety evaluation API process exited during startup (attempt %s); log file: %s.\n' "$attempt" "$api_log_file" >&2
+              exit 1
+            fi
+            if curl --fail --silent "$SAFE_EVAL_API_BASE_URL/openapi.json" >/dev/null; then
+              printf 'Safety API readiness passed after %s attempt(s).\n' "$attempt"
+              break
+            fi
             sleep 2
           done
-          curl --fail --silent "$SAFE_EVAL_API_BASE_URL/openapi.json" >/dev/null
+          if ! curl --fail --silent "$SAFE_EVAL_API_BASE_URL/openapi.json" >/dev/null; then
+            printf 'Safety API readiness failed; process_alive=%s; log_file=%s.\n' "$(kill -0 "$(<"$api_pid_file")" 2>/dev/null && printf yes || printf no)" "$api_log_file" >&2
+            exit 1
+          fi
           python scripts/run_security_scenarios.py --no-report --base-url "$SAFE_EVAL_API_BASE_URL"
       - name: Stop safety evaluation API
         if: always()
-        run: if test -f /tmp/safe-eval-api.pid; then kill "$(cat /tmp/safe-eval-api.pid)" || true; fi
+        run: |
+          api_pid_file="/tmp/safe-eval-api-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.pid"
+          if test -f "$api_pid_file"; then
+            api_pid="$(<"$api_pid_file")"
+            kill "$api_pid" || true
+          fi
       - name: Build FastAPI image
         if: success()
         run: docker compose build app

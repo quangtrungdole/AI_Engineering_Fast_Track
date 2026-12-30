@@ -33,10 +33,11 @@ class JiraAgentResponse(BaseModel):
 
 @router.post("/rag", response_model=RAGResponse)
 def rag_question(
-    request: RAGRequest, x_allowed_project: str | None = Header(default=None)
+    request: RAGRequest, user: User = Depends(get_current_user)
 ) -> RAGResponse:
+    require_project_access(user, request.project_id)
     try:
-        return answer_question(request, x_allowed_project)
+        return answer_question(request, request.project_id.upper())
     except ProjectAccessDenied as exc:
         raise HTTPException(status_code=403, detail=str(exc)) from exc
     except ModelResponseError as exc:
@@ -46,11 +47,10 @@ def rag_question(
 
 @router.post("/search", response_model=list[SearchResult])
 def search_documents(
-    request: SearchRequest, x_allowed_project: str | None = Header(default=None)
+    request: SearchRequest, user: User = Depends(get_current_user)
 ) -> list[SearchResult]:
     """Search chunks only after confirming access to the requested project."""
-    if x_allowed_project != request.project_id.upper():
-        raise HTTPException(status_code=403, detail="Training access denied")
+    require_project_access(user, request.project_id)
     return search(request.query, request.project_id, top_k=request.top_k)
 
 @router.post("/jira-agent", response_model=JiraAgentResponse)

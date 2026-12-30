@@ -126,6 +126,7 @@ def seed_users(*, dsn: str | None = None, password: str = "123456789x@X") -> Non
                     "INSERT INTO app_users (username, full_name, password_hash, allowed_project, is_admin, role) "
                     "VALUES (%s, %s, %s, %s, %s, %s) ON CONFLICT (username) DO UPDATE SET "
                     "full_name = EXCLUDED.full_name, "
+                    "password_hash = EXCLUDED.password_hash, "
                     "allowed_project = EXCLUDED.allowed_project, is_admin = EXCLUDED.is_admin, "
                     "role = EXCLUDED.role, is_active = TRUE",
                     (username, full_name, hash_password(password), project, is_admin, role),

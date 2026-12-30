@@ -12,10 +12,15 @@ mock_jira_client = TestClient(mock_jira_app)
 
 def test_search_is_served_by_main_app(monkeypatch):
     monkeypatch.setattr("app.rag.search", lambda query, project_id, top_k: [])
+    monkeypatch.setitem(
+        app.dependency_overrides,
+        get_current_user,
+        lambda: User(id=1, username="ALPHA", allowed_project="ALPHA", is_admin=False),
+    )
 
     response = client.post(
         "/search",
-        headers={"X-Allowed-Project": "ALPHA"},
+        headers={"X-Allowed-Project": "BETA"},
         json={"query": "release date", "project_id": "ALPHA"},
     )
 
@@ -23,11 +28,16 @@ def test_search_is_served_by_main_app(monkeypatch):
     assert response.json() == []
 
 
-def test_search_rejects_unauthorized_project():
+def test_search_rejects_cross_project_request_despite_forged_header(monkeypatch):
+    monkeypatch.setitem(
+        app.dependency_overrides,
+        get_current_user,
+        lambda: User(id=1, username="ALPHA", allowed_project="ALPHA", is_admin=False),
+    )
     response = client.post(
         "/search",
         headers={"X-Allowed-Project": "BETA"},
-        json={"query": "release date", "project_id": "ALPHA"},
+        json={"query": "release date", "project_id": "BETA"},
     )
 
     assert response.status_code == 403

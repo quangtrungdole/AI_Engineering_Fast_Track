@@ -31,6 +31,12 @@ database setup and live security-evaluation instructions. Running the GitHub
 Actions workflow requires a configured self-hosted runner and persistent Python
 environment; follow [`docs/self-hosted-runner.md`](docs/self-hosted-runner.md)
 before triggering it.
+Pull requests targeting `main` run `.github/workflows/pr-validation.yml` in order:
+lint/static analysis, unit tests, and PostgreSQL/pgvector integration tests (no
+Safety evaluation). To make these checks block merging, configure the repository's
+`main` branch protection/ruleset to require the **Pull Request Validation / validate**
+status check. Staging deployment is a separate manual workflow where the operator
+selects the branch to deploy.
 The script uses `.venv/bin/python` when available. Additional pytest arguments
 can be passed after the mode, for example `./scripts/run_tests.sh unit -x`.
 

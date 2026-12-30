@@ -1,0 +1,40 @@
+name: Pull Request Validation
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install application and analysis dependencies
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+          python -m pip install -r requirements.txt ruff mypy bandit
+      - name: Lint and static analysis
+        run: ./scripts/run_lint.sh
+      - name: Unit tests
+        env:
+          AUTH_TOKEN_SECRET: ci-only-not-a-production-secret
+          OPENAI_API_KEY: ci-placeholder-not-for-production
+        run: ./scripts/run_tests.sh unit
+      - name: Start PostgreSQL and pgvector
+        env:
+          AUTH_TOKEN_SECRET: ci-only-not-a-production-secret
+          OPENAI_API_KEY: ci-placeholder-not-for-production
+        run: docker compose up -d --wait db
+      - name: Integration tests
+        env:
+          DATABASE_URL: postgresql://training:training@localhost:5432/aibootcamp
+          AUTH_TOKEN_SECRET: ci-only-not-a-production-secret
+          OPENAI_API_KEY: ci-placeholder-not-for-production
+        run: ./scripts/run_tests.sh integration

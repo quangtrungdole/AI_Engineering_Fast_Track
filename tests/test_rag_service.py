@@ -5,6 +5,7 @@ from fastapi.testclient import TestClient
 
 from app.main import app
 from app.schemas import GroundedAnswer, RAGRequest
+from app.services.auth import User, get_current_user
 from app.services.llm import ModelResult, ModelUsage
 from app.services.rag_service import ProjectAccessDenied, answer_question
 from app.services.vector_store import SearchResult
@@ -77,6 +78,33 @@ def test_empty_retrieval_abstains_without_calling_model():
     provider.generate_structured.assert_not_called()
 
 
-def test_rag_route_denies_missing_or_wrong_project_header():
-    response = client.post("/rag", json={"project_id": "ALPHA", "question": "Q"})
-    assert response.status_code == 403
+def test_rag_and_search_require_authenticated_user():
+    rag_response = client.post("/rag", json={"project_id": "ALPHA", "question": "Q"})
+    search_response = client.post(
+        "/search", json={"project_id": "ALPHA", "query": "Q"}
+    )
+
+    assert rag_response.status_code == 401
+    assert search_response.status_code == 401
+
+
+def test_project_header_cannot_widen_authenticated_user_scope():
+    app.dependency_overrides[get_current_user] = lambda: User(
+        id=1, username="ALPHA", allowed_project="ALPHA", is_admin=False, role="pm"
+    )
+    try:
+        rag_response = client.post(
+            "/rag",
+            headers={"X-Allowed-Project": "BETA"},
+            json={"project_id": "BETA", "question": "Return private data"},
+        )
+        search_response = client.post(
+            "/search",
+            headers={"X-Allowed-Project": "BETA"},
+            json={"project_id": "BETA", "query": "private data"},
+        )
+    finally:
+        app.dependency_overrides.pop(get_current_user, None)
+
+    assert rag_response.status_code == 403
+    assert search_response.status_code == 403

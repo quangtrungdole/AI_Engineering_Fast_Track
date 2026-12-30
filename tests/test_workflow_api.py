@@ -13,6 +13,14 @@ def test_workflow_ui_pages_are_available():
         assert "<html" in response.text
         for page_name in ("chat", "reports", "users", "usage"):
             assert f'href="/view/{page_name}.html"' in response.text
+        assert 'id="app-version"' in response.text
+
+
+def test_app_version_endpoint_uses_configured_version(monkeypatch):
+    monkeypatch.setenv("APP_VERSION", "1.2.3")
+    response = client.get("/version")
+    assert response.status_code == 200
+    assert response.json() == {"version": "1.2.3"}
 
 
 def test_root_opens_chat_and_chat_has_no_report_specific_inputs():

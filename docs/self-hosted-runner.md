@@ -13,7 +13,7 @@ cd ~/actions-runner
 ./run.sh
 ```
 
-Confirm it appears **Online** under **Settings → Actions → Runners** before triggering **GitHub → Actions → Staging Deployment → Run workflow** or pushing a commit. If it is installed as a service, ensure that service is running instead; do not start a second interactive runner. If no eligible runner is online, GitHub queues the job.
+Confirm it appears **Online** under **Settings → Actions → Runners** before triggering **GitHub → Actions → Staging Deployment → Run workflow**. In the **Run workflow** form, select the branch to deploy from the branch dropdown before starting the run; the workflow checks out that selected ref. If the runner is installed as a service, ensure that service is running instead; do not start a second interactive runner. If no eligible runner is online, GitHub queues the job.
 
 ## Set up the persistent Python environment
 
@@ -52,13 +52,15 @@ OPENAI_API_KEY=...
 AUTH_TOKEN_SECRET=...
 DATABASE_URL=...
 SAFE_EVAL_ALLOWED_PROJECT=...
-SAFE_EVAL_USERNAME=...
+SAFE_EVAL_USERNAME=ALPHA
 SAFE_EVAL_PASSWORD=...
 WORKFLOW_ENV_PATH=/home/runner-user/venvs/ai-fast-track
 ```
 
 Set `WORKFLOW_ENV_PATH` to the absolute path used when creating the virtual environment. Use a strong authentication secret and disposable safety-evaluation credentials. The workflow masks loaded values and reports missing variable names only; do not enable shell tracing or add commands that print the file. Keep it outside Git and published artifacts, and do not allow untrusted jobs/users to modify it.
 
+The safety-evaluation step uses the seeded `ALPHA` account explicitly, regardless of the value in this file, because `app.initializers.setup_workflow` seeds the fixed demo accounts (`ALPHA`, `BETA`, `GAMMA`, and `admin`). Set `SAFE_EVAL_ALLOWED_PROJECT=ALPHA` as well so the evaluation's project scope matches that account.
+
 ## Run and maintain the workflow
 
-After the runner is online and its persistent environment and protected values are ready, trigger the workflow from **GitHub → Actions → Staging Deployment → Run workflow**, or push a commit. The workflow runs on pushes and manual dispatch, not pull requests. Existing runs can be restarted with **Re-run jobs**. Local Compose staging is stopped even on failure; the workflow does not deploy to production. Real-model evaluation/connectivity checks can incur provider charges.
+After the runner is online and its persistent environment and protected values are ready, trigger the workflow from **GitHub → Actions → Staging Deployment → Run workflow**, then choose the branch whose code should be built and deployed. The workflow runs only on manual dispatch; it does not run on pushes or pull requests. Existing runs can be restarted with **Re-run jobs**. Local Compose staging remains running after deployment until manually stopped; the workflow does not deploy to production. Real-model evaluation/connectivity checks can incur provider charges.

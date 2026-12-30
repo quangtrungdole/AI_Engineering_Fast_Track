@@ -1,5 +1,6 @@
 """FastAPI application entry point."""
 
+import os
 from pathlib import Path
 
 from fastapi import FastAPI
@@ -28,3 +29,8 @@ def home():
     from fastapi.responses import RedirectResponse
 
     return RedirectResponse("/view/chat.html")
+
+
+@app.get("/version", include_in_schema=False)
+def version():
+    return {"version": os.getenv("APP_VERSION", "dev")}
