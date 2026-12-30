@@ -5,8 +5,8 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
-from app.analyze_meeting import router as meeting_router
 from app.admin import router as admin_router
+from app.analyze_meeting import router as meeting_router
 from app.chat import router as chat_router
 from app.rag import router as retrieval_router
 from app.reports import router as reports_router

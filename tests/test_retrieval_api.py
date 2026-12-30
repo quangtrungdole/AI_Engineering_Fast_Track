@@ -1,5 +1,6 @@
-from fastapi.testclient import TestClient
 from types import SimpleNamespace
+
+from fastapi.testclient import TestClient
 
 from app.main import app
 from app.mock_jira import app as mock_jira_app

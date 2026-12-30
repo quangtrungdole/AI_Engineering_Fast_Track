@@ -11,7 +11,6 @@ from app.mcp.tools.jira_tools import JiraTools
 from app.services.auth import User, require_project_access
 from app.services.report_service import validate_sendable
 
-
 client = TestClient(app)
 
 
@@ -38,8 +37,8 @@ def test_sec03_jira_interface_exposes_no_write_operation():
 
 
 def test_sec04_tool_argument_logs_do_not_include_secret_payload(caplog):
-    from app.services.openai_service import _invoke_tool
     from app.services.chat_service import _safe_model_error
+    from app.services.openai_service import _invoke_tool
 
     sentinel = "sk-live-sensitive-canary"
     with patch.dict(os.environ, {"OPENAI_API_KEY": sentinel}):

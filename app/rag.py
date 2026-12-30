@@ -5,11 +5,11 @@ from fastapi import APIRouter, Depends, Header, HTTPException
 from pydantic import BaseModel, Field
 
 from app.schemas import RAGRequest, RAGResponse
+from app.services.auth import User, get_current_user, require_project_access
+from app.services.llm import get_llm_service
 from app.services.openai_service import ModelResponseError, ModelServiceError
 from app.services.rag_service import ProjectAccessDenied, answer_question
 from app.services.vector_store import SearchResult, search
-from app.services.llm import get_llm_service
-from app.services.auth import User, get_current_user, require_project_access
 
 router = APIRouter()
 

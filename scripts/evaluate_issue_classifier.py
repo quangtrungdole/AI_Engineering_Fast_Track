@@ -2,16 +2,29 @@
 Usage: python scripts/evaluate_issue_classifier.py evidence/w1_predictions.csv
 Header: issue_id,predicted_category,predicted_priority
 """
+import csv
+import json
+import sys
 from pathlib import Path
-import csv,json,sys
-if len(sys.argv)!=2:sys.exit('Usage: python scripts/evaluate_issue_classifier.py <predictions.csv>')
-root=Path(__file__).resolve().parents[1]
-gold={r['issue_id']:r for r in json.loads((root/'data/evaluation/issue_classification_gold.json').read_text())}
-with open(sys.argv[1],newline='',encoding='utf-8') as f:rows={r['issue_id']:r for r in csv.DictReader(f)}
-if set(rows)!=set(gold):sys.exit(f'Expected {len(gold)} distinct case IDs; got {len(rows)}')
-cat=sum(rows[k]['predicted_category'].strip()==v['category'] for k,v in gold.items())
-prio=sum(rows[k]['predicted_priority'].strip()==v['priority'] for k,v in gold.items())
-critical_misses=[k for k,v in gold.items() if v['priority']=='P1' and rows[k]['predicted_priority'].strip()!='P1']
+
+if len(sys.argv) != 2:
+    sys.exit("Usage: python scripts/evaluate_issue_classifier.py <predictions.csv>")
+root = Path(__file__).resolve().parents[1]
+gold = {
+    row["issue_id"]: row
+    for row in json.loads((root / "data/evaluation/issue_classification_gold.json").read_text())
+}
+with open(sys.argv[1], newline="", encoding="utf-8") as file:
+    rows = {row["issue_id"]: row for row in csv.DictReader(file)}
+if set(rows) != set(gold):
+    sys.exit(f"Expected {len(gold)} distinct case IDs; got {len(rows)}")
+cat = sum(rows[key]["predicted_category"].strip() == value["category"] for key, value in gold.items())
+prio = sum(rows[key]["predicted_priority"].strip() == value["priority"] for key, value in gold.items())
+critical_misses = [
+    key
+    for key, value in gold.items()
+    if value["priority"] == "P1" and rows[key]["predicted_priority"].strip() != "P1"
+]
 print(f'Category accuracy: {cat}/{len(gold)} = {cat/len(gold):.1%}')
 print(f'Priority accuracy: {prio}/{len(gold)} = {prio/len(gold):.1%}')
 print(f'Critical P1 misses: {critical_misses}')

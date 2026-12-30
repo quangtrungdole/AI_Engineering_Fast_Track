@@ -10,8 +10,8 @@ import sys
 import tempfile
 import urllib.error
 import urllib.request
-import xml.etree.ElementTree as ElementTree
 from pathlib import Path
+from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 TEST_FILE = ROOT / "tests" / "test_security.py"

@@ -3,8 +3,7 @@ from unittest.mock import patch
 import pytest
 from fastapi import HTTPException
 
-from app.initializers import migrations
-from app.initializers import workflow_store
+from app.initializers import migrations, workflow_store
 from app.services import auth
 
 

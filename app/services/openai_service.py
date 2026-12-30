@@ -6,23 +6,36 @@ Configuration is loaded from environment variables, preferably from a local
 
 from __future__ import annotations
 
-import os
 import asyncio
 import json
 import logging
+import os
 import sys
 import time
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable, Literal, TypedDict
+from typing import Any, Literal, TypedDict
 
 from dotenv import load_dotenv
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
-from openai import APIConnectionError, APITimeoutError, APIStatusError, OpenAI, RateLimitError
+from openai import (
+    APIConnectionError,
+    APIStatusError,
+    APITimeoutError,
+    OpenAI,
+    RateLimitError,
+)
 
 from app.agent_logging import get_agent_logger
 from app.schemas import MeetingAnalysis
-from app.services.llm import AssistantAgentResult, JiraAgentResult, LLMService, ModelResult, ModelUsage
+from app.services.llm import (
+    AssistantAgentResult,
+    JiraAgentResult,
+    LLMService,
+    ModelResult,
+    ModelUsage,
+)
 
 load_dotenv()
 
@@ -427,6 +440,7 @@ def _analyze_meeting(
             if status >= 500:
                 raise ModelServiceError(502, "Model service is unavailable") from exc
             raise ModelServiceError(502, "Model request failed") from exc
+    raise ModelServiceError(502, "Model service retry limit was exceeded")
 
 def _run_jira_agent(request: str, *, user: Any, project: str, session_id: Any) -> JiraAgentResult:
     """Run the Jira agent with read-only tools that dispatch through MCP."""
@@ -451,6 +465,7 @@ def _run_jira_agent(request: str, *, user: Any, project: str, session_id: Any) -
         return JiraAgentResult("Request refused: only read-only Jira requests are supported.", [], True)
 
     from agents import Agent, Runner, function_tool
+
     from app.mcp.tools.jira_tools import ToolInvocation
 
     invocations: list[ToolInvocation] = []

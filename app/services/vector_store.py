@@ -2,17 +2,17 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 import hashlib
 import json
 import os
-from pathlib import Path
+from collections.abc import Iterable
+from dataclasses import dataclass
 from functools import lru_cache
-from typing import Any, Iterable
+from pathlib import Path
+from typing import Any
 
-from dotenv import load_dotenv
 import psycopg
-
+from dotenv import load_dotenv
 
 # Load the repository's local configuration when this service runs standalone.
 load_dotenv(Path(__file__).resolve().parents[2] / ".env")

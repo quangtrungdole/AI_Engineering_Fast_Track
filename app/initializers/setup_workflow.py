@@ -1,7 +1,7 @@
 """Initialize additive W06 tables and the documented demo accounts."""
 
-from app.services.auth import seed_users
 from app.initializers.migrations import run_migrations
+from app.services.auth import seed_users
 
 
 def main() -> None:

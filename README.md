@@ -26,8 +26,11 @@ model; start the database with `docker compose up -d --wait db` first. The
 `integration` and `all` modes enable the integration-test gate automatically.
 Integration tests live in `tests/integration_tests/`, use real database and
 embedding/retrieval operations, and mock LLM generation for deterministic API
-coverage. See [`assignments/w07/README.md`](assignments/w07/README.md) for the
-isolated test-schema setup and live security-evaluation instructions.
+coverage. See [`assignments/w07/README.md`](assignments/w07/README.md) for
+database setup and live security-evaluation instructions. Running the GitHub
+Actions workflow requires a configured self-hosted runner and persistent Python
+environment; follow [`docs/self-hosted-runner.md`](docs/self-hosted-runner.md)
+before triggering it.
 The script uses `.venv/bin/python` when available. Additional pytest arguments
 can be passed after the mode, for example `./scripts/run_tests.sh unit -x`.
 

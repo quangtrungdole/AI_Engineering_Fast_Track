@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-import html
 import hashlib
+import html
 import json
 import os
 import re
@@ -12,13 +12,13 @@ from pathlib import Path
 from typing import Any, Literal
 
 from fastapi import HTTPException
-from pydantic import BaseModel, ConfigDict
 from psycopg.types.json import Jsonb
+from pydantic import BaseModel, ConfigDict
 
+from app.agent_logging import log_workflow_step
 from app.services.auth import User, require_project_access
 from app.services.llm import get_llm_service
 from app.services.vector_store import _connect
-from app.agent_logging import log_workflow_step
 
 INTENT_PROMPT_PATH = Path(__file__).parents[1] / "prompts" / "task_intent.md"
 CACHED_ANSWER_TTL_MINUTES = 15
@@ -159,6 +159,7 @@ def handle_turn(user: User, *, session_id: uuid.UUID, message: str,
         f"User: {user_text}\nAssistant: {assistant_text}"
         for user_text, assistant_text in reversed(previous_turns)
     )
+    classification: IntentClassification | None
     if cached_answer:
         classification = IntentClassification(intent=cached_answer["intent"])
         intent_usage = None

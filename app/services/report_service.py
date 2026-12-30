@@ -2,16 +2,16 @@
 
 from __future__ import annotations
 
-import uuid
 import os
+import uuid
 from typing import Any
 
 from fastapi import HTTPException
 from psycopg.types.json import Jsonb
 
+from app.agent_logging import log_workflow_step
 from app.services.auth import User, require_project_access, require_project_manager
 from app.services.vector_store import _connect
-from app.agent_logging import log_workflow_step
 
 
 def _report_or_404(cursor: Any, report_id: int, user: User) -> tuple[Any, ...]:

@@ -5,7 +5,6 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 
-
 AGENT_LOG_PATH = Path(__file__).parent.parent / "logs" / "log.txt"
 
 

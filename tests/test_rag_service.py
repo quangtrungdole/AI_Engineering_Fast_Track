@@ -28,9 +28,8 @@ def search_result(doc_id: str, text: str, project: str = "ALPHA") -> SearchResul
 def test_denial_happens_before_retrieval_or_generation():
     with patch("app.services.rag_service.search") as retrieve, patch(
         "app.services.rag_service.get_llm_service"
-    ) as provider:
-        with pytest.raises(ProjectAccessDenied):
-            answer_question(RAGRequest(project_id="ALPHA", question="Q"), "BETA")
+    ) as provider, pytest.raises(ProjectAccessDenied):
+        answer_question(RAGRequest(project_id="ALPHA", question="Q"), "BETA")
 
     retrieve.assert_not_called()
     provider.assert_not_called()

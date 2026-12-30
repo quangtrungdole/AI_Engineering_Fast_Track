@@ -6,8 +6,8 @@ from typing import Any
 from fastapi import APIRouter, Depends, Header, Query, Response
 from pydantic import BaseModel, Field
 
-from app.services.auth import User, get_current_user
 from app.services import report_service
+from app.services.auth import User, get_current_user
 
 router = APIRouter(prefix="/reports", tags=["reports"])
 
