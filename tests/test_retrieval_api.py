@@ -43,6 +43,28 @@ def test_search_rejects_cross_project_request_despite_forged_header(monkeypatch)
     assert response.status_code == 403
 
 
+def test_rag_internal_failure_logs_only_exception_type(monkeypatch, caplog):
+    monkeypatch.setitem(
+        app.dependency_overrides,
+        get_current_user,
+        lambda: User(id=1, username="ALPHA", allowed_project="ALPHA", is_admin=False),
+    )
+    monkeypatch.setattr(
+        "app.rag.answer_question",
+        lambda *_args, **_kwargs: (_ for _ in ()).throw(RuntimeError("sensitive detail")),
+    )
+
+    response = client.post(
+        "/rag",
+        json={"project_id": "ALPHA", "question": "test question"},
+    )
+
+    assert response.status_code == 500
+    assert response.json() == {"detail": "RAG request failed"}
+    assert "type=RuntimeError" in caplog.text
+    assert "sensitive detail" not in caplog.text
+
+
 def test_search_is_not_served_by_mock_jira():
     response = mock_jira_client.post(
         "/search",

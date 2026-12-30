@@ -55,11 +55,13 @@ SAFE_EVAL_ALLOWED_PROJECT=...
 SAFE_EVAL_USERNAME=ALPHA
 SAFE_EVAL_PASSWORD=...
 WORKFLOW_ENV_PATH=/home/runner-user/venvs/ai-fast-track
+# Optional; defaults to 8000
+APP_PORT=8000
 ```
 
 Set `WORKFLOW_ENV_PATH` to the absolute path used when creating the virtual environment. Use a strong authentication secret and disposable safety-evaluation credentials. The workflow masks loaded values and reports missing variable names only; do not enable shell tracing or add commands that print the file. Keep it outside Git and published artifacts, and do not allow untrusted jobs/users to modify it.
 
-The safety-evaluation step uses the seeded `ALPHA` account explicitly, regardless of the value in this file, because `app.initializers.setup_workflow` seeds the fixed demo accounts (`ALPHA`, `BETA`, `GAMMA`, and `admin`). Set `SAFE_EVAL_ALLOWED_PROJECT=ALPHA` as well so the evaluation's project scope matches that account.
+The safety-evaluation step uses the seeded `ALPHA` account explicitly, regardless of the value in this file, because `app.initializers.setup_workflow` seeds the fixed demo accounts (`ALPHA`, `BETA`, `GAMMA`, and `admin`). Set `SAFE_EVAL_ALLOWED_PROJECT=ALPHA` as well so the evaluation's project scope matches that account. `APP_PORT` is optional and selects the host port for local staging; the workflow uses `8000` when it is unset.
 
 ## Run and maintain the workflow
 

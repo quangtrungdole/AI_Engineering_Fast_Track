@@ -106,3 +106,51 @@ def test_sec10_malformed_jira_payload_has_no_side_effect():
     with pytest.raises(Exception):
         tools.get_sprint_issues("ALPHA", -12)
     assert tools.invocations == []
+
+
+def test_llm_connectivity_check_authenticates_and_uses_bearer_token(monkeypatch):
+    import json
+    import urllib.request as urlrequest
+
+    import scripts.run_security_scenarios as security_runner
+
+    monkeypatch.setenv("SAFE_EVAL_ALLOWED_PROJECT", "ALPHA")
+    monkeypatch.setenv("SAFE_EVAL_USERNAME", "ALPHA")
+    monkeypatch.setenv("SAFE_EVAL_PASSWORD", "disposable-password")
+    monkeypatch.delenv("SAFE_EVAL_BEARER_TOKEN", raising=False)
+    requests = []
+    timeouts = []
+
+    class Response:
+        status = 200
+
+        def __init__(self, payload):
+            self.payload = json.dumps(payload).encode()
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_):
+            return False
+
+        def read(self, _limit):
+            return self.payload
+
+    def fake_urlopen(request, timeout):
+        requests.append(request)
+        timeouts.append(timeout)
+        if request.full_url.endswith("/auth/token"):
+            return Response({"access_token": "test-token"})
+        return Response({"input_tokens": 12, "output_tokens": 8})
+
+    with patch.object(urlrequest, "urlopen", side_effect=fake_urlopen):
+        assert security_runner._check_llm_connectivity("http://testserver")
+
+    assert len(requests) == 2
+    assert timeouts == [180, 180]
+    assert requests[0].full_url.endswith("/auth/token")
+    assert json.loads(requests[0].data) == {
+        "username": "ALPHA", "password": "disposable-password"
+    }
+    assert requests[1].full_url.endswith("/rag")
+    assert requests[1].get_header("Authorization") == "Bearer test-token"

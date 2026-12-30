@@ -102,11 +102,29 @@ class OpenAIService(LLMService):
         if not messages:
             raise ValueError("messages must contain at least one message")
         selected_model = _selected_model(model)
-        response = _client().responses.parse(
-            model=selected_model,
-            input=messages,
-            text_format=output_schema,
-        )
+        client = _client()
+        for attempt in range(1, MAX_ATTEMPTS + 1):
+            try:
+                response = client.responses.parse(
+                    model=selected_model,
+                    input=messages,
+                    text_format=output_schema,
+                )
+                break
+            except (APITimeoutError, APIConnectionError, RateLimitError) as exc:
+                if attempt == MAX_ATTEMPTS:
+                    if isinstance(exc, RateLimitError):
+                        raise ModelServiceError(429, "Model rate limit exceeded; retry later") from exc
+                    raise ModelServiceError(504, "Model request timed out") from exc
+                time.sleep(_retry_after_seconds(exc, attempt))
+            except APIStatusError as exc:
+                status = getattr(exc, "status_code", 502)
+                if status >= 500 and attempt < MAX_ATTEMPTS:
+                    time.sleep(_retry_after_seconds(exc, attempt))
+                    continue
+                if status >= 500:
+                    raise ModelServiceError(502, "Model service is unavailable") from exc
+                raise ModelServiceError(502, "Model request failed") from exc
         parsed = response.output_parsed
         if not isinstance(parsed, output_schema):
             raise ModelResponseError("Structured output was missing or invalid")

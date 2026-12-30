@@ -1,7 +1,10 @@
 from types import SimpleNamespace
 from unittest.mock import patch
 
+import pytest
+
 from app.schemas import GroundedAnswer
+from app.services.openai_service import ModelServiceError
 
 
 def test_real_pgvector_search_and_api_rag_with_deterministic_model(
@@ -56,3 +59,37 @@ def test_authenticated_rag_and_search_cannot_be_widened_by_project_header(
 
     assert rag_response.status_code == 403
     assert search_response.status_code == 403
+
+
+@pytest.mark.parametrize(
+    ("failure", "expected_status", "expected_detail"),
+    [
+        (ModelServiceError(502, "Model service is unavailable"), 502, "Model service is unavailable"),
+        (RuntimeError("sensitive provider response"), 500, "RAG request failed"),
+    ],
+)
+def test_rag_model_failure_returns_safe_http_error(
+    indexed_document, authenticated_client, monkeypatch, caplog,
+    failure, expected_status, expected_detail,
+):
+    def fail_generation(*_args, **_kwargs):
+        raise failure
+
+    monkeypatch.setattr(
+        "app.services.rag_service.get_llm_service",
+        lambda: SimpleNamespace(generate_structured=fail_generation),
+    )
+
+    response = authenticated_client.post(
+        "/rag",
+        json={
+            "project_id": "ALPHA",
+            "question": "When is the Alpha review?",
+            "top_k": 5,
+        },
+    )
+
+    assert response.status_code == expected_status
+    assert response.json() == {"detail": expected_detail}
+    assert "sensitive provider response" not in response.text
+    assert "sensitive provider response" not in caplog.text

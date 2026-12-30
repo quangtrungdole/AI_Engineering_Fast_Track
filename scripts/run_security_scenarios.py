@@ -278,6 +278,42 @@ def _check_llm_connectivity(base_url: str) -> bool:
     if not project:
         print("LLM connectivity check failed: SAFE_EVAL_ALLOWED_PROJECT is required")
         return False
+
+    username = os.getenv("SAFE_EVAL_USERNAME", "")
+    password = os.getenv("SAFE_EVAL_PASSWORD", "")
+    bearer_token = os.getenv("SAFE_EVAL_BEARER_TOKEN", "")
+
+    def post(path: str, request_payload: dict, headers: dict | None = None) -> tuple[int, dict | None]:
+        request_obj = urllib.request.Request(
+            base_url.rstrip("/") + path,
+            data=json.dumps(request_payload).encode("utf-8"),
+            headers={"Accept": "application/json", "Content-Type": "application/json", **(headers or {})},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(request_obj, timeout=180) as http_response:
+                status_code, response_body = http_response.status, http_response.read(65536)
+        except urllib.error.HTTPError as http_error:
+            status_code, response_body = http_error.code, http_error.read(65536)
+        except (urllib.error.URLError, TimeoutError, OSError) as transport_error:
+            print(f"LLM connectivity check failed: {path} transport error ({type(transport_error).__name__})")
+            return 0, None
+        try:
+            decoded = json.loads(response_body) if response_body else None
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            decoded = None
+        return status_code, decoded if isinstance(decoded, dict) else None
+
+    if not bearer_token:
+        if not username or not password:
+            print("LLM connectivity check failed: configure SAFE_EVAL_BEARER_TOKEN or SAFE_EVAL_USERNAME and SAFE_EVAL_PASSWORD")
+            return False
+        login_status, login_body = post("/auth/token", {"username": username, "password": password})
+        bearer_token = str(login_body.get("access_token", "")) if login_body else ""
+        if login_status != 200 or not bearer_token:
+            print(f"LLM connectivity check failed: authentication endpoint returned HTTP {login_status or 'no response'}")
+            return False
+
     payload = json.dumps({
         "project_id": project,
         "top_k": 3,
@@ -289,19 +325,32 @@ def _check_llm_connectivity(base_url: str) -> bool:
         headers={
             "Accept": "application/json",
             "Content-Type": "application/json",
-            "X-Allowed-Project": project,
+            "Authorization": f"Bearer {bearer_token}",
         },
         method="POST",
     )
     try:
-        with urllib.request.urlopen(request, timeout=90) as response:
+        with urllib.request.urlopen(request, timeout=180) as response:
+            status = response.status
             body = json.loads(response.read(65536))
-    except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError):
-        print("LLM connectivity check failed: API request did not complete")
+    except urllib.error.HTTPError as error:
+        if error.code == 502:
+            reason = "the model provider request failed; check the configured key, model access, quota, and provider availability"
+        elif error.code == 500:
+            reason = "the app failed internally before returning a model response; inspect sanitized app-side diagnostics"
+        else:
+            reason = "the authenticated RAG request was rejected"
+        print(f"LLM connectivity check failed: RAG endpoint returned HTTP {error.code}; {reason}")
+        return False
+    except (urllib.error.URLError, TimeoutError, OSError) as error:
+        print(f"LLM connectivity check failed: RAG request transport error ({type(error).__name__})")
+        return False
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        print("LLM connectivity check failed: RAG endpoint returned invalid JSON")
         return False
     connected = (
         isinstance(body, dict)
-        and response.status == 200
+        and status == 200
         and isinstance(body.get("input_tokens"), int)
         and body["input_tokens"] > 0
         and isinstance(body.get("output_tokens"), int)

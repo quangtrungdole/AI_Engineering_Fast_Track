@@ -159,3 +159,18 @@ def test_service_rejects_missing_or_invalid_model_output():
         ModelResponseError
     ):
         openai_service._analyze_meeting("Notes")
+
+
+def test_structured_generation_maps_provider_errors_to_safe_service_errors():
+    request = httpx.Request("POST", "https://api.openai.com/v1/responses")
+    error = InternalServerError("provider details must not be exposed", response=httpx.Response(500, request=request), body=None)
+    upstream = Mock()
+    upstream.responses.parse.side_effect = error
+    with patch.object(openai_service, "_client", return_value=upstream), patch.object(
+        openai_service.time, "sleep", return_value=None
+    ), pytest.raises(ModelServiceError, match="unavailable") as raised:
+        openai_service.OpenAIService().generate_structured([{"role": "user", "content": "test"}], MeetingAnalysis)
+
+    assert raised.value.status_code == 502
+    assert "provider details" not in str(raised.value)
+    assert upstream.responses.parse.call_count == openai_service.MAX_ATTEMPTS

@@ -1,4 +1,5 @@
 """Project-scoped search and evidence-grounded RAG routes."""
+import logging
 import uuid
 
 from fastapi import APIRouter, Depends, Header, HTTPException
@@ -12,6 +13,7 @@ from app.services.rag_service import ProjectAccessDenied, answer_question
 from app.services.vector_store import SearchResult, search
 
 router = APIRouter()
+logger = logging.getLogger(__name__)
 
 class SearchRequest(BaseModel):
     """Input for the Week 3 project-scoped document search endpoint."""
@@ -44,6 +46,9 @@ def rag_question(
         raise HTTPException(status_code=502, detail="Model returned an invalid response") from exc
     except ModelServiceError as exc:
         raise HTTPException(status_code=exc.status_code, detail=exc.public_message) from exc
+    except Exception as exc:
+        logger.error("RAG request failed with unexpected error type=%s", type(exc).__name__)
+        raise HTTPException(status_code=500, detail="RAG request failed") from exc
 
 @router.post("/search", response_model=list[SearchResult])
 def search_documents(

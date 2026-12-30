@@ -41,6 +41,9 @@ jobs:
             printf 'Missing required environment variable(s): %s\n' "${missing[*]}" >&2
             exit 1
           fi
+          if [[ -n "${APP_PORT:-}" ]]; then
+            printf 'APP_PORT=%s\n' "$APP_PORT" >> "$GITHUB_ENV"
+          fi
           if [[ ! -x "$WORKFLOW_ENV_PATH/bin/python" ]]; then
             printf 'Configured persistent Python environment is missing or unusable. Check WORKFLOW_ENV_PATH setup instructions.\n' >&2
             exit 1
@@ -81,7 +84,6 @@ jobs:
           printf 'Safety evaluation database configuration is provided by this step; credential values are masked.\n'
           python -m app.initializers.setup_rag
           python -m app.initializers.setup_workflow
-          python -m scripts.diagnose_safety_auth
           python -m uvicorn app.main:app --host 127.0.0.1 --port "$safety_port" >"$api_log_file" 2>&1 &
           echo $! >"$api_pid_file"
           printf 'Started safety API process for run %s attempt %s on port %s (PID %s).\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$safety_port" "$(<"$api_pid_file")"
@@ -112,18 +114,30 @@ jobs:
           fi
       - name: Build FastAPI image
         if: success()
-        run: docker compose build app
+        run: |
+          python scripts/download_embedding_model.py
+          if [[ ! -s model_bundle/modules.json ]]; then
+            printf 'Embedding model bundle was not created; refusing to build an image that would download it at runtime.\n' >&2
+            exit 1
+          fi
+          docker compose build app
       - name: Deploy local staging
         if: success()
         run: |
-          docker compose up -d app
+          staging_url="http://127.0.0.1:${APP_PORT:-8000}"
+          docker compose up -d --force-recreate app
           for attempt in $(seq 1 30); do
-            if curl --fail --silent http://127.0.0.1:8001/openapi.json >/dev/null; then break; fi
+            if curl --fail --silent "$staging_url/openapi.json" >/dev/null; then break; fi
             sleep 2
           done
-          curl --fail --silent http://127.0.0.1:8001/openapi.json >/dev/null
+          curl --fail --silent "$staging_url/openapi.json" >/dev/null
       - name: Verify staging API and real model connectivity
         if: success()
+        env:
+          SAFE_EVAL_USERNAME: ALPHA
         run: |
-          curl --fail --silent http://127.0.0.1:8001/docs >/dev/null
-          python scripts/run_security_scenarios.py --base-url http://127.0.0.1:8001 --llm-smoke
+          staging_url="http://127.0.0.1:${APP_PORT:-8000}"
+          printf 'Staging URL: %s\n' "$staging_url"
+          trap 'status=$?; if (( status != 0 )); then printf "Staging verification failed; stopping the app container.\n"; docker compose stop app || true; fi; exit "$status"' EXIT
+          curl --fail --silent "$staging_url/docs" >/dev/null
+          python scripts/run_security_scenarios.py --base-url "$staging_url" --llm-smoke
