@@ -50,6 +50,9 @@ jobs:
           if [[ -n "${APP_PORT:-}" ]]; then
             printf 'APP_PORT=%s\n' "$APP_PORT" >> "$GITHUB_ENV"
           fi
+          app_version="${APP_VERSION:-latest}"
+          printf 'APP_VERSION=%s\n' "$app_version" >> "$GITHUB_ENV"
+          printf 'Staging image version: %s\n' "$app_version"
           if [[ ! -x "$WORKFLOW_ENV_PATH/bin/python" ]]; then
             printf 'Configured persistent Python environment is missing or unusable. Check WORKFLOW_ENV_PATH setup instructions.\n' >&2
             exit 1
@@ -70,7 +73,13 @@ jobs:
           OPENAI_API_KEY: ci-placeholder-not-for-production
         run: pytest -q tests --ignore=tests/integration_tests
       - name: Start PostgreSQL and pgvector
-        run: docker compose up -d --wait db
+        env:
+          DATABASE_URL: postgresql://training:training@localhost:5432/aibootcamp
+        run: |
+          docker compose up -d --wait db
+          printf 'Initializing application database: applying pending migrations, indexing RAG documents, and seeding workflow users.\n'
+          python -m app.initializers.setup_rag
+          python -m app.initializers.setup_workflow
       - name: Integration tests
         env:
           DATABASE_URL: postgresql://training:training@localhost:5432/aibootcamp
@@ -87,9 +96,7 @@ jobs:
           export SAFE_EVAL_API_BASE_URL="http://127.0.0.1:${safety_port}"
           api_pid_file="/tmp/safe-eval-api-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.pid"
           api_log_file="/tmp/safe-eval-api-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.log"
-          printf 'Safety evaluation database configuration is provided by this step; credential values are masked.\n'
-          python -m app.initializers.setup_rag
-          python -m app.initializers.setup_workflow
+          printf 'Using the initialized application database for safety evaluation; credential values are masked.\n'
           python -m uvicorn app.main:app --host 127.0.0.1 --port "$safety_port" >"$api_log_file" 2>&1 &
           echo $! >"$api_pid_file"
           printf 'Started safety API process for run %s attempt %s on port %s (PID %s).\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$safety_port" "$(<"$api_pid_file")"
