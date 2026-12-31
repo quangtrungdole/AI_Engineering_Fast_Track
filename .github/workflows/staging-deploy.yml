@@ -1,7 +1,13 @@
 name: Staging Deployment
 
 on:
-  push:
+  workflow_dispatch:
+    inputs:
+      deploy_branch:
+        description: Branch containing the application code to deploy
+        required: true
+        default: main
+        type: string
 
 permissions:
   contents: read
@@ -12,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref }}
+          ref: ${{ inputs.deploy_branch }}
       - name: Load and validate runner environment
         shell: bash
         run: |

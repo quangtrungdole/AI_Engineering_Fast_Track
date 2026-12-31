@@ -13,7 +13,7 @@ cd ~/actions-runner
 ./run.sh
 ```
 
-Confirm it appears **Online** under **Settings → Actions → Runners** before triggering **GitHub → Actions → Staging Deployment → Run workflow**. In the **Run workflow** form, select the branch to deploy from the branch dropdown before starting the run; the workflow checks out that selected ref. If the runner is installed as a service, ensure that service is running instead; do not start a second interactive runner. If no eligible runner is online, GitHub queues the job.
+Confirm it appears **Online** under **Settings → Actions → Runners** before manually starting staging deployment. In **GitHub → Actions → Staging Deployment → Run workflow**, use the branch dropdown to select the branch containing the workflow code, then enter the application branch to deploy in the separate `deploy_branch` input (default `main`). The workflow checks out `deploy_branch` for the app, while the workflow definition continues running from the selected workflow branch. If the runner is installed as a service, ensure that service is running instead; do not start a second interactive runner. If no eligible runner is online, GitHub queues the job.
 
 ## Set up the persistent Python environment
 
@@ -65,4 +65,6 @@ The safety-evaluation step uses the seeded `ALPHA` account explicitly, regardles
 
 ## Run and maintain the workflow
 
-After the runner is online and its persistent environment and protected values are ready, trigger the workflow from **GitHub → Actions → Staging Deployment → Run workflow**, then choose the branch whose code should be built and deployed. The workflow runs only on manual dispatch; it does not run on pushes or pull requests. Existing runs can be restarted with **Re-run jobs**. Local Compose staging remains running after deployment until manually stopped; the workflow does not deploy to production. Real-model evaluation/connectivity checks can incur provider charges.
+After the runner is online and its persistent environment and protected values are ready, open **GitHub → Actions → Staging Deployment → Run workflow**, select the workflow-code branch in the selector, enter the desired app branch in `deploy_branch`, and start the run. Staging is manually triggered only; it does not deploy automatically on pushes or pull requests. Existing runs can be restarted with **Re-run jobs**. The workflow runs real-model evaluation and connectivity checks, which can incur provider charges. On successful final verification, local Compose staging remains running until manually stopped; if final verification fails, the workflow stops the app container. It does not deploy to production.
+
+Pull requests targeting `main` run `.github/workflows/pr-validation.yml` on open, new commits (pushes to the PR branch), and reopen events. The workflow runs lint/static analysis, unit tests, then integration tests; a failed check fails the required workflow check. To prevent merging until it passes, a repository administrator must add **Pull Request Validation / validate** as a required status check in the `main` branch protection rule or ruleset. Verify the exact check name in a completed PR run; branch protection is a GitHub repository setting and is not configured by the workflow file.

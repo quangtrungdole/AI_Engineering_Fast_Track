@@ -27,16 +27,21 @@ model; start the database with `docker compose up -d --wait db` first. The
 Integration tests live in `tests/integration_tests/`, use real database and
 embedding/retrieval operations, and mock LLM generation for deterministic API
 coverage. See [`assignments/w07/README.md`](assignments/w07/README.md) for
-database setup and live security-evaluation instructions. Running the GitHub
-Actions workflow requires a configured self-hosted runner and persistent Python
-environment; follow [`docs/self-hosted-runner.md`](docs/self-hosted-runner.md)
-before triggering it.
-Pull requests targeting `main` run `.github/workflows/pr-validation.yml` in order:
-lint/static analysis, unit tests, and PostgreSQL/pgvector integration tests (no
-Safety evaluation). To make these checks block merging, configure the repository's
-`main` branch protection/ruleset to require the **Pull Request Validation / validate**
-status check. Staging deployment is a separate manual workflow where the operator
-selects the branch to deploy.
+database setup and live security-evaluation instructions. The staging workflow
+requires a configured self-hosted runner and persistent Python environment; follow
+[`docs/self-hosted-runner.md`](docs/self-hosted-runner.md) before dispatching it.
+`.github/workflows/pr-validation.yml` runs when a pull request targeting `main` is
+opened, updated with a push, or reopened. It runs lint/static analysis, unit tests,
+and PostgreSQL/pgvector integration tests (no Safety evaluation). To block merging
+until these checks pass, configure the repository's `main` branch protection or
+ruleset to require **Pull Request Validation / validate**; workflow YAML cannot
+enable that repository setting by itself. Staging deployment is handled separately
+by `.github/workflows/staging-deploy.yml`: run it manually from the Actions tab.
+The **Run workflow** branch selector chooses the workflow-code branch; set the
+separate `deploy_branch` input to choose the application branch to deploy. It
+deploys to local Compose staging on the self-hosted runner; see
+[`docs/self-hosted-runner.md`](docs/self-hosted-runner.md) for prerequisites and
+instructions.
 The script uses `.venv/bin/python` when available. Additional pytest arguments
 can be passed after the mode, for example `./scripts/run_tests.sh unit -x`.
 
