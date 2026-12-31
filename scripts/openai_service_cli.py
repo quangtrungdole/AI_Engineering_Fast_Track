@@ -11,7 +11,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from app.services.openai_service import (
+from app.services.openai_service import (  # noqa: E402
     Message,
     generate_from_file,
     generate_from_messages,

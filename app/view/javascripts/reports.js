@@ -1,4 +1,6 @@
 let currentUser;
+let activeReportId = null;
+const evidenceCompleteInput = document.getElementById("complete");
 async function load() {
   try {
     currentUser = await api("/auth/me");
@@ -51,7 +53,8 @@ async function load() {
 }
 async function view(id) {
   try {
-    const report = await api(`/reports/${id}`);
+    const report = await api(`/reports/${id}`, { cache: "no-store" });
+    activeReportId = report.id;
     details.replaceChildren();
     viewHeading.textContent = report.title;
     viewReportId.textContent = report.id;
@@ -65,28 +68,37 @@ async function view(id) {
       }
     };
     viewReviewActions.replaceChildren();
-    const latest = report.revisions.at(-1);
+    const latest = report.revisions.find(
+      (revision) => revision.revision === report.current_revision,
+    );
+    if (!latest) throw new Error("Current report revision is unavailable.");
     if ((currentUser.is_admin || currentUser.role === "pm") && latest.revision === report.current_revision) {
       for (const [label, approved] of [["Approve", true], ["Reject", false]]) {
         const button = document.createElement("button");
         button.textContent = label;
-        button.onclick = () => review(report.id, latest.revision, approved);
+        button.onclick = () => {
+          if (approved && !latest.complete) {
+            notice.textContent = "Cannot approve this report: Evidence complete must be true.";
+            return;
+          }
+          review(report.id, latest.revision, approved);
+        };
         viewReviewActions.append(button);
       }
     }
-    for (const revision of report.revisions) {
-      const section = document.createElement("article");
-      const title = document.createElement("h3");
-      title.textContent = `Revision ${revision.revision} · ${revision.approval_status} · updated ${new Date(revision.created_at).toLocaleString()}`;
-      const attribution = document.createElement("p");
-      attribution.textContent = `Author: ${revision.author_username}${revision.author_agent ? ` + ${revision.author_agent}` : ""} · Updated by: ${revision.updater_username} · Approved by: ${revision.approver_username || "Not approved"}`;
-      const content = document.createElement("pre");
-      content.textContent = JSON.stringify(revision.content, null, 2);
-      const refs = document.createElement("pre");
-      refs.textContent = `References\n${JSON.stringify(revision.references, null, 2)}\n\nConflicts\n${JSON.stringify(revision.conflicts, null, 2)}`;
-      section.append(title, attribution, content, refs);
-      details.append(section);
-    }
+    const section = document.createElement("article");
+    const title = document.createElement("h3");
+    title.textContent = `Revision ${latest.revision} · ${latest.approval_status} · updated ${new Date(latest.created_at).toLocaleString()}`;
+    const attribution = document.createElement("p");
+    attribution.textContent = `Author: ${latest.author_username}${latest.author_agent ? ` + ${latest.author_agent}` : ""} · Updated by: ${latest.updater_username} · Approved by: ${latest.approver_username || "Not approved"}`;
+    const evidenceStatus = document.createElement("p");
+    evidenceStatus.textContent = `Evidence complete: ${latest.complete ? "Yes" : "No"}`;
+    const content = document.createElement("pre");
+    content.textContent = JSON.stringify(latest.content, null, 2);
+    const refs = document.createElement("pre");
+    refs.textContent = `References\n${JSON.stringify(latest.references, null, 2)}\n\nConflicts\n${JSON.stringify(latest.conflicts, null, 2)}`;
+    section.append(title, attribution, evidenceStatus, content, refs);
+    details.append(section);
     viewDialog.showModal();
   } catch {
     notice.textContent = "Unable to open that report.";
@@ -114,7 +126,7 @@ async function createReport(event) {
           content: reportContent,
           references: rev.references,
           conflicts: rev.conflicts,
-          complete: complete.checked,
+          complete: evidenceCompleteInput.checked,
           confirmed: true,
         }),
       });
@@ -124,13 +136,15 @@ async function createReport(event) {
         project_id: project.value,
         title: title.value,
         content: reportContent,
-        complete: complete.checked,
+        complete: evidenceCompleteInput.checked,
       };
       await api("/reports", { method: "POST", body: JSON.stringify(body) });
       notice.textContent = "Report created.";
     }
+    const savedReportId = reportId.value;
     createDialog.close();
-    load();
+    await load();
+    if (savedReportId) await view(savedReportId);
   } catch {
     notice.textContent =
       "Could not save report. Check the content and project access.";
@@ -145,7 +159,7 @@ async function edit(id) {
     project.disabled = true;
     title.value = old.title;
     content.value = JSON.stringify(rev.content, null, 2);
-    complete.checked = rev.complete;
+    evidenceCompleteInput.checked = rev.complete;
     formHeading.textContent = "Edit report";
     createDialog.showModal();
   } catch {
@@ -161,10 +175,12 @@ async function review(id, revision, approve) {
       body: JSON.stringify({ approve, confirmed: true }),
     });
     notice.textContent = "Review recorded.";
-    if (viewDialog.open) viewDialog.close();
-    load();
-  } catch {
-    notice.textContent = "Review could not be recorded.";
+    viewDialog.close();
+    await load();
+  } catch (error) {
+    notice.textContent = error.message || "Review could not be recorded.";
+    await load();
+    if (viewDialog.open || activeReportId === id) await view(id);
   }
 }
 async function send(id, revision) {

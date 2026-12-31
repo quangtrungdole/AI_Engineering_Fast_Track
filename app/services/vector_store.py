@@ -2,17 +2,17 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 import hashlib
 import json
 import os
-from pathlib import Path
+from collections.abc import Iterable
+from dataclasses import dataclass
 from functools import lru_cache
-from typing import Any, Iterable
+from pathlib import Path
+from typing import Any
 
-from dotenv import load_dotenv
 import psycopg
-
+from dotenv import load_dotenv
 
 # Load the repository's local configuration when this service runs standalone.
 load_dotenv(Path(__file__).resolve().parents[2] / ".env")
@@ -82,8 +82,12 @@ def chunk_text(
 
 @lru_cache(maxsize=1)
 def _embedding_model() -> Any:
-    """Load the pretrained sentence model once per process."""
+    """Load the bundled model when present, otherwise use the model identifier."""
     from sentence_transformers import SentenceTransformer
+
+    bundled_model = Path(__file__).resolve().parents[2] / "model_bundle"
+    if (bundled_model / "modules.json").is_file():
+        return SentenceTransformer(str(bundled_model))
 
     return SentenceTransformer(EMBEDDING_MODEL_NAME)
 

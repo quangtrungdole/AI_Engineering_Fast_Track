@@ -2,16 +2,16 @@
 
 from __future__ import annotations
 
-import uuid
 import os
+import uuid
 from typing import Any
 
 from fastapi import HTTPException
 from psycopg.types.json import Jsonb
 
+from app.agent_logging import log_workflow_step
 from app.services.auth import User, require_project_access, require_project_manager
 from app.services.vector_store import _connect
-from app.agent_logging import log_workflow_step
 
 
 def _report_or_404(cursor: Any, report_id: int, user: User) -> tuple[Any, ...]:
@@ -182,6 +182,15 @@ def review_revision(user: User, report_id: int, revision: int, *, approve: bool,
                 raise HTTPException(status_code=503, detail="Review service is unavailable")
             if revision != report[3]:
                 raise HTTPException(status_code=409, detail="Only the current revision can be reviewed")
+            if approve:
+                cursor.execute(
+                    "SELECT complete FROM report_revisions WHERE report_id = %s AND revision = %s",
+                    (report_id, revision),
+                )
+                revision_row = cursor.fetchone()
+                if revision_row is None:
+                    raise HTTPException(status_code=404, detail="Report revision not found")
+                validate_approvable(complete=revision_row[0])
             cursor.execute(
                 "UPDATE report_revisions SET approval_status = %s, approved_by_user_id = %s, "
                 "approved_at = CASE WHEN %s THEN now() ELSE NULL END "
@@ -210,6 +219,11 @@ def validate_sendable(*, report_revision: int, requested_revision: int, complete
         raise HTTPException(status_code=409, detail="Incomplete reports cannot be sent")
     if approval_status != "approved":
         raise HTTPException(status_code=409, detail="Current revision approval is required")
+
+
+def validate_approvable(*, complete: bool) -> None:
+    if not complete:
+        raise HTTPException(status_code=409, detail="Evidence must be complete before approval")
 
 
 def send_report(user: User, report_id: int, revision: int, *, recipient: str | None = None,

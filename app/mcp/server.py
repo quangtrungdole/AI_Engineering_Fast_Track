@@ -2,16 +2,17 @@
 
 import json
 import uuid
+from typing import Any
 
 from fastapi import HTTPException
 from mcp.server.fastmcp import FastMCP
 
 from app.mcp.tools.jira_tools import JiraTools
 from app.schemas import RAGRequest
-from app.services.auth import User, require_project_access
-from app.services.report_generation import generate_report, resolve_pending_report
 from app.services import report_service
+from app.services.auth import User, require_project_access
 from app.services.rag_service import answer_question
+from app.services.report_generation import generate_report, resolve_pending_report
 from app.services.vector_store import _connect
 
 mcp = FastMCP("W06 Evidence Report Tools")
@@ -22,13 +23,12 @@ def _authorized_user(user_id: int, project_id: str, session_id: str) -> tuple[Us
         session = uuid.UUID(session_id)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail="Invalid session identifier") from exc
-    with _connect() as conn:
-        with conn.cursor() as cursor:
-            cursor.execute(
-                "SELECT id, username, allowed_project, is_admin, is_active, role "
-                "FROM app_users WHERE id = %s", (user_id,),
-            )
-            row = cursor.fetchone()
+    with _connect() as conn, conn.cursor() as cursor:
+        cursor.execute(
+            "SELECT id, username, allowed_project, is_admin, is_active, role "
+            "FROM app_users WHERE id = %s", (user_id,),
+        )
+        row = cursor.fetchone()
     if row is None or not row[4]:
         raise HTTPException(status_code=401, detail="User is unavailable")
     user = User(id=row[0], username=row[1], allowed_project=row[2], is_admin=row[3], role=row[5])
@@ -123,8 +123,8 @@ async def create_evidence_report(user_id: int, project_id: str, session_id: str,
                           outcome=result.get("status", "failed"))
         return json.dumps(result)
     report = report_service.get_report(user, result["report_id"], session_id=session)
-    current = next((revision for revision in report["revisions"]
-                    if revision["revision"] == report["current_revision"]), {})
+    current: dict[str, Any] = next((revision for revision in report["revisions"]
+                                    if revision["revision"] == report["current_revision"]), {})
     _audit_tool(user, session, "report_create", project, "success")
     return json.dumps({"status": "completed", "report_id": report["id"],
                        "title": report["title"], "revision": report["current_revision"],

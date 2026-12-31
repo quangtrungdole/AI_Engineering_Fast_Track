@@ -6,7 +6,12 @@ from typing import Any
 from fastapi import APIRouter, Depends, Header, HTTPException
 from pydantic import BaseModel, Field, field_validator
 
-from app.services.auth import User, get_current_user, hash_password, require_user_management
+from app.services.auth import (
+    User,
+    get_current_user,
+    hash_password,
+    require_user_management,
+)
 from app.services.vector_store import _connect
 
 router = APIRouter(tags=["administration"])

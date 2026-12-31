@@ -2,8 +2,8 @@ import asyncio
 import uuid
 from unittest.mock import AsyncMock, patch
 
-from app.services.auth import User
 from app.services import report_generation
+from app.services.auth import User
 from app.services.report_generation import generate_report, resolve_pending_report
 
 

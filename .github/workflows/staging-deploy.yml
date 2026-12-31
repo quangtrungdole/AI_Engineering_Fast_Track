@@ -1,0 +1,156 @@
+name: Staging Deployment
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy_branch:
+        description: Branch containing the application code to deploy
+        required: true
+        default: main
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  staging-deploy:
+    runs-on: [self-hosted, linux]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.deploy_branch }}
+      - name: Load and validate runner environment
+        shell: bash
+        run: |
+          set +x
+          printf 'RUNNER_WORKSPACE=%s\n' "$RUNNER_WORKSPACE"
+          env_file="${ENV_FILE:-$RUNNER_WORKSPACE/.runner-secrets/workflow.env}"
+          if [[ ! -f "$env_file" || ! -r "$env_file" ]]; then
+            printf 'Required runner environment file is missing or unreadable: %s\n' "$env_file" >&2
+            exit 1
+          fi
+          set -a
+          source "$env_file"
+          set +a
+          required=(OPENAI_API_KEY AUTH_TOKEN_SECRET DATABASE_URL SAFE_EVAL_ALLOWED_PROJECT SAFE_EVAL_USERNAME SAFE_EVAL_PASSWORD WORKFLOW_ENV_PATH)
+          missing=()
+          for name in "${required[@]}"; do
+            if [[ -z "${!name:-}" ]]; then
+              missing+=("$name")
+            else
+              value="${!name}"
+              printf '::add-mask::%s\n' "$value"
+              printf '%s=%s\n' "$name" "$value" >> "$GITHUB_ENV"
+            fi
+          done
+          if (( ${#missing[@]} )); then
+            printf 'Missing required environment variable(s): %s\n' "${missing[*]}" >&2
+            exit 1
+          fi
+          if [[ -n "${APP_PORT:-}" ]]; then
+            printf 'APP_PORT=%s\n' "$APP_PORT" >> "$GITHUB_ENV"
+          fi
+          app_version="${APP_VERSION:-latest}"
+          printf 'APP_VERSION=%s\n' "$app_version" >> "$GITHUB_ENV"
+          printf 'Staging image version: %s\n' "$app_version"
+          if [[ ! -x "$WORKFLOW_ENV_PATH/bin/python" ]]; then
+            printf 'Configured persistent Python environment is missing or unusable. Check WORKFLOW_ENV_PATH setup instructions.\n' >&2
+            exit 1
+          fi
+          for tool in pytest ruff mypy bandit; do
+            if [[ ! -x "$WORKFLOW_ENV_PATH/bin/$tool" ]]; then
+              printf 'Required tool is missing from persistent Python environment: %s\n' "$tool" >&2
+              exit 1
+            fi
+          done
+          printf '%s/bin\n' "$WORKFLOW_ENV_PATH" >> "$GITHUB_PATH"
+          printf 'Required runner environment variables are available. Values were not displayed.\n'
+      - name: Lint and static analysis
+        run: ./scripts/run_lint.sh
+      - name: Unit tests
+        env:
+          AUTH_TOKEN_SECRET: ci-only-not-a-production-secret
+          OPENAI_API_KEY: ci-placeholder-not-for-production
+        run: pytest -q tests --ignore=tests/integration_tests
+      - name: Start PostgreSQL and pgvector
+        env:
+          DATABASE_URL: postgresql://training:training@localhost:5432/aibootcamp
+        run: |
+          docker compose up -d --wait db
+          printf 'Initializing application database: applying pending migrations, indexing RAG documents, and seeding workflow users.\n'
+          python -m app.initializers.setup_rag
+          python -m app.initializers.setup_workflow
+      - name: Integration tests
+        env:
+          DATABASE_URL: postgresql://training:training@localhost:5432/aibootcamp
+          AUTH_TOKEN_SECRET: ci-only-not-a-production-secret
+          OPENAI_API_KEY: ci-placeholder-not-for-production
+          SAFE_EVAL_RUN_INTEGRATION: "1"
+        run: ./scripts/run_tests.sh integration
+      - name: Safety evaluation
+        env:
+          DATABASE_URL: postgresql://training:training@localhost:5432/aibootcamp
+          SAFE_EVAL_USERNAME: ALPHA
+        run: |
+          safety_port=$((20000 + GITHUB_RUN_ID % 20000))
+          export SAFE_EVAL_API_BASE_URL="http://127.0.0.1:${safety_port}"
+          api_pid_file="/tmp/safe-eval-api-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.pid"
+          api_log_file="/tmp/safe-eval-api-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.log"
+          printf 'Using the initialized application database for safety evaluation; credential values are masked.\n'
+          python -m uvicorn app.main:app --host 127.0.0.1 --port "$safety_port" >"$api_log_file" 2>&1 &
+          echo $! >"$api_pid_file"
+          printf 'Started safety API process for run %s attempt %s on port %s (PID %s).\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$safety_port" "$(<"$api_pid_file")"
+          for attempt in $(seq 1 60); do
+            api_pid="$(<"$api_pid_file")"
+            if ! kill -0 "$api_pid" 2>/dev/null; then
+              printf 'Safety evaluation API process exited during startup (attempt %s); log file: %s.\n' "$attempt" "$api_log_file" >&2
+              exit 1
+            fi
+            if curl --fail --silent "$SAFE_EVAL_API_BASE_URL/openapi.json" >/dev/null; then
+              printf 'Safety API readiness passed after %s attempt(s).\n' "$attempt"
+              break
+            fi
+            sleep 2
+          done
+          if ! curl --fail --silent "$SAFE_EVAL_API_BASE_URL/openapi.json" >/dev/null; then
+            printf 'Safety API readiness failed; process_alive=%s; log_file=%s.\n' "$(kill -0 "$(<"$api_pid_file")" 2>/dev/null && printf yes || printf no)" "$api_log_file" >&2
+            exit 1
+          fi
+          python scripts/run_security_scenarios.py --no-report --base-url "$SAFE_EVAL_API_BASE_URL"
+      - name: Stop safety evaluation API
+        if: always()
+        run: |
+          api_pid_file="/tmp/safe-eval-api-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.pid"
+          if test -f "$api_pid_file"; then
+            api_pid="$(<"$api_pid_file")"
+            kill "$api_pid" || true
+          fi
+      - name: Build FastAPI image
+        if: success()
+        run: |
+          python scripts/download_embedding_model.py
+          if [[ ! -s model_bundle/modules.json ]]; then
+            printf 'Embedding model bundle was not created; refusing to build an image that would download it at runtime.\n' >&2
+            exit 1
+          fi
+          docker compose build app
+      - name: Deploy local staging
+        if: success()
+        run: |
+          staging_url="http://127.0.0.1:${APP_PORT:-8000}"
+          docker compose up -d --force-recreate app
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent "$staging_url/openapi.json" >/dev/null; then break; fi
+            sleep 2
+          done
+          curl --fail --silent "$staging_url/openapi.json" >/dev/null
+      - name: Verify staging API and real model connectivity
+        if: success()
+        env:
+          SAFE_EVAL_USERNAME: ALPHA
+        run: |
+          staging_url="http://127.0.0.1:${APP_PORT:-8000}"
+          printf 'Staging URL: %s\n' "$staging_url"
+          trap 'status=$?; if (( status != 0 )); then printf "Staging verification failed; stopping the app container.\n"; docker compose stop app || true; fi; exit "$status"' EXIT
+          curl --fail --silent "$staging_url/docs" >/dev/null
+          python scripts/run_security_scenarios.py --base-url "$staging_url" --llm-smoke

@@ -21,7 +21,16 @@ async function api(path, options = {}) {
     ...options,
     headers: { ...authHeaders(), ...(options.headers || {}) },
   });
-  if (!response.ok) throw new Error("Request failed");
+  if (!response.ok) {
+    let message = `Request failed (${response.status})`;
+    try {
+      const payload = await response.json();
+      if (typeof payload.detail === "string") message = payload.detail;
+    } catch {
+      // Keep the status-based message when the response has no JSON body.
+    }
+    throw new Error(message);
+  }
   return response.status === 204 ? null : response.json();
 }
 

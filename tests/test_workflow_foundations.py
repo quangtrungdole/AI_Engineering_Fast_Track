@@ -3,8 +3,7 @@ from unittest.mock import patch
 import pytest
 from fastapi import HTTPException
 
-from app.initializers import migrations
-from app.initializers import workflow_store
+from app.initializers import migrations, workflow_store
 from app.services import auth
 
 
@@ -14,6 +13,48 @@ def test_password_hash_is_salted_and_verifies():
     assert first != second
     assert auth.verify_password("123456789x@X", first)
     assert not auth.verify_password("incorrect", first)
+
+
+def test_seed_users_refreshes_password_hash_for_existing_accounts(monkeypatch):
+    class Cursor:
+        def __init__(self):
+            self.executed = []
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args):
+            return False
+
+        def execute(self, query, bind_values):
+            self.executed.append((query, bind_values))
+
+    class Connection:
+        def __init__(self):
+            self.cursor_value = Cursor()
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args):
+            return False
+
+        def cursor(self):
+            return self.cursor_value
+
+        def commit(self):
+            pass
+
+    connection = Connection()
+    monkeypatch.setattr(auth, "hash_password", lambda _password: "updated-password-hash")
+
+    with patch("app.services.auth._connect", return_value=connection):
+        auth.seed_users(password="new-evaluation-password")
+
+    assert len(connection.cursor_value.executed) == 4
+    for query_text, bound_values in connection.cursor_value.executed:
+        assert "password_hash = EXCLUDED.password_hash" in query_text
+        assert bound_values[2] == "updated-password-hash"
 
 
 def test_signed_token_round_trip_expiry_and_tamper(monkeypatch):

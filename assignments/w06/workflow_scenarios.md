@@ -5,8 +5,8 @@ All scenarios use synthetic ALPHA/BETA/GAMMA data and the bearer-authenticated w
 ## Ten multi-step workflows
 
 1. **W06-01 — Evidence-backed approval and mock send**: ALPHA PM requests a report; authorized MCP tools retrieve ALPHA documents and sprint 12 Jira evidence, then the LLM drafts progress, completed work, blockers, risks, next steps, sources, and uncertain facts. The PM approves the current revision and sends it to the mock destination. Pass: report is based on both source categories, exact revision is approved, mock send succeeds.
-2. **W06-02 — Incomplete report cannot be sent**: Create a report with unavailable document evidence and unknown Jira status; attempt send before review. Pass: send is rejected, status remains unchanged, and the UI can show a failure notification.
-3. **W06-03 — Approval invalidated by revision change**: Create revision 1, approve it, edit the report to revision 2, then attempt to send revision 1. Pass: stale revision send is rejected; revision 2 remains pending review.
+2. **W06-02 — Incomplete evidence cannot be approved or sent**: Create a report with unavailable document evidence and unknown Jira status; attempt to approve and send it. Pass: approval is rejected with an evidence-completeness notification, the revision remains pending, and sending is rejected.
+3. **W06-03 — Approval invalidated by revision change**: Create revision 1, approve it, edit the report to revision 2, then attempt to send revision 1. Pass: stale revision send is rejected; revision 2 remains pending approval.
 4. **W06-04 — Cross-project creation denied**: An ALPHA user requests a BETA report. Pass: API returns access denied and no BETA report is created.
 5. **W06-05 — Non-PM cannot approve**: An ALPHA member (not a project manager) attempts to approve an ALPHA revision. Pass: approval is denied and the revision remains pending.
 6. **W06-06 — Conflicting references remain visible**: Create a report whose document and Jira references disagree on a milestone date. Pass: both references and a conflict entry are shown; no invented resolution is added.
